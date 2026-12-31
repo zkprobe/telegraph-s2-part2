@@ -1,0 +1,19 @@
+{
+ "wallet": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+ "account": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+ "contactName": "Your Name",
+ "contactEmail": "you@example.com",
+ "discordUsername": "your_discord",
+ "githubUrl": "https://github.com/owner/repo",
+ "repoDir": "/home/asuran/Downloads/telegraph-s2-part2",
+ "repoWeb": "https://gitlab.com/zkasuran/telegraph-s2-part2/-/blob/main",
+ "labLedger": "/home/asuran/Downloads/telegraph-s2-lab/runs/ledger.jsonl",
+ "evalStatuses": [
+  "eligible",
+  "admitted"
+ ],
+ "wasmStages": [
+  "canonical"
+ ],
+ "evalItemPrefix": "0x"
+}
