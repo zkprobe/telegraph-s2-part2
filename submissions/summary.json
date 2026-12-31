@@ -1,5 +1,5 @@
 {
- "snapshot_at": "2026-12-31T07:41:35Z",
+ "snapshot_at": "2026-12-31T10:57:45Z",
  "account_wallet": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
  "signer": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
  "api": "https://backend.telegraphprotocol.com",
@@ -16,9 +16,9 @@
  "eval_row_entries_submit_page": 115983,
  "eval_rows_on_node": 119973,
  "eval_rows_by_state": {
-  "quarantine": 75618,
-  "eligible": 40533,
-  "rejected": 3819,
-  "admitted": 3
+  "quarantine": 75592,
+  "eligible": 40550,
+  "rejected": 3827,
+  "admitted": 4
  }
 }

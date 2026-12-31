@@ -1,6 +1,6 @@
 # Hackathon submissions
 
-This folder records every entry filed for Telegraph Season II Part 2 on Anjoman, under the Anjoman account of the registration wallet `0x8b224783fe5b3c52b7db0cb9b1754f8812b75287`. Miner, adapter and per-Intent entries went through the signed submission API at https://backend.telegraphprotocol.com, each request signed with `personal_sign` by that wallet. Evaluation rows went in one entry per row: 54 through the signed API and 115,983 through the submit page's own endpoint (`/api/hackathon/eval-submissions`, 200 rows per request) while signed in to the same account. The records below are the server's own copies, read back on 2026-12-31 07:41 UTC with the signed `list` action and the account's `/api/hackathon/submissions/me` list. Contact fields and the internal user id are left out.
+This folder records every entry filed for Telegraph Season II Part 2 on Anjoman, under the Anjoman account of the registration wallet `0x8b224783fe5b3c52b7db0cb9b1754f8812b75287`. Miner, adapter and per-Intent entries went through the signed submission API at https://backend.telegraphprotocol.com, each request signed with `personal_sign` by that wallet. Evaluation rows went in one entry per row: 54 through the signed API and 115,983 through the submit page's own endpoint (`/api/hackathon/eval-submissions`, 200 rows per request) while signed in to the same account. The records below are the server's own copies, read back on 2026-12-31 10:57 UTC with the signed `list` action and the account's `/api/hackathon/submissions/me` list. Contact fields and the internal user id are left out.
 
 | Track | Entries | Record |
 |---|---|---|
@@ -11,7 +11,7 @@ This folder records every entry filed for Telegraph Season II Part 2 on Anjoman,
 
 Eight of the miner entries (registrations 6643, 6969, 6731, 6733, 6970, 6829, 6851 and 7048) are services rebuilt on 31 December 2026 and pointed at their new descriptors with `updateMiner`. Their code, descriptors and update transactions are in https://github.com/zkprobe/sextant-miners.
 
-The node holds 119,973 evaluation rows for the wallet (75,618 quarantine, 40,533 eligible, 3,819 rejected, 3 admitted). [summary.json](summary.json) has the counts of this snapshot.
+The node holds 119,973 evaluation rows for the wallet (75,592 quarantine, 40,550 eligible, 3,827 rejected, 4 admitted). [summary.json](summary.json) has the counts of this snapshot.
 
 ## What each record holds
 
