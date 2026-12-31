@@ -1,6 +1,8 @@
 # CARRIER_SERVICEABILITY adapter, registration 2396
 
-The node holds this adapter as **canonical** for CARRIER_SERVICEABILITY (active, champion: rank 1).
+> Since replaced: on 2026-12-31 the node held registration 2840 (another wallet) as the CARRIER_SERVICEABILITY champion. This adapter stays on the node as stage replaced.
+
+When this page was saved, the node held this adapter as **canonical** for CARRIER_SERVICEABILITY (active, champion: rank 1).
 
 - Decision: promoted: first Canonical for CARRIER_SERVICEABILITY at 27 of 28 pairs, beating the foundation (its own score, no adapter) at 25 of 28 (margin 2 pairs, corpus 06274d1a295e)
 - Win rate on the node's hidden sample: 96.4% of 28 pairs; the baseline (foundation) reached 89.3% of 28 pairs.

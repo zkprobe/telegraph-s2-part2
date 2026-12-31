@@ -85,10 +85,15 @@ def main():
         h = hashlib.sha256(fetch_bytes(m["yaml_url"])).hexdigest()
         check(f"  served descriptor {m['yaml_url'].rsplit('/', 1)[-1]} equals the registered hash", h == m["yaml_hash"])
 
-    # 6. every adapter page is still canonical for its Intent (the node's own record)
+    # 6. every adapter page is still canonical for its Intent (the node's own record); the few that other wallets have
+    # since replaced must still be on the node under this wallet, as stage replaced
+    replaced = {2396, 2406, 2446, 2511}
     for p in sorted((ROOT / "wasm").glob("*/node-record.json")):
         rid = json.loads(p.read_text())["registration_id"]
         w = get(f"/api/wasm/{rid}")["wasm"]
+        if rid in replaced:
+            check(f"adapter {rid} {w['intent_id']}: on the node for the wallet, since replaced", (w.get("author_address") or "").lower() == WALLET and w["stage"] == "replaced", w["stage"])
+            continue
         check(f"adapter {rid} {w['intent_id']}: active and canonical", w["activation_status"] == "active" and w["stage"] == "canonical", f"rank {(w.get('eval') or {}).get('rank')}, champion {w.get('is_champion')}")
 
     # 7. the node still holds the evaluation rows (the count may only grow)

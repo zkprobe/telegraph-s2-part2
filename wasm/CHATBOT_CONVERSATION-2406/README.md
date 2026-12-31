@@ -1,6 +1,8 @@
 # CHATBOT_CONVERSATION adapter, registration 2406
 
-The node holds this adapter as **canonical** for CHATBOT_CONVERSATION (active, champion: rank 1).
+> Since replaced: on 2026-12-31 the node held registration 2896 (another wallet) as the CHATBOT_CONVERSATION champion. This adapter stays on the node as stage replaced.
+
+When this page was saved, the node held this adapter as **canonical** for CHATBOT_CONVERSATION (active, champion: rank 1).
 
 - Decision: promoted: won the competition for CHATBOT_CONVERSATION at 27 of 30 pairs vs the incumbent (registration 2380) at 27 of 30 (margin 2 pairs, corpus ccb424003bfd); tied the incumbent (registration 2380) on the main sample, then won tie-break round 1 at 28 of 29 vs 26 of 29
 - Win rate on the node's hidden sample: 90.0% of 30 pairs; the baseline (incumbent) reached 90.0% of 30 pairs.

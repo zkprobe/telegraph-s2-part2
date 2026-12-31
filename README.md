@@ -1,13 +1,14 @@
 # Telegraph Season II Part 2: miners, adapters and evaluation material
 
-Miners, adapters and evaluation material made after round one closed (8 December 2026), for Telegraph Season II Part 2 (17 December 2026 to 1 January 2027). One wallet, `0x8b22...5287`, on the Telegraph devnode (Ethereum Sepolia testnet). Solo entry by zkasuran. The first twelve miners were registered and the evaluation rows uploaded on 17 December. The sanctions screen (official-sanctions-screen, registration 6481) was built and registered on 18 December. Sixty-nine wave-B through wave-F services (`services/p2b-answers/`, live at https://telegraph-answers-p2b.vercel.app) were built and registered on 20 and 21 December across filings, energy, ports, hospitality, logistics, enterprise controls, media forensics, translation, smart contract auditing, multi-chain archive state, Proof of Reserve, DeFi liquidity/TVL/yields, Bitcoin hashprice, maritime AIS, weather, cybersecurity and synthesis. Thirty unified AsuraProof services (`services/asuraproof/`, live at https://asuraproof.vercel.app) were built and registered on 22 December under the `asuraproof-*` brand across road routing, Ethereum Beacon validators, datacenter PUE, cross-chain state, sports scoreboards, product authenticity, travel locks, social bot detection, content moderation, multi-tool agent execution and live Telegraph Protocol documentation. The wallet holds 49 Evaluator adapters that are the current rank-1 canonical champion for their Intent. The numbers below were read from the node on 2026-12-30 14:46 UTC. `python3 verify.py` repeats the checks against the node.
+Miners, adapters and evaluation material made after round one closed (8 December 2026), for Telegraph Season II Part 2 (17 December 2026 to 1 January 2027). One wallet, `0x8b22...5287`, on the Telegraph devnode (Ethereum Sepolia testnet). Solo entry by zkasuran. The first twelve miners were registered and the evaluation rows uploaded on 17 December. The sanctions screen (official-sanctions-screen, registration 6481) was built and registered on 18 December. Sixty-nine wave-B through wave-F services (`services/p2b-answers/`, live at https://telegraph-answers-p2b.vercel.app) were built and registered on 20 and 21 December across filings, energy, ports, hospitality, logistics, enterprise controls, media forensics, translation, smart contract auditing, multi-chain archive state, Proof of Reserve, DeFi liquidity/TVL/yields, Bitcoin hashprice, maritime AIS, weather, cybersecurity and synthesis. Thirty unified AsuraProof services (`services/asuraproof/`, live at https://asuraproof.vercel.app) were built and registered on 22 December under the `asuraproof-*` brand across road routing, Ethereum Beacon validators, datacenter PUE, cross-chain state, sports scoreboards, product authenticity, travel locks, social bot detection, content moderation, multi-tool agent execution and live Telegraph Protocol documentation. Eight registrations that the node rejected were rebuilt on 31 December as the Sextant miners (https://github.com/zkprobe/sextant-miners) and pointed at their new descriptors with `updateMiner`. The wallet holds 46 Evaluator adapters that are the current rank-1 canonical champion for their Intent. The numbers below were read from the node on 2026-12-31 10:54 UTC. Every miner, adapter and evaluation row is filed as an Anjoman hackathon entry. [submissions/](submissions/README.md) holds the server's own record of each entry. `python3 verify.py` repeats the checks against the node.
 
 | Track | What is here | State on the node |
 |---|---|---|
-| Miners | 226 services in `services/`, one descriptor each in `descriptors/` | 218 of 226 active, 8 rejected |
-| WASM adapters | 49 adapters, folder per registration in `wasm/` | all 49 canonical and active, rank 1 in their Intent |
-| Evaluation pool material | 124 Intents, provenance card each in `eval-pool/cards/` | 119,973 rows held, 39,515 eligible |
+| Miners | 226 registrations: 218 services in `services/` with a descriptor each in `descriptors/` plus 8 rebuilt as the Sextant miners | 223 of 226 active, 3 rejected in validation |
+| WASM adapters | 49 adapter folders in `wasm/` plus registration 2851 | 46 canonical and active, rank 1 in their Intent; 4 of the folders since replaced by other wallets |
+| Evaluation pool material | 124 Intents, provenance card each in `eval-pool/cards/` | 119,973 rows held, 40,550 eligible |
 | MCP use | one real ask per service through Telegraph MCP, receipt kept | `evidence/` |
+| Hackathon entries | 226 miner, 83 adapter and 116,161 evaluation entries on Anjoman | [`submissions/`](submissions/README.md) |
 
 ## Miners
 
@@ -53,7 +54,7 @@ Miners, adapters and evaluation material made after round one closed (8 December
 | 6542 | [verified-code-generator](descriptors/verified-code-generator.yaml) | CODE_GENERATION_GENERAL | inconclusive 0 of 0, active | epoch 251: 0 (rank 9 of 9 scored) | `3783d19b83f9186b...` |
 | 6543 | [0-official-sanctions-check](descriptors/0-official-sanctions-check.yaml) | SANCTIONS_SCREENING_MATCH_GENERAL | approved 5 of 5, active | epoch 311: 0.5788 (rank 13 of ? scored) | `98aefb74086fbfa8...` |
 | 6642 | [deepfake-media-forensics](descriptors/deepfake-media-forensics.yaml) | DEEPFAKE_DETECTION_GENERAL | approved 4 of 5, active | epoch 311: 0.9989 (rank 3 of 5 scored) | `bbed1bf31f789e84...` |
-| 6643 | [hotel-live-availability](descriptors/hotel-live-availability.yaml) | HOTEL_AVAILABILITY_GENERAL | rejected 1 of 5, rejected | not scored yet | `7ccd97527c8f0c9b...` |
+| 6643 | [sextant-stay-rates](https://github.com/zkprobe/sextant-miners/blob/main/public/d/sextant-stay-rates.yaml) (rebuilt from hotel-live-availability) | HOTEL_AVAILABILITY_GENERAL | rejected 0 of 5, rejected | not scored yet | `4985e65ff2aa576a...` |
 | 6644 | [image-provenance-verifier](descriptors/image-provenance-verifier.yaml) | IMAGE_VERIFICATION_GENERAL | inconclusive 0 of 0, active | epoch 252: 0 (rank 12 of ? scored) | `ac58e7e2914dbd4e...` |
 | 6645 | [neural-fidelity-translator](descriptors/neural-fidelity-translator.yaml) | LANGUAGE_TRANSLATION_GENERAL | approved 4 of 5, active | epoch 251: 0 (rank 23 of ? scored) | `74281fd14724c710...` |
 | 6646 | [solidity-contract-auditor](descriptors/solidity-contract-auditor.yaml) | SMART_CONTRACT_AUDIT_GENERAL | approved 4 of 4, active | epoch 252: 0 (rank 16 of ? scored) | `ca3eb8c3d5097ff1...` |
@@ -74,9 +75,9 @@ Miners, adapters and evaluation material made after round one closed (8 December
 | 6728 | [0-erc20-supply-verifier](descriptors/0-erc20-supply-verifier.yaml) | TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL | approved 5 of 5, active | epoch 251: 0 (rank 21 of ? scored) | `e5599cbcf59b8c50...` |
 | 6729 | [0-phish-threat-urlscan](descriptors/0-phish-threat-urlscan.yaml) | URL_SCAN_VERDICT | approved 1 of 1, active | epoch 252: 0 (rank 16 of ? scored) | `171a307f05047f2a...` |
 | 6730 | [0-archive-onchain-metric](descriptors/0-archive-onchain-metric.yaml) | ONCHAIN_METRIC_VERIFY_GENERAL | approved 4 of 5, active | epoch 251: 0 (rank 23 of ? scored) | `bd9f21f98da52d4b...` |
-| 6731 | [0-marketcap-financial-data](descriptors/0-marketcap-financial-data.yaml) | FINANCIAL_DATA_GENERAL | rejected 0 of 5, rejected | not scored yet | `e01fbb47e1111a3c...` |
+| 6731 | [sextant-market-cap](https://github.com/zkprobe/sextant-miners/blob/main/public/d/sextant-market-cap.yaml) (rebuilt from 0-marketcap-financial-data) | FINANCIAL_DATA_GENERAL | approved 3 of 5, active | not scored yet | `a2a45f6817c35f7b...` |
 | 6732 | [0-zero-shot-text-classifier](descriptors/0-zero-shot-text-classifier.yaml) | TEXT_CLASSIFICATION_GENERAL | inconclusive 0 of 0, active | epoch 254: 0 (rank 17 of ? scored) | `18fbbbe13fec751e...` |
-| 6733 | [0-retail-return-policy](descriptors/0-retail-return-policy.yaml) | RETURN_POLICY_VERIFY_GENERAL | rejected 2 of 5, rejected | not scored yet | `c8107b5eff59860b...` |
+| 6733 | [sextant-return-terms](https://github.com/zkprobe/sextant-miners/blob/main/public/d/sextant-return-terms.yaml) (rebuilt from 0-retail-return-policy) | RETURN_POLICY_VERIFY_GENERAL | approved 4 of 5, active | not scored yet | `884842ed61e97c05...` |
 | 6734 | [0-wash-trade-forensics](descriptors/0-wash-trade-forensics.yaml) | WASH_TRADING_DETECTION_GENERAL | approved 5 of 5, active | epoch 251: 0 (rank 14 of ? scored) | `7f5c95d381257151...` |
 | 6735 | [0-por-reserve-attestor](descriptors/0-por-reserve-attestor.yaml) | ASSET_RESERVE_ATTESTATION_GENERAL | approved 4 of 5, active | epoch 251: 0 (rank 15 of 18 scored) | `9d0cf7cee7650b04...` |
 | 6736 | [0-defillama-tvl-oracle](descriptors/0-defillama-tvl-oracle.yaml) | TVL_LOOKUP_GENERAL | approved 4 of 5, active | epoch 252: 0 (rank 21 of ? scored) | `80685207e1489307...` |
@@ -98,7 +99,7 @@ Miners, adapters and evaluation material made after round one closed (8 December
 | 6826 | [0-calibrated-sentiment](descriptors/0-calibrated-sentiment.yaml) | SENTIMENT_ANALYSIS_GENERAL | inconclusive 0 of 0, active | epoch 311: 0.9801 (rank 3 of ? scored) | `bc7e760449ca8377...` |
 | 6827 | [0-defillama-yield-bps](descriptors/0-defillama-yield-bps.yaml) | CRYPTO_YIELD_RATE_GENERAL | approved 5 of 5, active | epoch 251: 0 (rank 19 of 22 scored) | `365cbd0573839861...` |
 | 6828 | [0-email-spf-dmarc-doh](descriptors/0-email-spf-dmarc-doh.yaml) | EMAIL_SECURITY_GENERAL | inconclusive 0 of 0, active | epoch 310: 0.5 (rank 21 of 39 scored) | `20a4fac84b0ecb87...` |
-| 6829 | [0-dex-swap-quoter](descriptors/0-dex-swap-quoter.yaml) | OPTIMAL_EXECUTION_ROUTE_GENERAL | rejected 1 of 5, rejected | not scored yet | `908128cc0cd5bd8b...` |
+| 6829 | [sextant-swap-route](https://github.com/zkprobe/sextant-miners/blob/main/public/d/sextant-swap-route.yaml) (rebuilt from 0-dex-swap-quoter) | OPTIMAL_EXECUTION_ROUTE_GENERAL | rejected 0 of 5, rejected | not scored yet | `e05fef9fc9f70b53...` |
 | 6832 | [asuraproof-route-eta](descriptors/asuraproof-route-eta.yaml) | ROUTE_ETA_GENERAL | approved 4 of 5, active | epoch 311: 0 (rank 2 of ? scored) | `452e05a844fa0021...` |
 | 6833 | [asuraproof-beacon-validator](descriptors/asuraproof-beacon-validator.yaml) | VALIDATOR_PERFORMANCE_VERIFY_GENERAL | approved 4 of 5, active | epoch 311: 0 (rank 16 of ? scored) | `ee09c56fcd45a18f...` |
 | 6834 | [asuraproof-datacenter-power](descriptors/asuraproof-datacenter-power.yaml) | DATACENTER_TELEMETRY_VERIFY_GENERAL | approved 5 of 5, active | epoch 310: 0.1114 (rank 1 of 6 scored) | `c5952223d5626d57...` |
@@ -118,7 +119,7 @@ Miners, adapters and evaluation material made after round one closed (8 December
 | 6848 | [asuraproof-transit-lock](descriptors/asuraproof-transit-lock.yaml) | TRAVEL_TRANSIT_LOCK_GENERAL | inconclusive 0 of 0, active | epoch 311: 0.9938 (rank 1 of ? scored) | `2688b155bf18f94d...` |
 | 6849 | [asuraproof-bot-detector](descriptors/asuraproof-bot-detector.yaml) | SOCIAL_BOT_DETECTION_GENERAL | approved 4 of 5, active | epoch 311: 0.4972 (rank 3 of ? scored) | `8fd908c45382f4a0...` |
 | 6850 | [asuraproof-text-auth](descriptors/asuraproof-text-auth.yaml) | TEXT_AUTHENTICITY_CHECK_GENERAL | approved 3 of 5, active | epoch 311: 0.0247 (rank 3 of ? scored) | `c775c89a735d849a...` |
-| 6851 | [asuraproof-media-auth](descriptors/asuraproof-media-auth.yaml) | MEDIA_AUTHENTICITY_CHECK_GENERAL | rejected 0 of 5, rejected | not scored yet | `6197d2f74ae234d8...` |
+| 6851 | [sextant-media-provenance](https://github.com/zkprobe/sextant-miners/blob/main/public/d/sextant-media-provenance.yaml) (rebuilt from asuraproof-media-auth) | MEDIA_AUTHENTICITY_CHECK_GENERAL | approved 5 of 5, active | not scored yet | `def133f552e9b64e...` |
 | 6852 | [asuraproof-content-verify](descriptors/asuraproof-content-verify.yaml) | CONTENT_VERIFICATION_GENERAL | approved 3 of 5, active | epoch 311: 0.6209 (rank 3 of 11 scored) | `bd251a8e62cd354a...` |
 | 6853 | [asuraproof-content-mod](descriptors/asuraproof-content-mod.yaml) | CONTENT_MODERATION_GENERAL | inconclusive 0 of 0, active | epoch 311: 0.0365 (rank 7 of 10 scored) | `4b8cafde9753611e...` |
 | 6854 | [asuraproof-llm-evaluator](descriptors/asuraproof-llm-evaluator.yaml) | LLM_OUTPUT_EVALUATION_GENERAL | approved 5 of 5, active | epoch 311: 0.8538 (rank 2 of ? scored) | `0d59e38aebc61005...` |
@@ -199,8 +200,8 @@ Miners, adapters and evaluation material made after round one closed (8 December
 | 6966 | [asuraproof-shelf-oracle](descriptors/asuraproof-shelf-oracle.yaml) | LIVE_SHELF_PRICE_GENERAL | approved 3 of 5, active | epoch 311: 0 (rank 4 of ? scored) | `651d36c497f1535f...` |
 | 6967 | [asuraproof-sku-stock](descriptors/asuraproof-sku-stock.yaml) | SKU_IN_STOCK_GENERAL | approved 4 of 5, active | epoch 311: 0.0013 (rank 2 of ? scored) | `a8de83a6c4bcb2c3...` |
 | 6968 | [asuraproof-flight-seat](descriptors/asuraproof-flight-seat.yaml) | FLIGHT_AVAILABILITY_GENERAL | inconclusive 0 of 0, active | epoch 311: 0 (rank 1 of 2 scored) | `1979a0f270a78910...` |
-| 6969 | [asuraproof-hotel-stay](descriptors/asuraproof-hotel-stay.yaml) | HOTEL_AVAILABILITY_GENERAL | rejected 0 of 4, rejected | not scored yet | `f042bdb07ad71582...` |
-| 6970 | [asuraproof-return-window](descriptors/asuraproof-return-window.yaml) | RETURN_POLICY_VERIFY_GENERAL | rejected 1 of 5, rejected | not scored yet | `bc7d129d1c092382...` |
+| 6969 | [sextant-night-audit](https://github.com/zkprobe/sextant-miners/blob/main/public/d/sextant-night-audit.yaml) (rebuilt from asuraproof-hotel-stay) | HOTEL_AVAILABILITY_GENERAL | rejected 0 of 4, rejected | not scored yet | `6ed8d7f68dd4b8c1...` |
+| 6970 | [sextant-return-archive](https://github.com/zkprobe/sextant-miners/blob/main/public/d/sextant-return-archive.yaml) (rebuilt from asuraproof-return-window) | RETURN_POLICY_VERIFY_GENERAL | approved 3 of 5, active | not scored yet | `1f22d34870d1ecae...` |
 | 6971 | [asuraproof-scholar-search](descriptors/asuraproof-scholar-search.yaml) | ACADEMIC_SEARCH_GENERAL | approved 4 of 5, active | epoch 311: 0.5 (rank 20 of 34 scored) | `7ca0a9353745114e...` |
 | 6972 | [asuraproof-cited-research](descriptors/asuraproof-cited-research.yaml) | RESEARCH_QUERY_GENERAL | inconclusive 0 of 0, active | epoch 311: 0.5 (rank 14 of ? scored) | `305d8b58af30c247...` |
 | 6973 | [asuraproof-evidence-synth](descriptors/asuraproof-evidence-synth.yaml) | RESEARCH_SYNTHESIS_GENERAL | approved 5 of 5, active | epoch 311: 0 (rank 8 of ? scored) | `a40e6476860e5cf0...` |
@@ -237,16 +238,20 @@ Miners, adapters and evaluation material made after round one closed (8 December
 | 7004 | [asuraproof-speech-synth](descriptors/asuraproof-speech-synth.yaml) | TEXT_TO_SPEECH_GENERAL | inconclusive 0 of 0, active | epoch 311: 0 (rank 3 of ? scored) | `c2d169be0e292e39...` |
 | 7046 | [asuraproof-asx-equity](descriptors/asuraproof-asx-equity.yaml) | STOCK_PRICE_ASX_EQUITY | approved 5 of 5, active | epoch 311: 1 (rank 2 of ? scored) | `bbb55a242a1e019a...` |
 | 7047 | [asuraproof-au-nem-grid](descriptors/asuraproof-au-nem-grid.yaml) | GRID_POWER_PRICE_GENERAL | inconclusive 0 of 0, active | epoch 311: 0 (rank 24 of ? scored) | `735bd3323889bffd...` |
-| 7048 | [asuraproof-acsc-soci-radar](descriptors/asuraproof-acsc-soci-radar.yaml) | REGULATORY_FILING_MONITOR_GENERAL | rejected 2 of 5, rejected | not scored yet | `76731a6e417a0ac7...` |
+| 7048 | [sextant-filing-count](https://github.com/zkprobe/sextant-miners/blob/main/public/d/sextant-filing-count.yaml) (rebuilt from asuraproof-acsc-soci-radar) | REGULATORY_FILING_MONITOR_GENERAL | approved 5 of 5, active | not scored yet | `5519f941c6c1c814...` |
 | 7049 | [asuraproof-au-cyber-ioc](descriptors/asuraproof-au-cyber-ioc.yaml) | THREAT_INTELLIGENCE_INDICATOR | approved 4 of 4, active | epoch 299: 0.5955 (rank 21 of ? scored) | `acf9ab07d7c34079...` |
 | 7050 | [asuraproof-express-rate-eta](descriptors/asuraproof-express-rate-eta.yaml) | SHIP_RATE_ETA_GENERAL | approved 4 of 5, active | epoch 311: 0 (rank 6 of ? scored) | `a6a3ef3dd4760870...` |
 | 7051 | [asuraproof-global-parcel-track](descriptors/asuraproof-global-parcel-track.yaml) | PACKAGE_STATUS_GENERAL | inconclusive 0 of 0, active | epoch 311: 0 (rank 1 of ? scored) | `6d6d74bbad77b163...` |
 
 Each descriptor is served byte for byte as registered (`descriptors/manifest.json` holds the SHA-256 of all 226 and the node's hash equals it). The registration and update transactions are in `evidence/registrations.json`. Scores are the node's own record; each row shows the miner's latest scored epoch.
 
+### Rebuilt miners
+
+The node's validation rejected eight registrations (6643, 6731, 6733, 6829, 6851, 6969, 6970 and 7048). On 31 December each one was rebuilt as a new service with its own sources, method and slug. The registration was then pointed at the new descriptor with `updateMiner`. The services run deterministic code with no model calls and are served from https://sextant-miners.vercel.app. Code, descriptors, their SHA-256 manifest and every update transaction are in https://github.com/zkprobe/sextant-miners. Five passed the node's validation and are active: Sextant Media Provenance (6851, 5 of 5), Sextant Filing Count (7048, 5 of 5), Sextant Return Terms (6733, 4 of 5), Sextant Market Cap (6731, 3 of 5) and Sextant Return Archive (6970, 3 of 5). Sextant Stay Rates (6643), Sextant Night Audit (6969) and Sextant Swap Route (6829) still fail validation and stay rejected.
+
 ## WASM adapters
 
-On the node today the wallet holds 49 Evaluator adapters that are the rank-1 canonical champion for their Intent. 44 were registered on or after 17 December and 5 on 15 and 16 December, ahead of the Part 2 window. Each adapter's page and the node's own decision are saved in `wasm/`. Intent definitions: https://devnode.telegraphprotocol.com/engine/v1/intents.
+On the node today (2026-12-31 10:54 UTC) the wallet holds 46 Evaluator adapters that are the rank-1 canonical champion for their Intent. 41 were registered on or after 17 December and 5 on 15 and 16 December, ahead of the Part 2 window. Each adapter's page and the node's own decision are saved in `wasm/`. Intent definitions: https://devnode.telegraphprotocol.com/engine/v1/intents.
 
 | Registration | Intent | Node decision | Win rate | Registered | Canonical since |
 |---|---|---|---|---|---|
@@ -268,15 +273,12 @@ On the node today the wallet holds 49 Evaluator adapters that are the rank-1 can
 | [2348](wasm/CONTRACT_OBLIGATION_AUDIT-2348/README.md) | CONTRACT_OBLIGATION_AUDIT | won | 90.0% of 30 pairs | 2026-12-29 01:37 | 2026-12-29 18:29 |
 | [2360](wasm/TEXT_TO_SPEECH-2360/README.md) | TEXT_TO_SPEECH | won | 100.0% of 28 pairs | 2026-12-29 01:38 | 2026-12-29 18:54 |
 | [2365](wasm/AI_TEXT_DETECTION-2365/README.md) | AI_TEXT_DETECTION | first_canonical | 83.3% of 24 pairs | 2026-12-29 01:44 | 2026-12-29 19:05 |
-| [2396](wasm/CARRIER_SERVICEABILITY-2396/README.md) | CARRIER_SERVICEABILITY | first_canonical | 96.4% of 28 pairs | 2026-12-29 10:48 | 2026-12-29 21:53 |
 | [2399](wasm/URL_SCAN-2399/README.md) | URL_SCAN | won | 92.6% of 27 pairs | 2026-12-29 10:48 | 2026-12-29 22:00 |
-| [2406](wasm/CHATBOT_CONVERSATION-2406/README.md) | CHATBOT_CONVERSATION | won | 90.0% of 30 pairs | 2026-12-29 10:54 | 2026-12-29 22:25 |
 | [2410](wasm/ONCHAIN_METRIC_VERIFY-2410/README.md) | ONCHAIN_METRIC_VERIFY | won | 93.1% of 29 pairs | 2026-12-29 10:54 | 2026-12-29 22:41 |
 | [2411](wasm/MINING_HASHPRICE_VERIFY-2411/README.md) | MINING_HASHPRICE_VERIFY | won | 90.0% of 30 pairs | 2026-12-29 10:54 | 2026-12-29 22:44 |
 | [2417](wasm/SANCTIONS_SCREENING_MATCH-2417/README.md) | SANCTIONS_SCREENING_MATCH | won | 93.3% of 30 pairs | 2026-12-29 10:54 | 2026-12-29 23:15 |
 | [2424](wasm/SPORTS_SCORE-2424/README.md) | SPORTS_SCORE | won | 100.0% of 24 pairs | 2026-12-29 11:00 | 2026-12-29 23:25 |
 | [2435](wasm/TASK_COMPLETION-2435/README.md) | TASK_COMPLETION | won | 100.0% of 28 pairs | 2026-12-29 11:07 | 2026-12-29 23:48 |
-| [2446](wasm/WEATHER_FORECAST-2446/README.md) | WEATHER_FORECAST | won | 89.7% of 29 pairs | 2026-12-29 11:13 | 2026-12-30 00:09 |
 | [2459](wasm/CONTENT_VERIFICATION-2459/README.md) | CONTENT_VERIFICATION | won | 100.0% of 29 pairs | 2026-12-29 11:20 | 2026-12-30 00:29 |
 | [2461](wasm/TELEGRAPH_KNOWLEDGE-2461/README.md) | TELEGRAPH_KNOWLEDGE | won | 100.0% of 28 pairs | 2026-12-29 11:20 | 2026-12-30 00:32 |
 | [2462](wasm/TVL_LOOKUP-2462/README.md) | TVL_LOOKUP | won | 100.0% of 27 pairs | 2026-12-29 11:20 | 2026-12-30 00:33 |
@@ -289,7 +291,6 @@ On the node today the wallet holds 49 Evaluator adapters that are the rank-1 can
 | [2501](wasm/VALIDATOR_PERFORMANCE_VERIFY-2501/README.md) | VALIDATOR_PERFORMANCE_VERIFY | won | 90.0% of 30 pairs | 2026-12-29 14:01 | 2026-12-30 02:39 |
 | [2506](wasm/WALLET_BALANCE_CHECK-2506/README.md) | WALLET_BALANCE_CHECK | won | 86.2% of 29 pairs | 2026-12-29 14:06 | 2026-12-30 02:51 |
 | [2510](wasm/WEB_SEARCH-2510/README.md) | WEB_SEARCH | won | 86.2% of 29 pairs | 2026-12-29 14:06 | 2026-12-30 02:58 |
-| [2511](wasm/IMAGE_CAPTIONING-2511/README.md) | IMAGE_CAPTIONING | won | 90.0% of 30 pairs | 2026-12-29 14:06 | 2026-12-30 03:04 |
 | [2514](wasm/SATELLITE_IMAGERY_ANALYSIS-2514/README.md) | SATELLITE_IMAGERY_ANALYSIS | won | 93.1% of 29 pairs | 2026-12-29 14:06 | 2026-12-30 03:08 |
 | [2515](wasm/LIQUIDITY_DEPTH_VERIFY-2515/README.md) | LIQUIDITY_DEPTH_VERIFY | won | 90.0% of 30 pairs | 2026-12-29 14:06 | 2026-12-30 03:13 |
 | [2516](wasm/CLOUD_RESOURCE_USAGE-2516/README.md) | CLOUD_RESOURCE_USAGE | won | 96.3% of 27 pairs | 2026-12-29 14:06 | 2026-12-30 03:13 |
@@ -299,10 +300,11 @@ On the node today the wallet holds 49 Evaluator adapters that are the rank-1 can
 | [2526](wasm/RESEARCH_QUERY-2526/README.md) | RESEARCH_QUERY | won | 93.3% of 30 pairs | 2026-12-29 14:13 | 2026-12-30 03:40 |
 | [2532](wasm/PACKAGE_STATUS-2532/README.md) | PACKAGE_STATUS | won | 93.1% of 29 pairs | 2026-12-29 14:13 | 2026-12-30 03:54 |
 | [2540](wasm/CODE_REVIEW-2540/README.md) | CODE_REVIEW | won | 100.0% of 30 pairs | 2026-12-29 14:32 | 2026-12-30 04:06 |
+| [2851](https://devnode.telegraphprotocol.com/api/wasm/2851) | VULNERABILITY_TRIAGE | won | 86.7% of 30 pairs | 2026-12-30 21:53 | 2026-12-31 00:33 |
 
-### Since replaced (9)
+### Since replaced (13)
 
-Nine earlier adapters were canonical champions during Part 2 and have since lost rank 1, seven to other wallets and two to the wallet's own newer adapters. They stay in the git history and on the node.
+Thirteen earlier adapters were canonical champions during Part 2 and have since lost rank 1, eleven to other wallets and two to the wallet's own newer adapters. The 35 replaced Part 2 adapters are filed as hackathon entries next to the champions. They stay in the git history and on the node.
 
 | Registration | Intent | Replaced by |
 |---|---|---|
@@ -315,10 +317,14 @@ Nine earlier adapters were canonical champions during Part 2 and have since lost
 | 1557 | CODE_PATCH_VERIFY | registration 2336 (another wallet) |
 | 2014 | ONCHAIN_TX_LOOKUP | registration 2590 (another wallet) |
 | 2107 | THREAT_INTELLIGENCE | registration 1926 (the wallet's own adapter) |
+| 2396 | CARRIER_SERVICEABILITY | registration 2840 (another wallet) |
+| 2406 | CHATBOT_CONVERSATION | registration 2896 (another wallet) |
+| 2446 | WEATHER_FORECAST | registration 2654 (another wallet) |
+| 2511 | IMAGE_CAPTIONING | registration 2898 (another wallet) |
 
 ## Evaluation pool material
 
-Rows were uploaded between 2026-12-17 00:35 and 2026-12-28 15:39 UTC, signed with the registration wallet only. The node holds 119,973 rows for this wallet: 39,515 eligible, 76,663 in quarantine under the pool's rate limit, 3,781 rejected and 14 admitted. The node classes 106,797 of the rows as attested and 13,176 as unverified. 87 Intents are grounded in named public sources with a truth written from the source. The other 37 are constructed scenarios whose truth was computed by running code (the cards say which). Each Intent has a provenance card, except the 10 Intents added most recently, whose card records the node's counts and provenance only. The rows and their generators are protected evaluation material: they are not published here and go to reviewers through the private review path. The node's count per Intent and the hash of the sorted row hashes are in `eval-pool/node-state.json`, so a reviewer can match a delivered file to what the node holds.
+Rows were uploaded between 2026-12-17 00:35 and 2026-12-28 15:39 UTC, signed with the registration wallet only. The node holds 119,973 rows for this wallet. On 2026-12-31 10:54 UTC 40,550 were eligible, 75,592 in quarantine, 3,827 rejected and 4 admitted. The table below was read on 2026-12-30. The node classes 106,797 of the rows as attested and 13,176 as unverified. 87 Intents are grounded in named public sources with a truth written from the source. The other 37 are constructed scenarios whose truth was computed by running code (the cards say which). Each Intent has a provenance card, except the 10 Intents added most recently, whose card records the node's counts and provenance only. The rows and their generators are protected evaluation material: they are not published here and go to reviewers through the private review path. The node's count per Intent and the hash of the sorted row hashes are in `eval-pool/node-state.json`, so a reviewer can match a delivered file to what the node holds.
 
 | Intent | Rows on the node | Eligible | Node provenance class | Grounding | Provenance card |
 |---|---|---|---|---|---|
@@ -450,6 +456,10 @@ Rows were uploaded between 2026-12-17 00:35 and 2026-12-28 15:39 UTC, signed wit
 ## MCP use
 
 Each service has a real request answered through Telegraph MCP with the receipt kept: [evidence/mcp-evidence.md](evidence/mcp-evidence.md). Client: `tools/mcp_asks.py`, JSON-RPC over stdio to `@telegraphprotocol/telegraph-protocol-mcp` 2.4.0 (API-key mode, escrow rail). Network: the Telegraph devnode, Ethereum Sepolia testnet. Each ask cost 0.01 USD and settles in the next epoch.
+
+## Hackathon entries
+
+Every item above is filed as an entry of the Anjoman hackathon, under the Anjoman account of the registration wallet: 226 miner entries, 83 adapter entries (the champions and the replaced Part 2 adapters) and 116,161 evaluation entries, one for each row that the node has not rejected plus one per Intent that describes the whole batch. [submissions/README.md](submissions/README.md) explains how each entry was signed and sent and how to check it against the node. The `entries/` files there are the server's own copies of the entries.
 
 ## Reproduce
 
