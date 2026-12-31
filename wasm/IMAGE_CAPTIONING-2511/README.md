@@ -1,6 +1,8 @@
 # IMAGE_CAPTIONING adapter, registration 2511
 
-The node holds this adapter as **canonical** for IMAGE_CAPTIONING (active, champion: rank 1).
+> Since replaced: on 2026-12-31 the node held registration 2898 (another wallet) as the IMAGE_CAPTIONING champion. This adapter stays on the node as stage replaced.
+
+When this page was saved, the node held this adapter as **canonical** for IMAGE_CAPTIONING (active, champion: rank 1).
 
 - Decision: promoted: won the competition for IMAGE_CAPTIONING at 27 of 30 pairs vs the incumbent (registration 2266) at 27 of 30 (margin 2 pairs, corpus 5d322109d7f5); tied the incumbent (registration 2266) on the main sample, then won tie-break round 1 at 26 of 30 vs 24 of 30
 - Win rate on the node's hidden sample: 90.0% of 30 pairs; the baseline (incumbent) reached 90.0% of 30 pairs.
