@@ -1,22 +1,24 @@
 {
- "snapshot_at": "2026-12-31T02:52:24Z",
+ "snapshot_at": "2026-12-31T06:55:41Z",
  "account_wallet": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
  "signer": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
  "api": "https://backend.telegraphprotocol.com",
  "entries": {
-  "EVAL": 164,
-  "WASM": 83,
-  "MINER": 218
+  "MINER": 226,
+  "EVAL": 99243,
+  "WASM": 83
  },
- "miner_entries": 218,
+ "miner_entries": 226,
  "wasm_entries": 83,
  "eval_batch_entries": 124,
- "eval_row_entries": 40,
+ "eval_row_entries": 99119,
+ "eval_row_entries_signed_api": 54,
+ "eval_row_entries_submit_page": 99065,
  "eval_rows_on_node": 119973,
  "eval_rows_by_state": {
-  "quarantine": 76151,
-  "eligible": 39981,
-  "rejected": 3812,
-  "admitted": 29
+  "quarantine": 75816,
+  "eligible": 40217,
+  "rejected": 3814,
+  "admitted": 126
  }
 }

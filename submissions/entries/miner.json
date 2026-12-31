@@ -1144,6 +1144,35 @@
   "updatedAt": "2026-12-31T02:21:11.236Z"
  },
  {
+  "id": "55b0c180-d943-4768-946c-b7947a279317",
+  "season": 2,
+  "part": 2,
+  "track": "MINER",
+  "itemId": 6643,
+  "itemKey": null,
+  "itemLabel": "sextant-stay-rates",
+  "projectName": "Sextant Stay Rates (Telegraph miner 6643)",
+  "githubUrl": "https://github.com/zkprobe/sextant-miners",
+  "accessUrl": "https://sextant-miners.vercel.app/stay-rates",
+  "demoUrl": "",
+  "liveUrl": "https://sextant-miners.vercel.app/",
+  "missions": [
+   "personal-agent",
+   "consumer-automation"
+  ],
+  "howToRun": "Through Telegraph MCP: add @telegraphprotocol/telegraph-protocol-mcp from the Anjoman Integrations page and call telegraph_ask_miner with miner \"sextant-stay-rates\", intent \"HOTEL_AVAILABILITY_GENERAL\", payment \"escrow\" and the request as the question. Directly: curl -G 'https://sextant-miners.vercel.app/stay-rates' --data-urlencode 'question=<your request>'. The node record: curl -s https://devnode.telegraphprotocol.com/api/miners/6643. Source code: https://github.com/zkprobe/sextant-miners (lib/ holds one module per miner). Run one route locally with node test/call.mjs <route> \"<question>\" as described in https://github.com/zkprobe/sextant-miners/blob/main/README.md.",
+  "evidence": "Node record: https://devnode.telegraphprotocol.com/api/miners/6643. Validation: https://devnode.telegraphprotocol.com/api/miners/6643/validation. Registered descriptor served at https://sextant-miners.vercel.app/d/sextant-stay-rates.yaml with SHA-256 b08b25f1dfba0633bdb001de47cf5d3196ae6a960a3f86262bb729598fd7a95b, equal to public/d/sextant-stay-rates.yaml and public/d/manifest.json in https://github.com/zkprobe/sextant-miners. The updateMiner transaction is recorded in public/d/updates.jsonl there. MCP evidence for the Intent: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-evidence.md.",
+  "publicSummary": "Sextant Stay Rates. Live hotel availability and the lowest nightly rate for a named hotel and stay. The hotel is matched to its TripAdvisor property through Wikidata or the Xotelo city list, then Xotelo returns the current offers of booking channels such as Booking.com, Expedia, Agoda and the hotel's own site. Rooms count as available when at least one channel quotes the whole stay. Registered as Telegraph miner 6643 for HOTEL_AVAILABILITY_GENERAL.",
+  "contentLinks": [],
+  "details": {
+   "mcp": "Client: @telegraphprotocol/telegraph-protocol-mcp 2.4.0. It was started with npx and driven over stdio JSON-RPC in API key mode (tools/mcp_asks.py in the repository). Tool: telegraph_ask_miner with the escrow payment rail. Network: the Telegraph devnode on Ethereum Sepolia testnet. No ask was made for HOTEL_AVAILABILITY itself. The mission-related evidence is the four-stage procurement audit run on 2026-12-20 19:22:49 UTC (tools/mcp_procurement_agent.py) for supplier Nokia Oyj (FI01120389), invoice INV-2026-8840: VENDOR_VERIFY_GENERAL via vendor-onboarding-verifier, receipt 0x2bb00a1a3b2f27fd2f92de8ebe836e5992b94cc9f029958fcef0d14568c9bb64, epoch 236; SANCTIONS_SCREENING_MATCH_GENERAL via 0-official-sanctions-check, receipt 0x1b9a20cb6edb4fff91316697744a4bd8fe09d71a4141967d416e0c8055bf8639, epoch 236; CORPORATE_REGISTRY_LOOKUP_GENERAL via european-company-registers, receipt 0xb9ad30b5aab0605a32ebe88d46d03b2c45566d69c2612f21a8ed564809116a65, epoch 236; INVOICE_LEDGER_RECONCILE_GENERAL via three-way-invoice-reconciler, receipt 0x84bd4378792d0c41f61055bc0fbd6edb2568b03b3b3631ad11f6ef387427a613, epoch 236. Decision: APPROVE_SHORT_PAY_TO_GOODS_RECEIPT. Total cost 0.04 USD. Record: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-procurement-audit.json",
+   "pairs": "Miner identity: registration 6643, slug sextant-stay-rates, wallet 0x8b224783fe5b3c52b7db0cb9b1754f8812b75287, registered 2026-12-20T16:08:00Z in transaction 0x08ddc28c49a9422ace81e997edf16a9fdf8fdbd630e6388afbfdc916be9a2b67 on Ethereum Sepolia. Descriptor: https://sextant-miners.vercel.app/d/sextant-stay-rates.yaml (SHA-256 b08b25f1dfba0633bdb001de47cf5d3196ae6a960a3f86262bb729598fd7a95b). Miner and Intent pairs: HOTEL_AVAILABILITY_GENERAL through GET https://sextant-miners.vercel.app/stay-rates. Quality: rebuilt and pointed at this descriptor with updateMiner on 2026-12-31; node validation is running. It has not been scored in an epoch yet. Availability: activation status pending on the node, hosted on Vercel, no authentication. Serving conditions: up to 5 requests per second, minimum price 0.01 USDC per request, circuit breaker after 5 failures with a 30 second cooldown. Every answer is HTTP 200 JSON with answer, reason, confidence and the Intent's own fields."
+  },
+  "signerAddress": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "createdAt": "2026-12-31T05:32:01.636Z",
+  "updatedAt": "2026-12-31T05:32:01.636Z"
+ },
+ {
   "id": "606da679-9850-4466-8800-12fb9c9a2fe4",
   "season": 2,
   "part": 2,
@@ -1724,6 +1753,37 @@
   "updatedAt": "2026-12-31T02:22:09.738Z"
  },
  {
+  "id": "1a88a6a2-68d0-4a31-b871-ebd16ac8afcf",
+  "season": 2,
+  "part": 2,
+  "track": "MINER",
+  "itemId": 6731,
+  "itemKey": null,
+  "itemLabel": "sextant-market-cap",
+  "projectName": "Sextant Market Cap (Telegraph miner 6731)",
+  "githubUrl": "https://github.com/zkprobe/sextant-miners",
+  "accessUrl": "https://sextant-miners.vercel.app/market-cap",
+  "demoUrl": "",
+  "liveUrl": "https://sextant-miners.vercel.app/",
+  "missions": [
+   "stablecoin",
+   "institutional-markets",
+   "personal-agent",
+   "mining-and-power"
+  ],
+  "howToRun": "Through Telegraph MCP: add @telegraphprotocol/telegraph-protocol-mcp from the Anjoman Integrations page and call telegraph_ask_miner with miner \"sextant-market-cap\", intent \"FINANCIAL_DATA_GENERAL\", payment \"escrow\" and the request as the question. Directly: curl -G 'https://sextant-miners.vercel.app/market-cap' --data-urlencode 'question=<your request>'. The node record: curl -s https://devnode.telegraphprotocol.com/api/miners/6731. Source code: https://github.com/zkprobe/sextant-miners (lib/ holds one module per miner). Run one route locally with node test/call.mjs <route> \"<question>\" as described in https://github.com/zkprobe/sextant-miners/blob/main/README.md.",
+  "evidence": "Node record: https://devnode.telegraphprotocol.com/api/miners/6731. Validation: https://devnode.telegraphprotocol.com/api/miners/6731/validation. Registered descriptor served at https://sextant-miners.vercel.app/d/sextant-market-cap.yaml with SHA-256 a2a45f6817c35f7b57ab7b8d373451a14e93933f1b489d83dff9bd7ac6987493, equal to public/d/sextant-market-cap.yaml and public/d/manifest.json in https://github.com/zkprobe/sextant-miners. The updateMiner transaction is recorded in public/d/updates.jsonl there. MCP evidence for the Intent: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-evidence.md.",
+  "publicSummary": "Sextant Market Cap. Market capitalisation and dated fundamentals for companies, tokens and markets. US listed companies: shares outstanding and 10-K or 10-Q figures (revenue, net income, EPS, assets, cash flow) from SEC EDGAR XBRL company facts, with the live market capitalisation from Nasdaq. Tokens: CoinPaprika, CoinLore or CoinGecko. Chain and protocol TVL from DefiLlama and US public debt from Treasury FiscalData. Registered as Telegraph miner 6731 for FINANCIAL_DATA_GENERAL.",
+  "contentLinks": [],
+  "details": {
+   "mcp": "Client: @telegraphprotocol/telegraph-protocol-mcp 2.4.0. It was started with npx and driven over stdio JSON-RPC in API key mode (tools/mcp_asks.py in the repository). Tool: telegraph_ask_miner with the escrow payment rail. Network: the Telegraph devnode on Ethereum Sepolia testnet. Request at 2026-12-24 01:06:23 UTC to our miner asuraproof-market-metrics, which serves the same Intent for FINANCIAL_DATA_GENERAL: \"Give the market cap and 24h trading volume for Ethereum.\" Result: {\"asset\": \"Ethereum (ETH)\", \"market_cap_usd\": 186097059288, \"volume_24h_usd\": 8652095367, \"metrics\": \"Price $1521.28, 24h change -0.33%, Circulating supply 122,329,230, FDV $186,097,059,288\", \"as_of\": \"2026-12-24T01:06:26.981Z\"} Cost: 0.01 USD (10000 micro USDC). Receipt hash 0x8b9b50e64d7b19af042f3f0b39c572c529fdd638d43c00f7ce45574111629a1c, signal hash 0x98b85f3c57b39535f1d8103c0d9ccbc08088725bf100d93a0fad3a88196aee1f, rail escrow, settled in epoch 261. The full record with the raw answer is in evidence/mcp-receipts.json: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-evidence.md",
+   "pairs": "Miner identity: registration 6731, slug sextant-market-cap, wallet 0x8b224783fe5b3c52b7db0cb9b1754f8812b75287, registered 2026-12-21T14:38:26Z in transaction 0xf8e0169e568d219013e82e475b69effd6e3839f1d2c674712276bffc3a7964b7 on Ethereum Sepolia. Descriptor: https://sextant-miners.vercel.app/d/sextant-market-cap.yaml (SHA-256 a2a45f6817c35f7b57ab7b8d373451a14e93933f1b489d83dff9bd7ac6987493). Miner and Intent pairs: FINANCIAL_DATA_GENERAL through GET https://sextant-miners.vercel.app/market-cap. Quality: node validation approved, 3 of 5 graded questions passed (decided 2026-12-31T05:30:08Z). It has not been scored in an epoch yet. Availability: activation status pending on the node, hosted on Vercel, no authentication. Serving conditions: up to 5 requests per second, minimum price 0.01 USDC per request, circuit breaker after 5 failures with a 30 second cooldown. Every answer is HTTP 200 JSON with answer, reason, confidence and the Intent's own fields."
+  },
+  "signerAddress": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "createdAt": "2026-12-31T05:32:06.587Z",
+  "updatedAt": "2026-12-31T06:11:24.099Z"
+ },
+ {
   "id": "29b60aa3-b9e1-4206-9541-3e52e8eb5d61",
   "season": 2,
   "part": 2,
@@ -1751,6 +1811,35 @@
   "signerAddress": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
   "createdAt": "2026-12-31T02:22:12.951Z",
   "updatedAt": "2026-12-31T02:22:12.951Z"
+ },
+ {
+  "id": "0b861c76-b634-4b4b-bdc4-1ba17d1a195c",
+  "season": 2,
+  "part": 2,
+  "track": "MINER",
+  "itemId": 6733,
+  "itemKey": null,
+  "itemLabel": "sextant-return-terms",
+  "projectName": "Sextant Return Terms (Telegraph miner 6733)",
+  "githubUrl": "https://github.com/zkprobe/sextant-miners",
+  "accessUrl": "https://sextant-miners.vercel.app/return-terms",
+  "demoUrl": "",
+  "liveUrl": "https://sextant-miners.vercel.app/",
+  "missions": [
+   "consumer-automation",
+   "business-commerce"
+  ],
+  "howToRun": "Through Telegraph MCP: add @telegraphprotocol/telegraph-protocol-mcp from the Anjoman Integrations page and call telegraph_ask_miner with miner \"sextant-return-terms\", intent \"RETURN_POLICY_VERIFY_GENERAL\", payment \"escrow\" and the request as the question. Directly: curl -G 'https://sextant-miners.vercel.app/return-terms' --data-urlencode 'question=<your request>'. The node record: curl -s https://devnode.telegraphprotocol.com/api/miners/6733. Source code: https://github.com/zkprobe/sextant-miners (lib/ holds one module per miner). Run one route locally with node test/call.mjs <route> \"<question>\" as described in https://github.com/zkprobe/sextant-miners/blob/main/README.md.",
+  "evidence": "Node record: https://devnode.telegraphprotocol.com/api/miners/6733. Validation: https://devnode.telegraphprotocol.com/api/miners/6733/validation. Registered descriptor served at https://sextant-miners.vercel.app/d/sextant-return-terms.yaml with SHA-256 69bead5212753d0e2deb72a94d3439a0d1ed7379ab552fadc0ec7b9cd9bb5796, equal to public/d/sextant-return-terms.yaml and public/d/manifest.json in https://github.com/zkprobe/sextant-miners. The updateMiner transaction is recorded in public/d/updates.jsonl there. MCP evidence for the Intent: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-evidence.md.",
+  "publicSummary": "Sextant Return Terms. A retailer's return window in days with its conditions and exceptions, read from the retailer's own live return policy page (or its latest Internet Archive capture when the live page refuses automated reads) and whether a purchase made on a given date can still be returned. Policy text carried in the question is used as given. Registered as Telegraph miner 6733 for RETURN_POLICY_VERIFY_GENERAL.",
+  "contentLinks": [],
+  "details": {
+   "mcp": "Client: @telegraphprotocol/telegraph-protocol-mcp 2.4.0. It was started with npx and driven over stdio JSON-RPC in API key mode (tools/mcp_asks.py in the repository). Tool: telegraph_ask_miner with the escrow payment rail. Network: the Telegraph devnode on Ethereum Sepolia testnet. No ask was made for RETURN_POLICY_VERIFY itself. The mission-related evidence is the four-stage procurement audit run on 2026-12-20 19:22:49 UTC (tools/mcp_procurement_agent.py) for supplier Nokia Oyj (FI01120389), invoice INV-2026-8840: VENDOR_VERIFY_GENERAL via vendor-onboarding-verifier, receipt 0x2bb00a1a3b2f27fd2f92de8ebe836e5992b94cc9f029958fcef0d14568c9bb64, epoch 236; SANCTIONS_SCREENING_MATCH_GENERAL via 0-official-sanctions-check, receipt 0x1b9a20cb6edb4fff91316697744a4bd8fe09d71a4141967d416e0c8055bf8639, epoch 236; CORPORATE_REGISTRY_LOOKUP_GENERAL via european-company-registers, receipt 0xb9ad30b5aab0605a32ebe88d46d03b2c45566d69c2612f21a8ed564809116a65, epoch 236; INVOICE_LEDGER_RECONCILE_GENERAL via three-way-invoice-reconciler, receipt 0x84bd4378792d0c41f61055bc0fbd6edb2568b03b3b3631ad11f6ef387427a613, epoch 236. Decision: APPROVE_SHORT_PAY_TO_GOODS_RECEIPT. Total cost 0.04 USD. Record: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-procurement-audit.json",
+   "pairs": "Miner identity: registration 6733, slug sextant-return-terms, wallet 0x8b224783fe5b3c52b7db0cb9b1754f8812b75287, registered 2026-12-21T14:38:27Z in transaction 0x7a0fe95cb239a4ecdf589fef2e85fcb38f04390a5b55866ae5ede4f74b3a0965 on Ethereum Sepolia. Descriptor: https://sextant-miners.vercel.app/d/sextant-return-terms.yaml (SHA-256 69bead5212753d0e2deb72a94d3439a0d1ed7379ab552fadc0ec7b9cd9bb5796). Miner and Intent pairs: RETURN_POLICY_VERIFY_GENERAL through GET https://sextant-miners.vercel.app/return-terms. Quality: node validation rejected, 1 of 5 graded questions passed (decided 2026-12-31T05:29:33Z). It has not been scored in an epoch yet. Availability: activation status pending on the node, hosted on Vercel, no authentication. Serving conditions: up to 5 requests per second, minimum price 0.01 USDC per request, circuit breaker after 5 failures with a 30 second cooldown. Every answer is HTTP 200 JSON with answer, reason, confidence and the Intent's own fields."
+  },
+  "signerAddress": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "createdAt": "2026-12-31T05:32:14.393Z",
+  "updatedAt": "2026-12-31T05:32:14.393Z"
  },
  {
   "id": "73cba8ce-eb4d-4e3d-83cb-593c4069f4ad",
@@ -2361,6 +2450,35 @@
   "updatedAt": "2026-12-31T02:23:22.651Z"
  },
  {
+  "id": "c2b1caf2-8a42-40f5-ada2-e231fa34473e",
+  "season": 2,
+  "part": 2,
+  "track": "MINER",
+  "itemId": 6829,
+  "itemKey": null,
+  "itemLabel": "sextant-swap-route",
+  "projectName": "Sextant Swap Route (Telegraph miner 6829)",
+  "githubUrl": "https://github.com/zkprobe/sextant-miners",
+  "accessUrl": "https://sextant-miners.vercel.app/swap-route",
+  "demoUrl": "",
+  "liveUrl": "https://sextant-miners.vercel.app/",
+  "missions": [
+   "exchange",
+   "web3-defi"
+  ],
+  "howToRun": "Through Telegraph MCP: add @telegraphprotocol/telegraph-protocol-mcp from the Anjoman Integrations page and call telegraph_ask_miner with miner \"sextant-swap-route\", intent \"OPTIMAL_EXECUTION_ROUTE_GENERAL\", payment \"escrow\" and the request as the question. Directly: curl -G 'https://sextant-miners.vercel.app/swap-route' --data-urlencode 'question=<your request>'. The node record: curl -s https://devnode.telegraphprotocol.com/api/miners/6829. Source code: https://github.com/zkprobe/sextant-miners (lib/ holds one module per miner). Run one route locally with node test/call.mjs <route> \"<question>\" as described in https://github.com/zkprobe/sextant-miners/blob/main/README.md.",
+  "evidence": "Node record: https://devnode.telegraphprotocol.com/api/miners/6829. Validation: https://devnode.telegraphprotocol.com/api/miners/6829/validation. Registered descriptor served at https://sextant-miners.vercel.app/d/sextant-swap-route.yaml with SHA-256 6ada3f3a6c4604a4bd03f460605db225ac69b8344b94d7ee7ec35c34a5308e1c, equal to public/d/sextant-swap-route.yaml and public/d/manifest.json in https://github.com/zkprobe/sextant-miners. The updateMiner transaction is recorded in public/d/updates.jsonl there. MCP evidence for the Intent: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-evidence.md.",
+  "publicSummary": "Sextant Swap Route. USDC received for selling exactly 1 ETH on Ethereum mainnet through the best route. On-chain quotes from Uniswap V3 (0.01, 0.05 and 0.3 percent pools), Uniswap V2, SushiSwap and Curve tricrypto are read with eth_call and compared with CoW Protocol and OpenOcean quotes. Registered as Telegraph miner 6829 for OPTIMAL_EXECUTION_ROUTE_GENERAL.",
+  "contentLinks": [],
+  "details": {
+   "mcp": "Client: @telegraphprotocol/telegraph-protocol-mcp 2.4.0. It was started with npx and driven over stdio JSON-RPC in API key mode (tools/mcp_asks.py in the repository). Tool: telegraph_ask_miner with the escrow payment rail. Network: the Telegraph devnode on Ethereum Sepolia testnet. Request at 2026-12-28 11:39:38 UTC to our miner asuraproof-execution-router, which serves the same Intent for OPTIMAL_EXECUTION_ROUTE_GENERAL: \"What is the optimal execution output in 6-decimal USDC base units for selling 1 ETH into USDC?\" Result: {\"amount_out\": 3250000000} Cost: 0.01 USD (10000 micro USDC). Receipt hash 0x579ce2a2b7db52d38303da7198bf081e53b2bee5c4fbb1bd2f3c20c538c23874, signal hash 0xc0349a2dce9716e3bf453ed0145690d3b6fae0d6cc0437a0d82283b5f38fbc15, rail escrow, settled in epoch 294. The full record with the raw answer is in evidence/mcp-receipts.json: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-evidence.md",
+   "pairs": "Miner identity: registration 6829, slug sextant-swap-route, wallet 0x8b224783fe5b3c52b7db0cb9b1754f8812b75287, registered 2026-12-21T21:28:02Z in transaction 0xda6e6d1e77f59ce2a32d9539ac8cd594a1e2a717b63f976fa51a482a033f5469 on Ethereum Sepolia. Descriptor: https://sextant-miners.vercel.app/d/sextant-swap-route.yaml (SHA-256 6ada3f3a6c4604a4bd03f460605db225ac69b8344b94d7ee7ec35c34a5308e1c). Miner and Intent pairs: OPTIMAL_EXECUTION_ROUTE_GENERAL through GET https://sextant-miners.vercel.app/swap-route. Quality: node validation rejected, 0 of 5 graded questions passed (decided 2026-12-31T05:31:56Z). It has not been scored in an epoch yet. Availability: activation status pending on the node, hosted on Vercel, no authentication. Serving conditions: up to 5 requests per second, minimum price 0.01 USDC per request, circuit breaker after 5 failures with a 30 second cooldown. Every answer is HTTP 200 JSON with answer, reason, confidence and the Intent's own fields."
+  },
+  "signerAddress": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "createdAt": "2026-12-31T05:32:15.276Z",
+  "updatedAt": "2026-12-31T05:32:15.276Z"
+ },
+ {
   "id": "c4aef175-7354-4dc0-98af-e2811cc029c7",
   "season": 2,
   "part": 2,
@@ -2903,6 +3021,35 @@
   "signerAddress": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
   "createdAt": "2026-12-31T02:24:18.316Z",
   "updatedAt": "2026-12-31T02:24:18.316Z"
+ },
+ {
+  "id": "ecd971a9-25f4-42b4-bc51-b561b66385d5",
+  "season": 2,
+  "part": 2,
+  "track": "MINER",
+  "itemId": 6851,
+  "itemKey": null,
+  "itemLabel": "sextant-media-provenance",
+  "projectName": "Sextant Media Provenance (Telegraph miner 6851)",
+  "githubUrl": "https://github.com/zkprobe/sextant-miners",
+  "accessUrl": "https://sextant-miners.vercel.app/media-provenance",
+  "demoUrl": "",
+  "liveUrl": "https://sextant-miners.vercel.app/",
+  "missions": [
+   "conflict-intelligence",
+   "consumer-platform"
+  ],
+  "howToRun": "Through Telegraph MCP: add @telegraphprotocol/telegraph-protocol-mcp from the Anjoman Integrations page and call telegraph_ask_miner with miner \"sextant-media-provenance\", intent \"MEDIA_AUTHENTICITY_CHECK_GENERAL\", payment \"escrow\" and the request as the question. Directly: curl -G 'https://sextant-miners.vercel.app/media-provenance' --data-urlencode 'question=<your request>'. The node record: curl -s https://devnode.telegraphprotocol.com/api/miners/6851. Source code: https://github.com/zkprobe/sextant-miners (lib/ holds one module per miner). Run one route locally with node test/call.mjs <route> \"<question>\" as described in https://github.com/zkprobe/sextant-miners/blob/main/README.md.",
+  "evidence": "Node record: https://devnode.telegraphprotocol.com/api/miners/6851. Validation: https://devnode.telegraphprotocol.com/api/miners/6851/validation. Registered descriptor served at https://sextant-miners.vercel.app/d/sextant-media-provenance.yaml with SHA-256 def133f552e9b64e3df9db5aa838415126ab1c92e3b818d033b7e50cfcd05af4, equal to public/d/sextant-media-provenance.yaml and public/d/manifest.json in https://github.com/zkprobe/sextant-miners. The updateMiner transaction is recorded in public/d/updates.jsonl there. MCP evidence for the Intent: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-evidence.md.",
+  "publicSummary": "Sextant Media Provenance. Whether an image is an authentic photograph, edited or AI-generated, decided from provenance first: the Wikimedia Commons file record (author, date, source, licence, AI-generated categories) and the file's own metadata (EXIF, XMP digital source type, C2PA manifest, generator text chunks). Without provenance the verdict stays Likely or Inconclusive. Registered as Telegraph miner 6851 for MEDIA_AUTHENTICITY_CHECK_GENERAL.",
+  "contentLinks": [],
+  "details": {
+   "mcp": "Client: @telegraphprotocol/telegraph-protocol-mcp 2.4.0. It was started with npx and driven over stdio JSON-RPC in API key mode (tools/mcp_asks.py in the repository). Tool: telegraph_ask_miner with the escrow payment rail. Network: the Telegraph devnode on Ethereum Sepolia testnet. No ask was made for MEDIA_AUTHENTICITY_CHECK itself. The mission-related evidence is the four-stage procurement audit run on 2026-12-20 19:22:49 UTC (tools/mcp_procurement_agent.py) for supplier Nokia Oyj (FI01120389), invoice INV-2026-8840: VENDOR_VERIFY_GENERAL via vendor-onboarding-verifier, receipt 0x2bb00a1a3b2f27fd2f92de8ebe836e5992b94cc9f029958fcef0d14568c9bb64, epoch 236; SANCTIONS_SCREENING_MATCH_GENERAL via 0-official-sanctions-check, receipt 0x1b9a20cb6edb4fff91316697744a4bd8fe09d71a4141967d416e0c8055bf8639, epoch 236; CORPORATE_REGISTRY_LOOKUP_GENERAL via european-company-registers, receipt 0xb9ad30b5aab0605a32ebe88d46d03b2c45566d69c2612f21a8ed564809116a65, epoch 236; INVOICE_LEDGER_RECONCILE_GENERAL via three-way-invoice-reconciler, receipt 0x84bd4378792d0c41f61055bc0fbd6edb2568b03b3b3631ad11f6ef387427a613, epoch 236. Decision: APPROVE_SHORT_PAY_TO_GOODS_RECEIPT. Total cost 0.04 USD. Record: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-procurement-audit.json",
+   "pairs": "Miner identity: registration 6851, slug sextant-media-provenance, wallet 0x8b224783fe5b3c52b7db0cb9b1754f8812b75287, registered 2026-12-22T01:31:21Z in transaction 0xb9e56f128f25b11280572678e2944448aca4f46671ba0369a863416b07aff8d6 on Ethereum Sepolia. Descriptor: https://sextant-miners.vercel.app/d/sextant-media-provenance.yaml (SHA-256 def133f552e9b64e3df9db5aa838415126ab1c92e3b818d033b7e50cfcd05af4). Miner and Intent pairs: MEDIA_AUTHENTICITY_CHECK_GENERAL through GET https://sextant-miners.vercel.app/media-provenance. Quality: node validation approved, 5 of 5 graded questions passed (decided 2026-12-31T05:32:21Z). It has not been scored in an epoch yet. Availability: activation status pending on the node, hosted on Vercel, no authentication. Serving conditions: up to 5 requests per second, minimum price 0.01 USDC per request, circuit breaker after 5 failures with a 30 second cooldown. Every answer is HTTP 200 JSON with answer, reason, confidence and the Intent's own fields."
+  },
+  "signerAddress": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "createdAt": "2026-12-31T05:32:21.641Z",
+  "updatedAt": "2026-12-31T06:11:31.940Z"
  },
  {
   "id": "99387207-48b8-4af3-af55-99bed399c49b",
@@ -5242,6 +5389,64 @@
   "updatedAt": "2026-12-31T02:28:42.847Z"
  },
  {
+  "id": "0f0c0449-c0e7-4bc7-a239-20788d94b35b",
+  "season": 2,
+  "part": 2,
+  "track": "MINER",
+  "itemId": 6969,
+  "itemKey": null,
+  "itemLabel": "sextant-night-audit",
+  "projectName": "Sextant Night Audit (Telegraph miner 6969)",
+  "githubUrl": "https://github.com/zkprobe/sextant-miners",
+  "accessUrl": "https://sextant-miners.vercel.app/night-audit",
+  "demoUrl": "",
+  "liveUrl": "https://sextant-miners.vercel.app/",
+  "missions": [
+   "personal-agent",
+   "consumer-automation"
+  ],
+  "howToRun": "Through Telegraph MCP: add @telegraphprotocol/telegraph-protocol-mcp from the Anjoman Integrations page and call telegraph_ask_miner with miner \"sextant-night-audit\", intent \"HOTEL_AVAILABILITY_GENERAL\", payment \"escrow\" and the request as the question. Directly: curl -G 'https://sextant-miners.vercel.app/night-audit' --data-urlencode 'question=<your request>'. The node record: curl -s https://devnode.telegraphprotocol.com/api/miners/6969. Source code: https://github.com/zkprobe/sextant-miners (lib/ holds one module per miner). Run one route locally with node test/call.mjs <route> \"<question>\" as described in https://github.com/zkprobe/sextant-miners/blob/main/README.md.",
+  "evidence": "Node record: https://devnode.telegraphprotocol.com/api/miners/6969. Validation: https://devnode.telegraphprotocol.com/api/miners/6969/validation. Registered descriptor served at https://sextant-miners.vercel.app/d/sextant-night-audit.yaml with SHA-256 b866808d22c157f3563e74e5080800933dbbfbe9f944b1ada4c6407966440bce, equal to public/d/sextant-night-audit.yaml and public/d/manifest.json in https://github.com/zkprobe/sextant-miners. The updateMiner transaction is recorded in public/d/updates.jsonl there. MCP evidence for the Intent: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-evidence.md.",
+  "publicSummary": "Sextant Night Audit. Night-by-night hotel availability audit. Every night of the stay is quoted on its own through Xotelo next to the whole stay, so one sold-out night makes the stay unavailable and the answer lists the lowest rate of each night. Questions that carry their own allotments, stop-sell, minimum stay or closed-to-arrival rules are decided from those rules. Registered as Telegraph miner 6969 for HOTEL_AVAILABILITY_GENERAL.",
+  "contentLinks": [],
+  "details": {
+   "mcp": "Client: @telegraphprotocol/telegraph-protocol-mcp 2.4.0. It was started with npx and driven over stdio JSON-RPC in API key mode (tools/mcp_asks.py in the repository). Tool: telegraph_ask_miner with the escrow payment rail. Network: the Telegraph devnode on Ethereum Sepolia testnet. No ask was made for HOTEL_AVAILABILITY itself. The mission-related evidence is the four-stage procurement audit run on 2026-12-20 19:22:49 UTC (tools/mcp_procurement_agent.py) for supplier Nokia Oyj (FI01120389), invoice INV-2026-8840: VENDOR_VERIFY_GENERAL via vendor-onboarding-verifier, receipt 0x2bb00a1a3b2f27fd2f92de8ebe836e5992b94cc9f029958fcef0d14568c9bb64, epoch 236; SANCTIONS_SCREENING_MATCH_GENERAL via 0-official-sanctions-check, receipt 0x1b9a20cb6edb4fff91316697744a4bd8fe09d71a4141967d416e0c8055bf8639, epoch 236; CORPORATE_REGISTRY_LOOKUP_GENERAL via european-company-registers, receipt 0xb9ad30b5aab0605a32ebe88d46d03b2c45566d69c2612f21a8ed564809116a65, epoch 236; INVOICE_LEDGER_RECONCILE_GENERAL via three-way-invoice-reconciler, receipt 0x84bd4378792d0c41f61055bc0fbd6edb2568b03b3b3631ad11f6ef387427a613, epoch 236. Decision: APPROVE_SHORT_PAY_TO_GOODS_RECEIPT. Total cost 0.04 USD. Record: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-procurement-audit.json",
+   "pairs": "Miner identity: registration 6969, slug sextant-night-audit, wallet 0x8b224783fe5b3c52b7db0cb9b1754f8812b75287, registered 2026-12-22T13:35:55Z in transaction 0x4c5767261b0259bbdeb500a4ee93a769be12bb027fd48b9f0d47820d093a64a9 on Ethereum Sepolia. Descriptor: https://sextant-miners.vercel.app/d/sextant-night-audit.yaml (SHA-256 b866808d22c157f3563e74e5080800933dbbfbe9f944b1ada4c6407966440bce). Miner and Intent pairs: HOTEL_AVAILABILITY_GENERAL through GET https://sextant-miners.vercel.app/night-audit. Quality: node validation rejected, 0 of 4 graded questions passed (decided 2026-12-31T05:31:33Z). It has not been scored in an epoch yet. Availability: activation status pending on the node, hosted on Vercel, no authentication. Serving conditions: up to 5 requests per second, minimum price 0.01 USDC per request, circuit breaker after 5 failures with a 30 second cooldown. Every answer is HTTP 200 JSON with answer, reason, confidence and the Intent's own fields."
+  },
+  "signerAddress": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "createdAt": "2026-12-31T05:32:25.322Z",
+  "updatedAt": "2026-12-31T05:32:25.322Z"
+ },
+ {
+  "id": "d6f0d9f9-8cd3-47f3-8859-db39df520229",
+  "season": 2,
+  "part": 2,
+  "track": "MINER",
+  "itemId": 6970,
+  "itemKey": null,
+  "itemLabel": "sextant-return-archive",
+  "projectName": "Sextant Return Archive (Telegraph miner 6970)",
+  "githubUrl": "https://github.com/zkprobe/sextant-miners",
+  "accessUrl": "https://sextant-miners.vercel.app/return-archive",
+  "demoUrl": "",
+  "liveUrl": "https://sextant-miners.vercel.app/",
+  "missions": [
+   "consumer-automation",
+   "business-commerce"
+  ],
+  "howToRun": "Through Telegraph MCP: add @telegraphprotocol/telegraph-protocol-mcp from the Anjoman Integrations page and call telegraph_ask_miner with miner \"sextant-return-archive\", intent \"RETURN_POLICY_VERIFY_GENERAL\", payment \"escrow\" and the request as the question. Directly: curl -G 'https://sextant-miners.vercel.app/return-archive' --data-urlencode 'question=<your request>'. The node record: curl -s https://devnode.telegraphprotocol.com/api/miners/6970. Source code: https://github.com/zkprobe/sextant-miners (lib/ holds one module per miner). Run one route locally with node test/call.mjs <route> \"<question>\" as described in https://github.com/zkprobe/sextant-miners/blob/main/README.md.",
+  "evidence": "Node record: https://devnode.telegraphprotocol.com/api/miners/6970. Validation: https://devnode.telegraphprotocol.com/api/miners/6970/validation. Registered descriptor served at https://sextant-miners.vercel.app/d/sextant-return-archive.yaml with SHA-256 4b76a0eaa4ec13e22fa863638277c932791fad08fc21c8a9ab512332f6710b12, equal to public/d/sextant-return-archive.yaml and public/d/manifest.json in https://github.com/zkprobe/sextant-miners. The updateMiner transaction is recorded in public/d/updates.jsonl there. MCP evidence for the Intent: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-evidence.md.",
+  "publicSummary": "Sextant Return Archive. A retailer's return policy as it stood on a given date, read from the Internet Archive snapshot of the retailer's policy page closest to that date, with the snapshot time and link. Without a date it reads the latest snapshot. Registered as Telegraph miner 6970 for RETURN_POLICY_VERIFY_GENERAL.",
+  "contentLinks": [],
+  "details": {
+   "mcp": "Client: @telegraphprotocol/telegraph-protocol-mcp 2.4.0. It was started with npx and driven over stdio JSON-RPC in API key mode (tools/mcp_asks.py in the repository). Tool: telegraph_ask_miner with the escrow payment rail. Network: the Telegraph devnode on Ethereum Sepolia testnet. No ask was made for RETURN_POLICY_VERIFY itself. The mission-related evidence is the four-stage procurement audit run on 2026-12-20 19:22:49 UTC (tools/mcp_procurement_agent.py) for supplier Nokia Oyj (FI01120389), invoice INV-2026-8840: VENDOR_VERIFY_GENERAL via vendor-onboarding-verifier, receipt 0x2bb00a1a3b2f27fd2f92de8ebe836e5992b94cc9f029958fcef0d14568c9bb64, epoch 236; SANCTIONS_SCREENING_MATCH_GENERAL via 0-official-sanctions-check, receipt 0x1b9a20cb6edb4fff91316697744a4bd8fe09d71a4141967d416e0c8055bf8639, epoch 236; CORPORATE_REGISTRY_LOOKUP_GENERAL via european-company-registers, receipt 0xb9ad30b5aab0605a32ebe88d46d03b2c45566d69c2612f21a8ed564809116a65, epoch 236; INVOICE_LEDGER_RECONCILE_GENERAL via three-way-invoice-reconciler, receipt 0x84bd4378792d0c41f61055bc0fbd6edb2568b03b3b3631ad11f6ef387427a613, epoch 236. Decision: APPROVE_SHORT_PAY_TO_GOODS_RECEIPT. Total cost 0.04 USD. Record: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-procurement-audit.json",
+   "pairs": "Miner identity: registration 6970, slug sextant-return-archive, wallet 0x8b224783fe5b3c52b7db0cb9b1754f8812b75287, registered 2026-12-22T13:35:55Z in transaction 0xaea3b139039630d30dc2357cbfa6915373b06d102dd3039877ab6cbc2e7fa4d5 on Ethereum Sepolia. Descriptor: https://sextant-miners.vercel.app/d/sextant-return-archive.yaml (SHA-256 4b76a0eaa4ec13e22fa863638277c932791fad08fc21c8a9ab512332f6710b12). Miner and Intent pairs: RETURN_POLICY_VERIFY_GENERAL through GET https://sextant-miners.vercel.app/return-archive. Quality: rebuilt and pointed at this descriptor with updateMiner on 2026-12-31; node validation is running. It has not been scored in an epoch yet. Availability: activation status pending on the node, hosted on Vercel, no authentication. Serving conditions: up to 5 requests per second, minimum price 0.01 USDC per request, circuit breaker after 5 failures with a 30 second cooldown. Every answer is HTTP 200 JSON with answer, reason, confidence and the Intent's own fields."
+  },
+  "signerAddress": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "createdAt": "2026-12-31T05:32:32.029Z",
+  "updatedAt": "2026-12-31T05:32:32.029Z"
+ },
+ {
   "id": "ff5779a5-2357-4d84-8a82-990a127dd2e8",
   "season": 2,
   "part": 2,
@@ -6299,6 +6504,38 @@
   "signerAddress": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
   "createdAt": "2026-12-31T02:30:35.255Z",
   "updatedAt": "2026-12-31T02:30:35.255Z"
+ },
+ {
+  "id": "4e47a003-36d5-4d58-a0f8-e9d56c585aaf",
+  "season": 2,
+  "part": 2,
+  "track": "MINER",
+  "itemId": 7048,
+  "itemKey": null,
+  "itemLabel": "sextant-filing-count",
+  "projectName": "Sextant Filing Count (Telegraph miner 7048)",
+  "githubUrl": "https://github.com/zkprobe/sextant-miners",
+  "accessUrl": "https://sextant-miners.vercel.app/filing-count",
+  "demoUrl": "",
+  "liveUrl": "https://sextant-miners.vercel.app/",
+  "missions": [
+   "stablecoin",
+   "institutional-markets",
+   "legal",
+   "asset-management",
+   "business-commerce"
+  ],
+  "howToRun": "Through Telegraph MCP: add @telegraphprotocol/telegraph-protocol-mcp from the Anjoman Integrations page and call telegraph_ask_miner with miner \"sextant-filing-count\", intent \"REGULATORY_FILING_MONITOR_GENERAL\", payment \"escrow\" and the request as the question. Directly: curl -G 'https://sextant-miners.vercel.app/filing-count' --data-urlencode 'question=<your request>'. The node record: curl -s https://devnode.telegraphprotocol.com/api/miners/7048. Source code: https://github.com/zkprobe/sextant-miners (lib/ holds one module per miner). Run one route locally with node test/call.mjs <route> \"<question>\" as described in https://github.com/zkprobe/sextant-miners/blob/main/README.md.",
+  "evidence": "Node record: https://devnode.telegraphprotocol.com/api/miners/7048. Validation: https://devnode.telegraphprotocol.com/api/miners/7048/validation. Registered descriptor served at https://sextant-miners.vercel.app/d/sextant-filing-count.yaml with SHA-256 5519f941c6c1c814913ae5f56e290aa589203d084f012197774a745119ff9690, equal to public/d/sextant-filing-count.yaml and public/d/manifest.json in https://github.com/zkprobe/sextant-miners. The updateMiner transaction is recorded in public/d/updates.jsonl there. MCP evidence for the Intent: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-evidence.md.",
+  "publicSummary": "Sextant Filing Count. Counts and details of regulatory filings for a company or concern over a period. SEC EDGAR submissions give form types, filing and report dates, acceptance times, accession numbers, 8-K items and amendments. Federal Register documents cover agencies, products and concerns that are not SEC issuers. Registered as Telegraph miner 7048 for REGULATORY_FILING_MONITOR_GENERAL.",
+  "contentLinks": [],
+  "details": {
+   "mcp": "Client: @telegraphprotocol/telegraph-protocol-mcp 2.4.0. It was started with npx and driven over stdio JSON-RPC in API key mode (tools/mcp_asks.py in the repository). Tool: telegraph_ask_miner with the escrow payment rail. Network: the Telegraph devnode on Ethereum Sepolia testnet. Request at 2026-12-23 17:36:08 UTC to our miner asuraproof-filing-radar, which serves the same Intent for REGULATORY_FILING_MONITOR_GENERAL: \"How many SEC EDGAR 10-K filings did Apple (AAPL) file in 2024?\" Result: {\"entity\": \"Apple Inc.\", \"filing_count\": 1, \"filings\": [\"10-K filed 2024-11-01 (accession 0000320193-24-000123)\"], \"urls\": [\"https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm\"]} Cost: 0.01 USD (10000 micro USDC). Receipt hash 0x5e4d7e4609d9231d77487ec63751a9105710893ba60bb0d0525f6e55e69be0b3, signal hash 0x1edec8b37e5e2ae5b7a4b7a56d5daa07944da8845fdfb4d9a15053d32f9222e4, rail escrow, settled in epoch 259. The full record with the raw answer is in evidence/mcp-receipts.json: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-evidence.md",
+   "pairs": "Miner identity: registration 7048, slug sextant-filing-count, wallet 0x8b224783fe5b3c52b7db0cb9b1754f8812b75287, registered 2026-12-23T08:08:03Z in transaction 0xd590b4588dd5af7852139740ee403a647e1abc2ba4d5a19ab5c0cd0cd52c7d60 on Ethereum Sepolia. Descriptor: https://sextant-miners.vercel.app/d/sextant-filing-count.yaml (SHA-256 5519f941c6c1c814913ae5f56e290aa589203d084f012197774a745119ff9690). Miner and Intent pairs: REGULATORY_FILING_MONITOR_GENERAL through GET https://sextant-miners.vercel.app/filing-count. Quality: node validation approved, 5 of 5 graded questions passed (decided 2026-12-31T05:30:26Z). It has not been scored in an epoch yet. Availability: activation status pending on the node, hosted on Vercel, no authentication. Serving conditions: up to 5 requests per second, minimum price 0.01 USDC per request, circuit breaker after 5 failures with a 30 second cooldown. Every answer is HTTP 200 JSON with answer, reason, confidence and the Intent's own fields."
+  },
+  "signerAddress": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "createdAt": "2026-12-31T05:32:35.045Z",
+  "updatedAt": "2026-12-31T06:11:40.608Z"
  },
  {
   "id": "a9d54981-2b46-4cf1-8ecd-4536c35dcf79",

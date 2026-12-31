@@ -14,6 +14,7 @@ every signed command through `hq secret run --`. Signed messages and signatures 
   tgsubmit.py withdraw TRACK ITEM          signed DELETE of one entry
   tgsubmit.py status                       outcomes so far, by track
   tgsubmit.py export DIR [--refresh-list]  write the audit record into DIR/submissions
+  tgsubmit.py bulk-eval [--dry-run]        website path, 200 eval rows per request (needs ANJOMAN_JWT)
 
 TRACK is MINER, WASM or EVAL. Every outcome is appended to state/sent.jsonl, so a stopped run resumes where it left off.
 Settings and contact answers live in config.json (git-ignored).
@@ -283,12 +284,26 @@ class Repo:
         gh = self.c.get("githubUrl", "").rstrip("/")
         return f"{gh}/tree/main/{folder}" if gh and folder else gh
 
-    def descriptor(self, slug):
+    def descriptor(self, slug, yaml_url=None):
         if slug not in self._desc:
             import yaml
             p = self.dir / "descriptors" / f"{slug}.yaml"
-            self._desc[slug] = yaml.safe_load(p.read_text()) if p.exists() else None
+            if p.exists():
+                self._desc[slug] = yaml.safe_load(p.read_text())
+            elif yaml_url:
+                req = urllib.request.Request(yaml_url, headers={"User-Agent": "tgsubmit/1.0"})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    self._desc[slug] = yaml.safe_load(r.read())
+            else:
+                self._desc[slug] = None
         return self._desc[slug]
+
+    def external(self, base_url):
+        """A miner served from another repository (config externalRepos: base URL -> GitHub repository)."""
+        for base, gh in (self.c.get("externalRepos") or {}).items():
+            if base_url.rstrip("/") == base.rstrip("/"):
+                return gh.rstrip("/")
+        return None
 
     def service_folder(self, slug):
         own = self.dir / "services" / slug / "public" / "d" / f"{slug}.yaml"
@@ -361,7 +376,7 @@ def load_inventory():
 def miner_items(inv, repo):
     out = []
     for m in inv["miners"]:
-        if m["registered_at"] >= P2_START and m["activation_status"] == "active":
+        if m["registered_at"] >= P2_START and m["activation_status"] in (repo.c.get("minerStatuses") or ["active"]):
             out.append(m)
     return sorted(out, key=lambda m: m["registration_id"])
 
@@ -417,12 +432,26 @@ def items_for(track, inv, repo, c):
             for r in eval_items(inv, c["evalStatuses"], c.get("evalMode", "batch"))]
 
 
+def live_validation(rid):
+    code, v = http_json(f"{NODE}/api/miners/{rid}/validation", timeout=60)
+    if code != 200 or not isinstance(v, dict):
+        return {}
+    rows = v.get("intents") or []
+    r = rows[0] if rows else {}
+    return {"intent": r.get("intent_id"), "state": r.get("state"), "passed": r.get("passed"), "graded": r.get("graded"),
+            "decided": r.get("decided_at"), "reason": r.get("reason")}
+
+
 def miner_body(m, repo, c):
     rid, slug = m["registration_id"], m["slug"]
     reg = repo.regs.get(rid, {})
-    d = repo.descriptor(slug) or {}
+    d = repo.descriptor(slug, m.get("yaml_url")) or {}
+    ext = repo.external(d.get("base_url") or "")
+    if reg.get("slug") != slug:
+        # the registration was updated to a new service: read its current validation from the node
+        reg = {**{k: reg.get(k) for k in ("registered", "tx")}, **live_validation(rid)}
     man = repo.manifest.get(slug, {})
-    intent = reg.get("intent") or man.get("intent") or ""
+    intent = reg.get("intent") or man.get("intent") or ((d.get("endpoints") or [{}])[0].get("intents") or [""])[0]
     base = (d.get("base_url") or "").rstrip("/")
     eps = d.get("endpoints") or []
     pairs = []
@@ -431,7 +460,7 @@ def miner_body(m, repo, c):
             pairs.append(f"{i} through {e.get('method', 'GET')} {base}{e.get('path', '')}")
     first = eps[0] if eps else {"path": "", "method": "GET"}
     access = f"{base}{first.get('path', '')}"
-    folder = repo.service_folder(slug)
+    folder = "lib" if ext else repo.service_folder(slug)
     price = (man.get("min_price_usdc") or 10000) / 1e6
     name = d.get("name") or slug
     intents = sorted({i for e in eps for i in (e.get("intents") or [])} or {intent})
@@ -443,9 +472,11 @@ def miner_body(m, repo, c):
         f"Miner identity: registration {rid}, slug {slug}, wallet {c['wallet']}, registered {reg.get('registered', m['registered_at'])} "
         f"in transaction {reg.get('tx', 'n/a')} on Ethereum Sepolia. Descriptor: {m['yaml_url']} (SHA-256 {m['yaml_hash']}). "
         f"Miner and Intent pairs: {'; '.join(pairs) or intent}. "
-        f"Quality: node validation {reg.get('state', 'n/a')}, {reg.get('passed', '?')} of {reg.get('graded', '?')} graded questions passed "
-        f"(decided {reg.get('decided', 'n/a')}). {score} "
-        f"Availability: activation status {m['activation_status']} on the node, hosted on Vercel, no authentication. "
+        + (f"Quality: node validation {reg.get('state', 'n/a')}, {reg.get('passed', '?')} of {reg.get('graded', '?')} graded questions passed "
+           f"(decided {reg.get('decided', 'n/a')}). {score} "
+           if reg.get("passed") is not None else
+           f"Quality: rebuilt and pointed at this descriptor with updateMiner on 2026-12-31; node validation is {reg.get('state') or 'pending'}. {score} ")
+        + f"Availability: activation status {m['activation_status']} on the node, hosted on Vercel, no authentication. "
         f"Serving conditions: up to {d.get('rate_limit_per_sec', '?')} requests per second, minimum price {price:g} USDC per request, "
         f"circuit breaker after {d.get('circuit_threshold', '?')} failures with a {d.get('circuit_cooldown_seconds', '?')} second cooldown. "
         f"Every answer is HTTP 200 JSON with answer, reason, confidence and the Intent's own fields.")
@@ -453,19 +484,26 @@ def miner_body(m, repo, c):
         f"Through Telegraph MCP: add {MCP_CLIENT.split()[0]} from the Anjoman Integrations page and call telegraph_ask_miner with "
         f"miner \"{slug}\", intent \"{intent}\", payment \"escrow\" and the request as the question. Directly: "
         f"curl -G '{access}' --data-urlencode 'question=<your request>'. The node record: curl -s {NODE}/api/miners/{rid}. "
-        f"Source code: {folder}/ in the repository. Run it locally as described in {repo.link('services/README.md')}. "
-        f"python3 verify.py in the repository checks the descriptor hash and the registration against the node.")
+        + (f"Source code: {ext} (lib/ holds one module per miner). Run one route locally with "
+           f"node test/call.mjs <route> \"<question>\" as described in {ext}/blob/main/README.md."
+           if ext else
+           f"Source code: {folder}/ in the repository. Run it locally as described in {repo.link('services/README.md')}. "
+           f"python3 verify.py in the repository checks the descriptor hash and the registration against the node."))
     evidence = (
         f"Node record: {NODE}/api/miners/{rid}. Validation: {NODE}/api/miners/{rid}/validation. "
-        f"Registered descriptor served at {m['yaml_url']} with SHA-256 {m['yaml_hash']}, equal to descriptors/{slug}.yaml and "
-        f"descriptors/manifest.json in the repository. Registration and score table: {repo.link('README.md')} and "
-        f"{repo.link('evidence/registrations.json')}. Paid MCP request and receipt: {repo.link('evidence/mcp-evidence.md')}.")
+        + (f"Registered descriptor served at {m['yaml_url']} with SHA-256 {m['yaml_hash']}, equal to public/d/{slug}.yaml and "
+           f"public/d/manifest.json in {ext}. The updateMiner transaction is recorded in public/d/updates.jsonl there. "
+           f"MCP evidence for the Intent: {repo.link('evidence/mcp-evidence.md')}."
+           if ext else
+           f"Registered descriptor served at {m['yaml_url']} with SHA-256 {m['yaml_hash']}, equal to descriptors/{slug}.yaml and "
+           f"descriptors/manifest.json in the repository. Registration and score table: {repo.link('README.md')} and "
+           f"{repo.link('evidence/registrations.json')}. Paid MCP request and receipt: {repo.link('evidence/mcp-evidence.md')}."))
     summary = clip(f"{name}. {tidy(' '.join(str(d.get('description') or '').split()))} Registered as Telegraph miner {rid} for "
                    f"{join_and(intents)}.")
     body = {
         **contact(c),
         "projectName": clip(f"{name} (Telegraph miner {rid})", 200),
-        "githubUrl": repo.tree(folder),
+        "githubUrl": ext or repo.tree(folder),
         "accessUrl": access[:LINK_MAX],
         "howToRun": clip(how),
         "evidence": clip(evidence),
@@ -920,6 +958,100 @@ def cmd_withdraw(c, args):
         record({"at": now_iso(), "track": args.track, "item": args.item, "code": code, "outcome": "withdrawn", "id": e["id"]})
 
 
+WEB_API = "https://anjoman.ai/api"
+
+
+def cmd_bulk_eval(c, args):
+    """Website path for evaluation rows: up to 200 rows per request under the signed-in account. Needs ANJOMAN_JWT,
+    the value of localStorage tg_terminal_jwt on anjoman.ai, passed through `hq secret run --`."""
+    token = os.environ.get("ANJOMAN_JWT", "").strip()
+    if not token:
+        die("ANJOMAN_JWT is not set")
+    if now_iso() > P2_END:
+        die("Part 2 closed on 1 January 2027 at 23:59 UTC")
+    inv, repo = load_inventory(), Repo(c)
+    ctx = context(inv)
+    c["evalMode"] = "batch"
+    done = sent_log()
+    statuses = args.statuses.split(",")
+    by_intent = defaultdict(list)
+    for r in inv["rows"]:
+        k = "0x" + r["row_hash"]
+        if r["status"] in statuses and (r.get("created_at") or "") >= P2_START:
+            e = done.get(("EVAL", k))
+            if not e or e["outcome"] not in ("submitted", "already", "refused"):
+                by_intent[r["intent_id"]].append(r)
+    chunks = []
+    for intent in sorted(by_intent):
+        rows = sorted(by_intent[intent], key=lambda r: (statuses.index(r["status"]), r["created_at"]))
+        for i in range(0, len(rows), 200):
+            chunks.append((intent, rows[i:i + 200]))
+    total = sum(len(v) for v in by_intent.values())
+    print(f"{total} rows in {len(chunks)} requests", flush=True)
+    if args.limit:
+        chunks = chunks[: args.limit]
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "tgsubmit/1.0"}
+    tally, lock, stop = Counter(), threading.Lock(), threading.Event()
+    pacer = Pacer()
+    build_lock = threading.Lock()
+
+    def one(n, intent, rows):
+        if stop.is_set():
+            return
+        with build_lock:
+            b = eval_body(rows[0], repo, c, ctx)
+        common = {k: b.get(k, "") for k in ("projectName", "githubUrl", "accessUrl", "demoUrl", "liveUrl", "howToRun",
+                                             "evidence", "publicSummary")}
+        common.update(missions=b.get("missions", []), contentLinks=[], details=b["details"])
+        payload = json.dumps({"itemKeys": [r["row_hash"] for r in rows], "common": common}).encode()
+        if args.dry_run:
+            print(f"{intent}: {len(rows)} rows, body {len(payload)} bytes (dry run)")
+            return
+        code, data, t0 = 0, None, time.time()
+        for attempt in range(6):
+            pacer.wait()
+            req = urllib.request.Request(WEB_API + "/hackathon/eval-submissions", data=payload, method="POST", headers=headers)
+            t0 = time.time()
+            try:
+                with urllib.request.urlopen(req, timeout=900) as resp:
+                    code, data = resp.status, json.loads(resp.read() or b"null")
+            except urllib.error.HTTPError as e:
+                code = e.code
+                try:
+                    data = json.loads(e.read() or b"null")
+                except ValueError:
+                    data = None
+            except (urllib.error.URLError, TimeoutError, OSError) as e:
+                code, data = 0, {"message": str(e)}
+            if code == 429 or code >= 500 or code == 0:
+                pacer.pause(60 if code == 429 else 10 + 10 * attempt)
+                continue
+            break
+        secs = round(time.time() - t0, 1)
+        if code not in (200, 201) or not isinstance(data, dict):
+            msg = (data or {}).get("message") if isinstance(data, dict) else data
+            print(f"{intent}: HTTP {code} {msg}", flush=True)
+            if code in (401, 403, 404) or code == 400:
+                stop.set()
+            return
+        groups = (("created", "submitted"), ("alreadyMine", "already"), ("takenByOther", "refused"), ("notOwned", "refused"))
+        with lock:
+            for field, outcome in groups:
+                for key in data.get(field) or []:
+                    record({"at": now_iso(), "track": "EVAL", "item": "0x" + str(key).lower().removeprefix("0x"), "code": code,
+                            "outcome": outcome, "via": "web", **({"error": field} if outcome == "refused" else {})})
+                    tally[outcome] += 1
+            print(f"{now_iso()} {n}/{len(chunks)} {intent}: {len(rows)} rows, created {len(data.get('created') or [])}, "
+                  f"already {len(data.get('alreadyMine') or [])}, refused {len(data.get('takenByOther') or []) + len(data.get('notOwned') or [])}, "
+                  f"{secs} s; total {dict(tally)}", flush=True)
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        for n, (intent, rows) in enumerate(chunks, 1):
+            pool.submit(one, n, intent, rows)
+    print(f"done: {dict(tally)}")
+
+
 PRIVATE_FIELDS = ("contactName", "contactEmail", "discordUsername", "userId")
 
 
@@ -937,6 +1069,18 @@ def cmd_export(c, args):
         STATE.mkdir(exist_ok=True)
         (STATE / "list.json").write_text(json.dumps(data))
     listing = load_json(STATE / "list.json")
+    token = os.environ.get("ANJOMAN_JWT", "").strip()
+    if args.refresh_list and token:
+        req = urllib.request.Request(WEB_API + "/hackathon/submissions/me?light=true",
+                                     headers={"Authorization": f"Bearer {token}", "User-Agent": "tgsubmit/1.0"})
+        with urllib.request.urlopen(req, timeout=900) as r:
+            (STATE / "me.json").write_bytes(r.read())
+    account_rows = []
+    if (STATE / "me.json").exists():
+        seen = {e["id"] for e in listing}
+        for e in load_json(STATE / "me.json"):
+            if e.get("track") == "EVAL" and e["id"] not in seen:
+                account_rows.append({k: v for k, v in e.items() if k not in PRIVATE_FIELDS})
     inv = load_inventory()
     row_intent = {r["row_hash"]: r["intent_id"] for r in inv["rows"]}
     clean = [{k: v for k, v in e.items() if k not in PRIVATE_FIELDS} for e in listing]
@@ -950,21 +1094,25 @@ def cmd_export(c, args):
     key = lambda e: (int(e["itemId"]) if e.get("itemId") else 0, e.get("itemKey") or "")
     for name, track in (("miner.json", "MINER"), ("wasm.json", "WASM"), ("eval-batches.json", "EVAL-batch")):
         (root / "entries" / name).write_text(json.dumps(sorted(by[track], key=key), indent=1, ensure_ascii=False) + "\n")
-    rows = sorted(by["EVAL-row"], key=lambda e: (e.get("itemLabel") or "", e.get("createdAt") or ""))
+    signed_rows = len(by["EVAL-row"])
+    web_rows = account_rows  # EVAL entries of the account that the signed list does not hold were filed on the submit page path
+    rows = sorted(by["EVAL-row"] + web_rows, key=lambda e: (e.get("itemLabel") or "", e.get("createdAt") or ""))
     with (root / "entries" / "eval-rows.csv").open("w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["entry_id", "row_hash", "intent", "created_at", "signer"])
+        w.writerow(["entry_id", "row_hash", "intent", "created_at", "filed_by"])
         for e in rows:
-            w.writerow([e["id"], e.get("itemKey"), e.get("itemLabel") or row_intent.get(e.get("itemKey"), ""), e.get("createdAt"), e.get("signerAddress")])
+            w.writerow([e["id"], e.get("itemKey"), e.get("itemLabel") or row_intent.get(e.get("itemKey"), ""), e.get("createdAt"),
+                        f"signed API, {e['signerAddress']}" if e.get("signerAddress") else "submit page endpoint, same account"])
     if rows:
         (root / "entries" / "eval-row-example.json").write_text(json.dumps(rows[0], indent=1, ensure_ascii=False) + "\n")
-    counts = Counter(e["track"] for e in clean)
+    counts = Counter(e["track"] for e in clean + web_rows)
     states = Counter(r["status"] for r in inv["rows"])
     batch_intents = len({e.get("itemLabel") for e in by["EVAL-batch"]})
     row_intents = len({e.get("itemLabel") for e in rows})
     summary = {"snapshot_at": now_iso(), "account_wallet": c["account"], "signer": c["wallet"], "api": API,
                "entries": dict(counts), "miner_entries": len(by["MINER"]), "wasm_entries": len(by["WASM"]),
                "eval_batch_entries": len(by["EVAL-batch"]), "eval_row_entries": len(rows),
+               "eval_row_entries_signed_api": signed_rows, "eval_row_entries_submit_page": len(web_rows),
                "eval_rows_on_node": sum(states.values()), "eval_rows_by_state": dict(states)}
     (root / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     tool = root / "tool"
@@ -978,7 +1126,7 @@ def cmd_export(c, args):
     when = summary["snapshot_at"][:16].replace("T", " ")
     readme = f"""# Hackathon submissions
 
-This folder records every entry filed for Telegraph Season II Part 2 on Anjoman. All entries went through the signed submission API at {API}. Each request was signed with `personal_sign` by the registration wallet `{c['wallet']}` and filed under the Anjoman account of the same wallet. The records below are the server's own copies, read back with the signed `list` action on {when} UTC. Contact fields and the internal user id are left out.
+This folder records every entry filed for Telegraph Season II Part 2 on Anjoman, under the Anjoman account of the registration wallet `{c['wallet']}`. Miner, adapter and per-Intent entries went through the signed submission API at {API}, each request signed with `personal_sign` by that wallet. Evaluation rows went in one entry per row: {signed_rows:,} through the signed API and {len(web_rows):,} through the submit page's own endpoint (`/api/hackathon/eval-submissions`, 200 rows per request) while signed in to the same account. The records below are the server's own copies, read back on {when} UTC with the signed `list` action and the account's `/api/hackathon/submissions/me` list. Contact fields and the internal user id are left out.
 
 | Track | Entries | Record |
 |---|---|---|
@@ -987,11 +1135,13 @@ This folder records every entry filed for Telegraph Season II Part 2 on Anjoman.
 | Evaluation Pool Material, one entry per Intent (EVAL) | {len(by['EVAL-batch'])} for {batch_intents} Intents | [entries/eval-batches.json](entries/eval-batches.json) |
 | Evaluation Pool Material, one entry per row (EVAL) | {len(rows)} rows across {row_intents} Intents | [entries/eval-rows.csv](entries/eval-rows.csv) |
 
+Eight of the miner entries (registrations 6643, 6969, 6731, 6733, 6970, 6829, 6851 and 7048) are services rebuilt on 31 December 2026 and pointed at their new descriptors with `updateMiner`. Their code, descriptors and update transactions are in https://github.com/zkprobe/sextant-miners.
+
 The node holds {sum(states.values()):,} evaluation rows for the wallet ({', '.join(f'{v:,} {k}' for k, v in states.most_common())}). [summary.json](summary.json) has the counts of this snapshot.
 
 ## What each record holds
 
-Every record has the entry id the server returned, the track, the item, the time the server saved it, the signing wallet and the full answers as saved: project name, repository and access links, how to run it, evidence, public summary, missions and the `details` answers (`pairs` for a miner, `intent`, `version` and `baseline` for an adapter, `inventory` for evaluation material and `mcp` for every entry). The row file lists the entry id, row hash, Intent, time and signer of each row entry. [entries/eval-row-example.json](entries/eval-row-example.json) shows one row entry in full.
+Every record has the entry id the server returned, the track, the item, the time the server saved it, the signing wallet and the full answers as saved: project name, repository and access links, how to run it, evidence, public summary, missions and the `details` answers (`pairs` for a miner, `intent`, `version` and `baseline` for an adapter, `inventory` for evaluation material and `mcp` for every entry). The row file lists the entry id, row hash, Intent, time and filing path of each row entry. [entries/eval-row-example.json](entries/eval-row-example.json) shows one row entry in full.
 
 ## How to check an entry against the node
 
@@ -1055,13 +1205,18 @@ def main():
     p.add_argument("track", choices=TRACKS)
     p.add_argument("item")
     sub.add_parser("status")
+    p = sub.add_parser("bulk-eval")
+    p.add_argument("--statuses", default="eligible,admitted,quarantine")
+    p.add_argument("--limit", type=int, help="number of requests")
+    p.add_argument("--workers", type=int, default=3)
+    p.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("export")
     p.add_argument("dir", help="the public repository, for example ~/Downloads/telegraph-s2-part2")
     p.add_argument("--refresh-list", action="store_true", help="read the server's records again (signed)")
     args = ap.parse_args()
     c = config()
     {"inventory": cmd_inventory, "plan": cmd_plan, "preview": cmd_preview, "list": cmd_list, "submit": cmd_submit,
-     "edit": cmd_edit, "withdraw": cmd_withdraw, "status": cmd_status, "export": cmd_export}[args.cmd](c, args)
+     "edit": cmd_edit, "withdraw": cmd_withdraw, "status": cmd_status, "export": cmd_export, "bulk-eval": cmd_bulk_eval}[args.cmd](c, args)
 
 
 if __name__ == "__main__":
