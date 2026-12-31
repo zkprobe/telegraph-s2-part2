@@ -1,0 +1,29 @@
+{
+ "id": "c39e1b59-22c7-4b4c-bb01-ef763f3687bd",
+ "season": 2,
+ "part": 2,
+ "track": "EVAL",
+ "itemId": null,
+ "itemKey": "967497f00c86db1bb587bbed0724c4d43a564c662ca43bfc3c8402a8df9c6b97",
+ "itemLabel": "ACADEMIC_SEARCH_GENERAL",
+ "projectName": "Evaluation pool material for ACADEMIC_SEARCH_GENERAL",
+ "githubUrl": "https://github.com/zkprobe/telegraph-s2-part2",
+ "accessUrl": "https://github.com/zkprobe/telegraph-s2-part2/blob/main/eval-pool/cards/ACADEMIC_SEARCH_GENERAL.card.json",
+ "demoUrl": "",
+ "liveUrl": null,
+ "missions": [
+  "healthcare-life-sciences",
+  "science-engineering"
+ ],
+ "howToRun": "",
+ "evidence": "Row list with states: https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0x8b224783fe5b3c52b7db0cb9b1754f8812b75287&intent_id=ACADEMIC_SEARCH_GENERAL&limit=5000. Pool status for the Intent: https://devnode.telegraphprotocol.com/api/evalpool/status?intent_id=ACADEMIC_SEARCH_GENERAL. Per-Intent counts recorded on 2026-12-30: https://github.com/zkprobe/telegraph-s2-part2/blob/main/eval-pool/node-state.json. Table of every batch: https://github.com/zkprobe/telegraph-s2-part2/blob/main/README.md (section Evaluation pool material).",
+ "publicSummary": "",
+ "contentLinks": [],
+ "details": {
+  "mcp": "Client: @telegraphprotocol/telegraph-protocol-mcp 2.4.0. It was started with npx and driven over stdio JSON-RPC in API key mode (tools/mcp_asks.py in the repository). Tool: telegraph_ask_miner with the escrow payment rail. Network: the Telegraph devnode on Ethereum Sepolia testnet. Request at 2026-12-18 03:27:33 UTC to our miner pubmed-paper-search, which serves the same Intent for ACADEMIC_SEARCH_GENERAL: \"Find recent peer-reviewed papers on GLP-1 receptor agonists and cardiovascular outcomes.\" Result: PubMed (NCBI) lists 3,506 records matching \"GLP-1 receptor agonists cardiovascular outcomes\". The top 5 are: 1. \"Mechanisms of action and therapeutic applications of GLP-1 and dual GIP/GLP-1 receptor agonists\" (Liu, 2024, Frontiers in endocrinology, PMID 39114288, DOI 10.3389/fendo.2024.1431292) 2. \"Cardiovascular, Kidney, and Safety Outcomes With GLP-1 Receptor Agonists Alone and in Combination With SGLT2 Inhibitors in Type 2 Diabetes: A Systematic Review and Meta-Analysis\" (Neuen et al., 2024. Cost: 0.01 USD (10000 micro USDC). Receipt hash 0x0ac0c03c256fa5dc7c87c9986a2f533b0805a40d95354645c635903f743539ed, signal hash 0x2a1dd3c521d047c51dd2b6b81ff4e62ebce3dce6e81907400baa4a31d83fd957, rail escrow, settled in epoch 215. The full record with the raw answer is in evidence/mcp-receipts.json: https://github.com/zkprobe/telegraph-s2-part2/blob/main/evidence/mcp-evidence.md",
+  "inventory": "Row 0x967497f00c86db1bb587bbed0724c4d43a564c662ca43bfc3c8402a8df9c6b97 (case 9904d33f7e5a49d82980d356f3dc939c60db47f36656697ff055b11815574136) for ACADEMIC_SEARCH_GENERAL, state eligible. It belongs to batch ACADEMIC_SEARCH_GENERAL: 2015 rows. Node states read 2026-12-31 02:34 UTC: 458 eligible, 1548 quarantine, 9 rejected (quarantine reasons: 1201 material_check_pending, 347 needs_review). Provenance classes: 2015 attested. The node lists each row hash with its state at https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0x8b224783fe5b3c52b7db0cb9b1754f8812b75287&intent_id=ACADEMIC_SEARCH_GENERAL&limit=5000 (page with offset when the batch is over 5,000 rows). SHA-256 of the sorted row hashes, concatenated: f802799f0b4e9aed2eb557370ff160f61955759b3619c66ec9c809dcef2437e2. Scope: Questions that ask to search scholarly literature for peer-reviewed journal articles on a topic within a publication-year window, with the first three matching Crossref records as the reference answer. Reference answers: Every record is read from the cached Crossref works answer for the topic and year window in the question: DOI, first author family name, issued year and title. The worse answer changes the first record's year, DOI or author or replaces it with a fabricated paper. Sources: Crossref REST API (https://api.crossref.org/works). Licence: Crossref metadata is openly reusable; facts are plain bibliographic data (titles, names, years, DOIs). The worse answer in each pair carries one named error: invented_paper 40, wrong_author 40, wrong_doi 40, wrong_year 40. Provenance card: https://github.com/zkprobe/telegraph-s2-part2/blob/main/eval-pool/cards/ACADEMIC_SEARCH_GENERAL.card.json. The row text is protected evaluation material and goes to reviewers only through the private review path."
+ },
+ "signerAddress": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+ "createdAt": "2026-12-31T02:46:29.575Z",
+ "updatedAt": "2026-12-31T02:46:29.575Z"
+}
