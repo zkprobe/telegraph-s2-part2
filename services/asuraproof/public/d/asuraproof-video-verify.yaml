@@ -1,0 +1,103 @@
+version: '1'
+kind: miner
+slug: asuraproof-video-verify
+protocol: generic
+name: AsuraProof ISO-BMFF and Broadcast Video Provenance Verifier
+description: Verifies video origin and integrity across ISO-BMFF/WebM muxer atoms, re-encoding tags, YouTube oEmbed and Wikimedia
+  Commons records.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /video-verify
+  external_path: /video-verify
+  method: GET
+  description: Verifies video authenticity and edit history for video_url. Returns verdict, confidence, evidence and summary.
+  intents:
+  - VIDEO_VERIFICATION_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: video_url
+        type: string
+        intents:
+        - '*'
+        description: Video URL to verify.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    video_url:
+      type: string
+      description: Video URL to verify.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    confidence:
+      type: number
+    evidence:
+      type: array
+      items:
+        type: string
+    summary:
+      type: string
+    reason:
+      type: string
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - VIDEO_VERIFICATION_GENERAL
+intent_mapping:
+  VIDEO_VERIFICATION_GENERAL:
+    endpoint: /video-verify
+    input:
+      video_url:
+        from: video_url
+    output:
+      verdict:
+        path: verdict
+      confidence:
+        path: confidence
+      evidence:
+        path: evidence
+      summary:
+        path: summary

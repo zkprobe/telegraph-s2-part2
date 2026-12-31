@@ -1,0 +1,103 @@
+version: '1'
+kind: miner
+slug: asuraproof-ner-tagger
+protocol: generic
+name: AsuraProof Precision Named Entity Recognition Tagger
+description: Extracts people, organizations, locations, dates and monetary figures in order of appearance from unstructured
+  text.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /ner-tagger
+  external_path: /ner-tagger
+  method: GET
+  description: Extracts named entities from text. Returns entities, entity_count, summary and brief.
+  intents:
+  - ENTITY_EXTRACTION_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: text
+        type: string
+        intents:
+        - '*'
+        description: Unstructured passage for NER.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    text:
+      type: string
+      description: Unstructured passage for NER.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    entities:
+      type: array
+      items:
+        type: string
+    entity_count:
+      type: integer
+    summary:
+      type: string
+    brief:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - ENTITY_EXTRACTION_GENERAL
+intent_mapping:
+  ENTITY_EXTRACTION_GENERAL:
+    endpoint: /ner-tagger
+    input:
+      query:
+        from: query
+    output:
+      answer:
+        path: answer
+      summary:
+        path: summary

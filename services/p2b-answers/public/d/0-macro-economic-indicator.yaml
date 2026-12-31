@@ -1,0 +1,112 @@
+version: '1'
+kind: miner
+slug: 0-macro-economic-indicator
+protocol: generic
+name: World Bank WDI and Federal Reserve FRED macroeconomic indicator
+description: Queries exact published macroeconomic indicators (unemployment rate, CPI inflation, real GDP growth, GDP, GDP
+  per capita, debt-to-GDP, current account, interest rates, population) across 215 economies from World Bank Open Data and
+  US Federal Reserve FRED.
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /macro
+  external_path: /macro
+  method: GET
+  description: Looks up macroeconomic indicators by country and year. Send the whole request as question, with indicator,
+    country and year when known. Returns rate_pct, value, country, indicator and year.
+  intents:
+  - MACRO_ECONOMIC_INDICATOR_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: indicator
+        type: string
+        intents:
+        - '*'
+        description: Indicator name or World Bank WDI code.
+      - name: country
+        type: string
+        intents:
+        - '*'
+        description: Country name or ISO code.
+      - name: year
+        type: string
+        intents:
+        - '*'
+        description: Reference year.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    indicator:
+      type: string
+      description: Indicator name or World Bank WDI code.
+    country:
+      type: string
+      description: Country name or ISO code.
+    year:
+      type: string
+      description: Reference year.
+output_schema:
+  type: object
+  properties:
+    rate_pct:
+      type: number
+    value:
+      type: number
+    country:
+      type: string
+    indicator:
+      type: string
+    year:
+      type: integer
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - MACRO_ECONOMIC_INDICATOR_GENERAL

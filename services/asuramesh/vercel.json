@@ -1,0 +1,12 @@
+{
+  "regions": ["syd1"],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 40
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/:path*", "destination": "/api/index?__mesh_route=:path*" }
+  ]
+}

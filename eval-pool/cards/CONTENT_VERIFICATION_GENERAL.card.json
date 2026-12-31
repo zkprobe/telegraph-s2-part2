@@ -1,0 +1,41 @@
+{
+ "intent": "CONTENT_VERIFICATION_GENERAL",
+ "rows": 160,
+ "grounding": "constructed",
+ "describe": "Judgment questions about whether supplied text content is genuine and unaltered: SHA-256 digest checks of notices, word-level comparison of contract clauses, HMAC-SHA256 authenticated messages, version-history checks of policies, check-digit validation of IBAN / ISBN-13 / Luhn identifiers, CRC-32 checks of config excerpts, and choosing the genuine copy among two candidates. Each prompt quotes the content and the reference.",
+ "truth_derivation": "Every truth is computed by gen.py from the cached constructed scenario by running real code: SHA-256 and CRC-32 checksums over the exact quoted bytes, HMAC-SHA256 tag verification with a throwaway shared secret, word-level diff of an original clause against a received copy, SHA-256 comparison against a dated version history, and IBAN mod-97 / ISBN-13 / Luhn check-digit arithmetic. The supplied content and the reference are quoted in each prompt.",
+ "sources": [
+  {
+   "name": "SHA-2 (structural reference)",
+   "url": "https://en.wikipedia.org/wiki/SHA-2"
+  },
+  {
+   "name": "HMAC (structural reference)",
+   "url": "https://en.wikipedia.org/wiki/HMAC"
+  },
+  {
+   "name": "Cyclic redundancy check (structural reference)",
+   "url": "https://en.wikipedia.org/wiki/Cyclic_redundancy_check"
+  },
+  {
+   "name": "International Bank Account Number (structural reference)",
+   "url": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
+  },
+  {
+   "name": "Luhn algorithm (structural reference)",
+   "url": "https://en.wikipedia.org/wiki/Luhn_algorithm"
+  },
+  {
+   "name": "ISBN (structural reference)",
+   "url": "https://en.wikipedia.org/wiki/ISBN"
+  }
+ ],
+ "license": "Constructed scenarios; all organizations, documents, identifiers, secrets and timestamps are fictional. Method conventions follow the cited public references; no text is copied.",
+ "seed": 20261216,
+ "error_kinds": {
+  "false_verdict": 48,
+  "wrong_change": 16,
+  "wrong_source": 48,
+  "wrong_value": 48
+ }
+}

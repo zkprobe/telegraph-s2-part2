@@ -1,0 +1,26 @@
+{
+ "intent": "TEXT_AUTHENTICITY_CHECK_GENERAL",
+ "rows": 194,
+ "grounding": "public",
+ "describe": "Questions asking whether a quoted passage is genuine, altered, misattributed or fabricated with respect to a named public-domain work, answered with the computed verdict and its evidence.",
+ "truth_derivation": "Every verdict is computed by gen.py from the cached full text of the named Project Gutenberg ebook: exact string search after whitespace and quote normalization for verbatim and absence claims, a word-level diff against the located source window for altered quotations, and a word-position index for longest common word-run (n-gram overlap) checks on fabricated and misattributed passages.",
+ "sources": [
+  {
+   "name": "Project Gutenberg (public-domain texts)",
+   "url": "https://www.gutenberg.org/"
+  }
+ ],
+ "license": "Project Gutenberg texts are public domain in the US; the Project Gutenberg License (https://www.gutenberg.org/policy/license.html) permits free redistribution.",
+ "seed": 20261216,
+ "error_kinds": {
+  "false_altered": 66,
+  "false_genuine": 42,
+  "missed_part": 22,
+  "missed_qualifier": 22,
+  "wrong_source": 20,
+  "wrong_word": 22
+ },
+ "scenarios": 66,
+ "max_rows_per_scenario": 3,
+ "scenario_key": "(gutenberg ebook id, anchor slot 0-2)"
+}

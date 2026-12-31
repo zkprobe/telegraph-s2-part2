@@ -1,0 +1,120 @@
+version: '1'
+kind: miner
+slug: asuraproof-po-verifier
+protocol: generic
+name: AsuraProof Purchase Order Math and Budget Controller
+description: Verifies purchase-order line extensions, approval authority limits and remaining department budget encumbrances.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /po-verifier
+  external_path: /po-verifier
+  method: GET
+  description: Verifies po_number and vendor against PO/budget rules. Returns po_number, verified, status, amount and vendor.
+  intents:
+  - PURCHASE_ORDER_VERIFY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: po_number
+        type: string
+        intents:
+        - '*'
+        description: Purchase order number.
+      - name: vendor
+        type: string
+        intents:
+        - '*'
+        description: Vendor name.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    po_number:
+      type: string
+      description: Purchase order number.
+    vendor:
+      type: string
+      description: Vendor name.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    po_number:
+      type: string
+    verified:
+      type: boolean
+    status:
+      type: string
+    amount:
+      type: number
+    vendor:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - PURCHASE_ORDER_VERIFY_GENERAL
+intent_mapping:
+  PURCHASE_ORDER_VERIFY_GENERAL:
+    endpoint: /po-verifier
+    input:
+      po_number:
+        from: po_number
+      vendor:
+        from: vendor
+    output:
+      po_number:
+        path: po_number
+      verified:
+        path: verified
+      status:
+        path: status
+      amount:
+        path: amount
+      vendor:
+        path: vendor

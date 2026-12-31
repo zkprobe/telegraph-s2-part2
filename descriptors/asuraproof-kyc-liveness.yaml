@@ -1,0 +1,105 @@
+version: '1'
+kind: miner
+slug: asuraproof-kyc-liveness
+protocol: generic
+name: AsuraProof ISO 30107-3 Biometric PAD Liveness Auditor
+description: Evaluates biometric KYC liveness sessions for presentation attacks (replay, printed mask, deepfake injection)
+  and facial-similarity match thresholds.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /kyc-liveness
+  external_path: /kyc-liveness
+  method: GET
+  description: Audits biometric liveness session. Returns live, liveness_score, face_match and verdict.
+  intents:
+  - KYC_BIOMETRIC_LIVENESS_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: session
+        type: string
+        intents:
+        - '*'
+        description: Biometric KYC session telemetry.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    session:
+      type: string
+      description: Biometric KYC session telemetry.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    live:
+      type: boolean
+    liveness_score:
+      type: number
+    face_match:
+      type: boolean
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - KYC_BIOMETRIC_LIVENESS_GENERAL
+intent_mapping:
+  KYC_BIOMETRIC_LIVENESS_GENERAL:
+    endpoint: /kyc-liveness
+    input:
+      session:
+        from: session
+    output:
+      live:
+        path: live
+      liveness_score:
+        path: liveness_score
+      face_match:
+        path: face_match
+      verdict:
+        path: verdict

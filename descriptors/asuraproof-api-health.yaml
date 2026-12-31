@@ -1,0 +1,106 @@
+version: '1'
+kind: miner
+slug: asuraproof-api-health
+protocol: generic
+name: AsuraProof Live REST and GraphQL Endpoint Health Verifier
+description: Probes live REST and GraphQL endpoints to verify HTTP 2xx responsiveness, response latency in ms and JSON payload
+  integrity.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /api-health
+  external_path: /api-health
+  method: GET
+  description: Checks API endpoint health, HTTP status and JSON validity. Returns healthy, http_status, latency_ms, valid_json,
+    url and summary.
+  intents:
+  - API_HEALTH_CHECK_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: url
+        type: string
+        intents:
+        - '*'
+        description: API endpoint URL or health payload.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    url:
+      type: string
+      description: API endpoint URL or health payload.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    healthy:
+      type: boolean
+    http_status:
+      type: integer
+    latency_ms:
+      type: number
+    valid_json:
+      type: boolean
+    url:
+      type: string
+    summary:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - API_HEALTH_CHECK_GENERAL
+intent_mapping:
+  API_HEALTH_CHECK_GENERAL:
+    endpoint: /api-health
+    input:
+      query:
+        from: query
+    output:
+      answer:
+        path: answer
+      summary:
+        path: summary

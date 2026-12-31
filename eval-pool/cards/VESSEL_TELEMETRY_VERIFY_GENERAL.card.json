@@ -1,0 +1,38 @@
+{
+ "intent": "VESSEL_TELEMETRY_VERIFY_GENERAL",
+ "rows": 194,
+ "grounding": "public",
+ "describe": "Questions that verify one vessel's AIS-reported position, speed over ground, heading, course, draft, declared destination, navigational status or identity from a dated excerpt of the Suape port AIS archive (1 to 10 May 2025). A scenario is one target vessel MMSI; each scenario carries at most three rows.",
+ "truth_derivation": "Every value is read from the cached Suape HISTORICO_AIS reports for the target vessel and timestamp in the question. The prompt embeds a dated excerpt of those reports; the truth restates the asked fields with units, the UTC record time and the source. The worse answer swaps in another vessel's value, an earlier report, a wrong scale or unit, a swapped heading/COG or latitude/longitude, or an unsupported destination, status or call sign.",
+ "sources": [
+  {
+   "name": "Porto de Suape HISTORICO_AIS public AIS feature service",
+   "url": "https://services5.arcgis.com/LvSbg3KIWndmoswW/arcgis/rest/services/HISTORICO_AIS/FeatureServer/0"
+  },
+  {
+   "name": "Histórico AIS de Embarcações (ArcGIS Online item)",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/72cee234dd72405da5bbf32e0c10ab3d?f=json"
+  }
+ ],
+ "license": "Public keyless ArcGIS Online service of the Porto de Suape; extracted values are plain AIS facts (numbers, names, identifiers, dates).",
+ "seed": 20261216,
+ "error_kinds": {
+  "field_swap": 36,
+  "scale_unit": 39,
+  "stale_report": 38,
+  "unsupported": 41,
+  "wrong_vessel": 40
+ },
+ "scenarios": 97,
+ "scenario_definition": "target vessel MMSI",
+ "max_rows_per_scenario": 2,
+ "question_types": {
+  "dest_only": 30,
+  "draft_dest": 23,
+  "heading_course": 30,
+  "identity": 24,
+  "pos_speed": 30,
+  "status_speed": 27,
+  "verify_claim": 30
+ }
+}

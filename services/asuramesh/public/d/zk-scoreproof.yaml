@@ -1,0 +1,117 @@
+version: '1'
+kind: miner
+slug: zk-scoreproof
+protocol: generic
+name: AsuraMesh Asuramesh Scoreproof (SportWire Verified Scores)
+description: 'Dedicated AsuraMesh endpoint /m/zk-scoreproof for Asuramesh Scoreproof (SPORTS_SCORE_GENERAL): Reports live,
+  final and scheduled scores across NFL, NBA, MLB, NHL, Premier League, La Liga, Serie A, Bundesliga, Ligue 1 and Champions
+  League via ESPN.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/zk-scoreproof
+  external_path: /m/zk-scoreproof
+  method: GET
+  description: Dedicated zk-scoreproof endpoint for SPORTS_SCORE_GENERAL. Looks up sports fixture scores and status. Returns
+    home_team, away_team, home_score, away_score, status and date.
+  intents:
+  - SPORTS_SCORE_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: game
+        type: string
+        intents:
+        - '*'
+        description: Teams or fixture description.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    game:
+      type: string
+      description: Teams or fixture description.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    home_team:
+      type: string
+    away_team:
+      type: string
+    home_score:
+      type: integer
+    away_score:
+      type: integer
+    status:
+      type: string
+    date:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - SPORTS_SCORE_GENERAL
+intent_mapping:
+  SPORTS_SCORE_GENERAL:
+    endpoint: /m/zk-scoreproof
+    input:
+      game:
+        from: game
+    output:
+      home_team:
+        path: home_team
+      away_team:
+        path: away_team
+      home_score:
+        path: home_score
+      away_score:
+        path: away_score
+      status:
+        path: status
+      date:
+        path: date

@@ -1,0 +1,106 @@
+version: '1'
+kind: miner
+slug: edgar-filing-monitor
+protocol: generic
+name: SEC EDGAR and Federal Register filing monitor
+description: Checks whether an issuer, ticker or federal agency has published a statutory filing or rulemaking notice on SEC
+  EDGAR or the U.S. Federal Register (10-K, 10-Q, 8-K with item titles, 20-F, S-1, DEF 14A, final and proposed rules). It
+  returns the entity, form type, filing date, accession numbers, XBRL figures and direct archive links.
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /filing
+  external_path: /filing
+  method: GET
+  description: Monitors statutory filings. Send the whole request as question, with issuer and form when known. Returns answer,
+    entity, form_type, filing_date, filing_count, filings and urls.
+  intents:
+  - REGULATORY_FILING_MONITOR_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: issuer
+        type: string
+        intents:
+        - '*'
+        description: Company name, ticker symbol or CIK.
+      - name: form
+        type: string
+        intents:
+        - '*'
+        description: Filing form type such as 10-K, 10-Q or 8-K.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    issuer:
+      type: string
+      description: Company name, ticker symbol or CIK.
+    form:
+      type: string
+      description: Filing form type such as 10-K, 10-Q or 8-K.
+output_schema:
+  type: object
+  properties:
+    entity:
+      type: string
+    form_type:
+      type: string
+    filing_date:
+      type: string
+    filing_count:
+      type: integer
+    filings:
+      type: array
+    urls:
+      type: array
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - REGULATORY_FILING_MONITOR_GENERAL

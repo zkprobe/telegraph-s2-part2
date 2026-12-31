@@ -1,0 +1,99 @@
+version: '1'
+kind: miner
+slug: asuraproof-url-verdict
+protocol: generic
+name: AsuraProof Multi-Feed Phishing and Malware URL Scanner
+description: Scans URLs against OpenPhish, Abuse.ch URLhaus, anti-malware test payloads and IDN/userinfo spoofing patterns
+  to render a binary safety verdict.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /url-verdict
+  external_path: /url-verdict
+  method: GET
+  description: Determines whether url is safe to visit. Returns safe, url and detections.
+  intents:
+  - URL_SCAN_VERDICT
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: url
+        type: string
+        intents:
+        - '*'
+        description: Target URL to scan.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    url:
+      type: string
+      description: Target URL to scan.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    safe:
+      type: boolean
+    url:
+      type: string
+    detections:
+      type: integer
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - URL_SCAN_VERDICT
+intent_mapping:
+  URL_SCAN_VERDICT:
+    endpoint: /url-verdict
+    input:
+      url:
+        from: url
+    output:
+      safe:
+        path: safe

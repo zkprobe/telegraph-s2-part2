@@ -1,0 +1,89 @@
+version: '1'
+kind: miner
+slug: asuraproof-fraud-detector
+protocol: generic
+name: AsuraProof Multi-Signal Fraud Detection Engine
+description: Evaluates entities, addresses, domains, cards and payment flows against OFAC SDN, ScamSniffer, OpenPhish, RDAP
+  domain age and ISO Luhn checksum rules.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /fraud-detector
+  external_path: /fraud-detector
+  method: GET
+  description: Scores fraud risk for an entity, address, domain or transaction. Returns subject, verdict, risk_score, signals
+    and summary.
+  intents:
+  - FRAUD_DETECTION_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: subject
+        type: string
+        intents:
+        - '*'
+        description: Entity, wallet, domain or action to assess.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    subject:
+      type: string
+      description: Entity, wallet, domain or action to assess.
+output_schema:
+  type: object
+  properties:
+    subject:
+      type: string
+    verdict:
+      type: string
+    risk_score:
+      type: number
+    signals:
+      type: array
+    summary:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - FRAUD_DETECTION_GENERAL

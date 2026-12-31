@@ -1,0 +1,23 @@
+{
+ "intent": "COMMERCE_PURCHASE_VERIFY_GENERAL",
+ "rows": 180,
+ "grounding": "constructed",
+ "describe": "Purchase-verification questions on constructed consumer order records: confirm or refute claimed line items, recompute totals and tax under the printed rule, check the payment authorization amount and status, and test whether an order id exists in a dated merchant register snapshot. Each prompt quotes the claim and the record.",
+ "truth_derivation": "Every truth is computed by gen.py from the cached constructed scenario with decimal arithmetic (ROUND_HALF_UP to the cent): line extensions, discounts, the taxable base under the rule printed on the record, tax, shipping, the order total, and the authorization amount and status. Phantom verdicts are checked against the quoted merchant order register snapshot, counting order rows only. The full dated record is quoted in each prompt.",
+ "sources": [
+  {
+   "name": "schema.org Order (structural reference for the order record layout)",
+   "url": "https://schema.org/Order"
+  }
+ ],
+ "license": "Constructed scenarios; record layout follows the schema.org Order vocabulary. All merchants, items, amounts, rates and dates are fictional.",
+ "seed": 20261216,
+ "error_kinds": {
+  "arithmetic_error": 30,
+  "auth_ignored": 30,
+  "false_flag": 15,
+  "mismatch_missed": 45,
+  "phantom_valid": 30,
+  "wrong_base": 30
+ }
+}

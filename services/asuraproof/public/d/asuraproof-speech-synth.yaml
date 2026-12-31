@@ -1,0 +1,114 @@
+version: '1'
+kind: miner
+slug: asuraproof-speech-synth
+protocol: generic
+name: AsuraProof W3C SSML Prosody and Speech Synthesis Engine
+description: Synthesizes W3C SSML 1.1 prosody markup with speaking-rate, pitch and pause controls plus estimated spoken duration
+  in seconds.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /speech-synth
+  external_path: /speech-synth
+  method: GET
+  description: Generates SSML prosody synthesis plan for text. Returns ssml, estimated_duration_sec, voice_profile, word_count
+    and brief.
+  intents:
+  - TEXT_TO_SPEECH_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: text
+        type: string
+        intents:
+        - '*'
+        description: Text to synthesize into speech.
+      - name: voice
+        type: string
+        intents:
+        - '*'
+        description: Optional voice profile or emotion.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    text:
+      type: string
+      description: Text to synthesize into speech.
+    voice:
+      type: string
+      description: Optional voice profile or emotion.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    ssml:
+      type: string
+    estimated_duration_sec:
+      type: number
+    voice_profile:
+      type: string
+    word_count:
+      type: integer
+    brief:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - TEXT_TO_SPEECH_GENERAL
+intent_mapping:
+  TEXT_TO_SPEECH_GENERAL:
+    endpoint: /speech-synth
+    input:
+      query:
+        from: query
+    output:
+      answer:
+        path: answer
+      summary:
+        path: summary

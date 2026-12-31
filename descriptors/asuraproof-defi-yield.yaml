@@ -1,0 +1,121 @@
+version: '1'
+kind: miner
+slug: asuraproof-defi-yield
+protocol: generic
+name: AsuraProof DeFiLlama Supply APY Basis-Point Oracle
+description: Reads live DeFi lending and liquid-staking pool yields from DeFiLlama and reports exact annualized supply_apy
+  in basis points (1% = 100 bps).
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /defi-yield
+  external_path: /defi-yield
+  method: GET
+  description: Quotes DeFi pool supply_apy in basis points for project, symbol and chain.
+  intents:
+  - CRYPTO_YIELD_RATE_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: project
+        type: string
+        intents:
+        - '*'
+        description: DeFi protocol slug such as aave-v3, compound-v3 or lido.
+      - name: symbol
+        type: string
+        intents:
+        - '*'
+        description: Asset symbol such as USDC or WETH.
+      - name: chain
+        type: string
+        intents:
+        - '*'
+        description: Chain name such as ethereum, base or arbitrum.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    project:
+      type: string
+      description: DeFi protocol slug such as aave-v3, compound-v3 or lido.
+    symbol:
+      type: string
+      description: Asset symbol such as USDC or WETH.
+    chain:
+      type: string
+      description: Chain name such as ethereum, base or arbitrum.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    supply_apy:
+      type: number
+    project:
+      type: string
+    symbol:
+      type: string
+    chain:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CRYPTO_YIELD_RATE_GENERAL
+intent_mapping:
+  CRYPTO_YIELD_RATE_GENERAL:
+    endpoint: /defi-yield
+    input:
+      project:
+        from: project
+      symbol:
+        from: symbol
+      chain:
+        from: chain
+    output:
+      supply_apy:
+        path: supply_apy

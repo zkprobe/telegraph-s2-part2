@@ -1,0 +1,113 @@
+version: '1'
+kind: miner
+slug: zk-source-occurrence
+protocol: generic
+name: AsuraMesh Asuramesh Source Occurrence (ZK Published Source Occurrence)
+description: 'Dedicated AsuraMesh endpoint /m/zk-source-occurrence for Asuramesh Source Occurrence (PLAGIARISM_DETECTION_GENERAL):
+  Detects verbatim copying and mosaic paraphrasing using 4-gram shingle containment and exact phrase searches across Wikipedia
+  and Wikisource.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/zk-source-occurrence
+  external_path: /m/zk-source-occurrence
+  method: GET
+  description: Dedicated zk-source-occurrence endpoint for PLAGIARISM_DETECTION_GENERAL. Checks text for plagiarism and source
+    overlap. Returns plagiarized, similarity_score, verdict, matched_sources and summary.
+  intents:
+  - PLAGIARISM_DETECTION_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: text
+        type: string
+        intents:
+        - '*'
+        description: Candidate text to check.
+      - name: source
+        type: string
+        intents:
+        - '*'
+        description: Optional reference text to compare against.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    text:
+      type: string
+      description: Candidate text to check.
+    source:
+      type: string
+      description: Optional reference text to compare against.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    plagiarized:
+      type: boolean
+    similarity_score:
+      type: number
+    matched_sources:
+      type: array
+      items:
+        type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - PLAGIARISM_DETECTION_GENERAL
+intent_mapping:
+  PLAGIARISM_DETECTION_GENERAL:
+    endpoint: /m/zk-source-occurrence
+    input:
+      query:
+        from: query
+    output:
+      answer:
+        path: answer
+      summary:
+        path: summary

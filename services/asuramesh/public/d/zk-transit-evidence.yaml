@@ -1,0 +1,113 @@
+version: '1'
+kind: miner
+slug: zk-transit-evidence
+protocol: generic
+name: AsuraMesh Asuramesh Transit Evidence (ZK Transit Evidence)
+description: 'Dedicated AsuraMesh endpoint /m/zk-transit-evidence for Asuramesh Transit Evidence (TRAVEL_TRANSIT_LOCK_GENERAL):
+  Verifies whether airline, rail and transit fare locks and PNR ticketing time limits remain active and confirmed at the audit
+  timestamp.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/zk-transit-evidence
+  external_path: /m/zk-transit-evidence
+  method: GET
+  description: Dedicated zk-transit-evidence endpoint for TRAVEL_TRANSIT_LOCK_GENERAL. Checks whether a transit booking or
+    fare hold is locked. Returns route, locked, price, currency and expires_at.
+  intents:
+  - TRAVEL_TRANSIT_LOCK_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: booking
+        type: string
+        intents:
+        - '*'
+        description: Route, PNR or fare-lock record.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    booking:
+      type: string
+      description: Route, PNR or fare-lock record.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    route:
+      type: string
+    locked:
+      type: boolean
+    price:
+      type: number
+    currency:
+      type: string
+    expires_at:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - TRAVEL_TRANSIT_LOCK_GENERAL
+intent_mapping:
+  TRAVEL_TRANSIT_LOCK_GENERAL:
+    endpoint: /m/zk-transit-evidence
+    input:
+      booking:
+        from: booking
+    output:
+      route:
+        path: route
+      locked:
+        path: locked
+      price:
+        path: price
+      currency:
+        path: currency
+      expires_at:
+        path: expires_at

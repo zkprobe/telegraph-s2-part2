@@ -1,0 +1,125 @@
+version: '1'
+kind: miner
+slug: finwire-currency-exchange
+protocol: generic
+name: AsuraMesh Finwire Currency Exchange Verifier
+description: 'Dedicated AsuraMesh endpoint /m/finwire-currency-exchange for Finwire Currency Exchange (CURRENCY_EXCHANGE_CONVERT):
+  Converts stated currency amounts across 150+ ISO currencies at live and dated mid-market cross rates from ECB Frankfurter,
+  Open ER-API and Currency-API.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/finwire-currency-exchange
+  external_path: /m/finwire-currency-exchange
+  method: GET
+  description: Dedicated finwire-currency-exchange endpoint for CURRENCY_EXCHANGE_CONVERT. Converts amount from from_currency
+    into to_currency. Returns converted_amount, rate, from_currency, to_currency and amount.
+  intents:
+  - CURRENCY_EXCHANGE_CONVERT
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: from_currency
+        type: string
+        intents:
+        - '*'
+        description: Source ISO currency code.
+      - name: to_currency
+        type: string
+        intents:
+        - '*'
+        description: Target ISO currency code.
+      - name: amount
+        type: number
+        intents:
+        - '*'
+        description: Amount to convert.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    from_currency:
+      type: string
+      description: Source ISO currency code.
+    to_currency:
+      type: string
+      description: Target ISO currency code.
+    amount:
+      type: number
+      description: Amount to convert.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    from_currency:
+      type: string
+    to_currency:
+      type: string
+    amount:
+      type: number
+    converted_amount:
+      type: number
+    rate:
+      type: number
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CURRENCY_EXCHANGE_CONVERT
+intent_mapping:
+  CURRENCY_EXCHANGE_CONVERT:
+    endpoint: /m/finwire-currency-exchange
+    input:
+      from_currency:
+        from: from_currency
+      to_currency:
+        from: to_currency
+      amount:
+        from: amount
+    output:
+      converted_amount:
+        path: converted_amount

@@ -1,0 +1,92 @@
+version: '1'
+kind: miner
+slug: multisource-research-synthesis
+protocol: generic
+name: Multi-source scholarly research synthesis
+description: Gathers peer-reviewed studies across OpenAlex, PubMed and Crossref in parallel and synthesises consensus findings,
+  mechanisms, effect directions and study citations into one self-contained paragraph, while computing exact series changes
+  when observations are supplied in the prompt.
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /synthesis
+  external_path: /synthesis
+  method: GET
+  description: Synthesises findings across multiple scholarly sources. Send the whole request as question. Returns answer,
+    source_count, sources and a brief.
+  intents:
+  - RESEARCH_SYNTHESIS_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: topic
+        type: string
+        intents:
+        - '*'
+        description: Research topic or synthesis question.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    topic:
+      type: string
+      description: Research topic or synthesis question.
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+    source_count:
+      type: integer
+    sources:
+      type: array
+    brief:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - RESEARCH_SYNTHESIS_GENERAL

@@ -1,0 +1,21 @@
+{
+ "intent": "TEXT_SUMMARIZATION_GENERAL",
+ "rows": 151,
+ "grounding": "public",
+ "describe": "Executive-summary questions over long-form Wikipedia article bodies (lead removed, cut to a few thousand characters). The truth is the article's lead section and the chosen answer is a faithful extractive summary of it.",
+ "truth_derivation": "For each article the lead section (text before the first section heading) is the reference summary. The chosen answer joins the lead's opening sentences; every fact is an exact substring of the lead. The rejected answer perturbs a year, drops the lead sentence, swaps in a later-section detail or appends an unsupported conclusion.",
+ "sources": [
+  {
+   "name": "English Wikipedia article text (MediaWiki extracts API)",
+   "url": "https://en.wikipedia.org/w/api.php"
+  }
+ ],
+ "license": "English Wikipedia text, CC BY-SA 4.0",
+ "seed": 20261216,
+ "error_kinds": {
+  "added_conclusion": 43,
+  "dropped_main": 39,
+  "foreign_detail": 53,
+  "wrong_number": 16
+ }
+}

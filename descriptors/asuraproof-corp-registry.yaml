@@ -1,0 +1,126 @@
+version: '1'
+kind: miner
+slug: asuraproof-corp-registry
+protocol: generic
+name: AsuraProof GLEIF LEI and SEC Corporate Registry Verifier
+description: Looks up legal entity status, registration IDs, incorporation dates and registered addresses across the GLEIF
+  Global LEI Index and SEC EDGAR.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /corp-registry
+  external_path: /corp-registry
+  method: GET
+  description: Looks up corporate registry record for company and jurisdiction. Returns legal_name, registration_id, active,
+    jurisdiction, registered_address and incorporated.
+  intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: company
+        type: string
+        intents:
+        - '*'
+        description: Company legal name or ticker.
+      - name: jurisdiction
+        type: string
+        intents:
+        - '*'
+        description: Country or state code.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    company:
+      type: string
+      description: Company legal name or ticker.
+    jurisdiction:
+      type: string
+      description: Country or state code.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    legal_name:
+      type: string
+    registration_id:
+      type: string
+    active:
+      type: boolean
+    jurisdiction:
+      type: string
+    registered_address:
+      type: string
+    incorporated:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+intent_mapping:
+  CORPORATE_REGISTRY_LOOKUP_GENERAL:
+    endpoint: /corp-registry
+    input:
+      company:
+        from: company
+      jurisdiction:
+        from: jurisdiction
+    output:
+      legal_name:
+        path: legal_name
+      registration_id:
+        path: registration_id
+      active:
+        path: active
+      jurisdiction:
+        path: jurisdiction
+      registered_address:
+        path: registered_address
+      incorporated:
+        path: incorporated

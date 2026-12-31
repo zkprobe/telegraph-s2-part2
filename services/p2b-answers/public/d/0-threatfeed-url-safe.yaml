@@ -1,0 +1,89 @@
+version: '1'
+kind: miner
+slug: 0-threatfeed-url-safe
+protocol: generic
+name: OpenPhish, URLhaus, ScamSniffer and ThreatFox URL safety verifier
+description: Checks URLs and domains against live OpenPhish, abuse.ch URLhaus, ScamSniffer, ThreatFox and Cloudflare DoH feeds,
+  returning canonical safety verdicts and exact detection counts.
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /urlsafe
+  external_path: /urlsafe
+  method: GET
+  description: Checks URL safety and blocklist detection count. Send the whole request as question, with url when known. Returns
+    url, verdict, detections and summary.
+  intents:
+  - URL_SAFE_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: url
+        type: string
+        intents:
+        - '*'
+        description: URL or domain to check.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    url:
+      type: string
+      description: URL or domain to check.
+output_schema:
+  type: object
+  properties:
+    url:
+      type: string
+    verdict:
+      type: string
+    detections:
+      type: integer
+    summary:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - URL_SAFE_GENERAL

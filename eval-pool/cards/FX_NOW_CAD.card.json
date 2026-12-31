@@ -1,0 +1,25 @@
+{
+ "intent": "FX_NOW_CAD",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Dated institutional USD/CAD exchange rate questions (CAD per 1 USD) grounded in Bank of Canada Valet FXUSDCAD daily averages and ECB Frankfurter reference fixings.",
+ "truth_derivation": "Half of the rows read the official four-decimal FXUSDCAD daily average observation from cached Bank of Canada Valet JSON and half read the USD/CAD daily reference rate from cached ECB Frankfurter historical JSON. Every prompt names the exact benchmark series and published fixing date. Worse answers substitute 1/rate, an adjacent business day, a peer dollar-bloc or cross series or a decimal/basis-point offset.",
+ "sources": [
+  {
+   "name": "Bank of Canada Valet API (series FXUSDCAD daily average exchange rates)",
+   "url": "https://www.bankofcanada.ca/valet/"
+  },
+  {
+   "name": "Frankfurter API (European Central Bank daily reference rates)",
+   "url": "https://api.frankfurter.dev/v1/"
+  }
+ ],
+ "license": "Bank of Canada open data terms (free public reuse with attribution) and ECB reference statistics via Frankfurter (MIT)",
+ "seed": 20260402,
+ "error_kinds": {
+  "inverted_rate": 40,
+  "neighbour_day": 40,
+  "scale_or_bps_error": 40,
+  "wrong_pair": 40
+ }
+}

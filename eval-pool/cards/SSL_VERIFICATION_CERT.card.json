@@ -1,0 +1,32 @@
+{
+ "intent": "SSL_VERIFICATION_CERT",
+ "rows": 160,
+ "grounding": "constructed",
+ "describe": "Constructed X.509 TLS server handshake verification pairs (certificate_valid: true vs false) spanning valid multi-SAN and single-label wildcard certs, expired notAfter, premature notBefore, multi-level and bare-apex wildcard violations, self-signed or untrusted roots and OCSP revocations.",
+ "truth_derivation": "Each TLS handshake snapshot is evaluated deterministically by verify_tls_handshake() in gen.py implementing RFC 5280 UTC validity bounds, public trust-anchor path verification, RFC 6960 stapled OCSP revocation checks and RFC 6125 Section 6.4.3 DNS-ID and single-label leftmost wildcard matching.",
+ "sources": [
+  {
+   "name": "IETF RFC 5280 Internet X.509 Public Key Infrastructure Certificate and CRL Profile",
+   "url": "https://datatracker.ietf.org/doc/html/rfc5280"
+  },
+  {
+   "name": "IETF RFC 6125 Representation and Verification of Domain-Based Application Service Identity in TLS",
+   "url": "https://datatracker.ietf.org/doc/html/rfc6125"
+  },
+  {
+   "name": "IETF RFC 6960 X.509 Internet Public Key Infrastructure Online Certificate Status Protocol (OCSP)",
+   "url": "https://datatracker.ietf.org/doc/html/rfc6960"
+  }
+ ],
+ "license": "CC0 1.0 Public Domain constructed test scenarios verified against IETF RFC 5280, RFC 6125 and RFC 6960 rules.",
+ "seed": 20261222,
+ "error_kinds": {
+  "ocsp_or_crl_revocation_error": 32,
+  "san_hostname_mismatch_error": 32,
+  "untrusted_root_or_self_signed": 32,
+  "validity_window_misread": 32,
+  "wildcard_single_label_error": 32
+ },
+ "scenarios": 160,
+ "max_rows_per_scenario": 1
+}

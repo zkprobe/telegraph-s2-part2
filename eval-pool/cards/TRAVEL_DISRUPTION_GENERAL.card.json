@@ -1,0 +1,24 @@
+{
+ "intent": "TRAVEL_DISRUPTION_GENERAL",
+ "rows": 168,
+ "grounding": "constructed",
+ "describe": "Realistic questions about airport operational disruption (ground stops, ground delay programs, arrival and departure delays, connections, cancellations, closures, deicing and scope) answered from dated constructed scenario blocks whose truths are computed, never guessed.",
+ "truth_derivation": "Each scenario is generated with a seed and its truth is COMPUTED by gen.py: date/time arithmetic for ground stops, ground delay programs, connections and turnarounds; Decimal division for cancellation and scope rates; counting for affected departures. Every asked quantity is derived from the block, never restated verbatim. The worse answer swaps one computed fact for a believable wrong value, scale, time, qualifier or unsupported claim.",
+ "sources": [
+  {
+   "name": "FAA NAS airport-events status API (domain reference for the disruption taxonomy)",
+   "url": "https://nasstatus.faa.gov/api/airport-events"
+  }
+ ],
+ "license": "Constructed scenarios; disruption taxonomy references FAA public data (US Government public domain)",
+ "seed": 20261216,
+ "error_kinds": {
+  "missed_qual": 32,
+  "scale_unit": 31,
+  "stale_time": 34,
+  "unsupported": 20,
+  "wrong_entity": 12,
+  "wrong_value": 39
+ },
+ "scenarios": 79
+}

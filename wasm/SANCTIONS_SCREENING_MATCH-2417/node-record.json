@@ -1,0 +1,55 @@
+{
+ "registration_id": 2417,
+ "author_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+ "intent_id": "SANCTIONS_SCREENING_MATCH",
+ "wasm_url": "https://tga1.zkasuran.dev/_pkg/7981b403aab2761509cd342175b23f04c774a540d47f0e784ec3bd03703b3d0b.safetensors",
+ "wasm_runnable_url": "https://tga1.zkasuran.dev/_s2o_sanctions_screening_match_7981b403/runnable",
+ "wasm_hash": "7981b403aab2761509cd342175b23f04c774a540d47f0e784ec3bd03703b3d0b",
+ "activation_status": "active",
+ "stage": "canonical",
+ "bond_amount": 0,
+ "is_champion": true,
+ "eval_score": 0.93333334,
+ "eval": {
+  "decision": "won",
+  "reason": "promoted: won the competition for SANCTIONS_SCREENING_MATCH at 28 of 30 pairs vs the incumbent (registration 2100) at 25 of 30 (margin 2 pairs, corpus 11f3639fb275)",
+  "corpus_version": "11f3639fb27545bf2cd51d222a32bb72826b6a8f51049c0276555c45296cc532",
+  "sample_root": "ff455e02db20162dea9d54b84e1aa3f77c9e2f3c72384765db1d28ba2e4d5c29",
+  "seed": {
+   "epoch_id": 302,
+   "block_hash": "729eec246df25ff8a3d7708bb5410de7b86bc3b955a2e608a75b2d41cb6323e0",
+   "intent_id": "SANCTIONS_SCREENING_MATCH",
+   "corpus_version": "11f3639fb27545bf2cd51d222a32bb72826b6a8f51049c0276555c45296cc532",
+   "seed": "fa190cbfccc079a9189ef364e280b5ed4c04f4e094fa93cd9cc8dddc4a19b275"
+  },
+  "candidate_win_rate": 0.9333333333333333,
+  "candidate_pairs": 30,
+  "candidate_child_win_rates": {
+   "SANCTIONS_SCREENING_MATCH": 1,
+   "SANCTIONS_SCREENING_MATCH_GENERAL": 0.8666666666666667
+  },
+  "candidate_child_pairs": {
+   "SANCTIONS_SCREENING_MATCH": 15,
+   "SANCTIONS_SCREENING_MATCH_GENERAL": 15
+  },
+  "opponent": "incumbent",
+  "incumbent_registration_id": "2100",
+  "incumbent_win_rate": 0.8333333333333334,
+  "incumbent_pairs": 30,
+  "replacement_margin_pairs": 2,
+  "effective_margin_pairs": 2,
+  "tie_break_max_rounds": 2,
+  "tie_break_rounds": 0,
+  "min_win_rate": 0,
+  "child_min_win_rate": 0.6,
+  "rank": 1,
+  "round_candidates": 1,
+  "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+  "engine_hash": "95436331aebd81ba5db9c21aa77fdf338cafbe270d574dd1299ab98a82f369bf",
+  "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+  "precision": "wasm-f32",
+  "input_root": "afc66a1a91d91ee1f7069885a4a8718d51d3f220771b3a80ebdac30f8a156777"
+ },
+ "registered_at": "2026-12-29T10:54:45Z",
+ "updated_at": "2026-12-29T23:15:50Z"
+}

@@ -1,0 +1,97 @@
+version: '1'
+kind: miner
+slug: asuraproof-fx-cad
+protocol: generic
+name: AsuraProof Institutional USD/CAD Mid-Market Oracle
+description: Reports live and dated institutional mid-market CAD per 1 USD exchange rates corroborated across Bank of Canada
+  Valet, ECB Frankfurter and Open ER-API.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /fx-cad
+  external_path: /fx-cad
+  method: GET
+  description: Returns institutional USD/CAD mid-market rate in CAD per USD. Returns rate and currency.
+  intents:
+  - FX_NOW_CAD
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: currency
+        type: string
+        intents:
+        - '*'
+        description: Target currency code CAD.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    currency:
+      type: string
+      description: Target currency code CAD.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    currency:
+      type: string
+    rate:
+      type: number
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - FX_NOW_CAD
+intent_mapping:
+  FX_NOW_CAD:
+    endpoint: /fx-cad
+    input:
+      currency:
+        from: currency
+    output:
+      rate:
+        path: rate

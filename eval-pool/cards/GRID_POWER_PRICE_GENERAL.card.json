@@ -1,0 +1,32 @@
+{
+ "intent": "GRID_POWER_PRICE_GENERAL",
+ "rows": 175,
+ "grounding": "public",
+ "describe": "Dated wholesale day-ahead electricity clearing prices in EUR/MWh across 14 European and Baltic bidding zones and in USD/MWh across 8 MISO hubs, paired with realistic settlement and dispatch errors.",
+ "truth_derivation": "Every hourly clearing price, daily UTC peak and MISO hub LMP component is read directly from the cached Fraunhofer Energy-Charts JSON, Elering Nord Pool JSON or MISO day-ahead ex-post CSV for the exact bidding zone or hub and delivery interval.",
+ "sources": [
+  {
+   "name": "Fraunhofer ISE Energy-Charts Day-Ahead Price API (Bundesnetzagentur SMARD.de)",
+   "url": "https://api.energy-charts.info/price"
+  },
+  {
+   "name": "Elering Nord Pool Day-Ahead Electricity Price API",
+   "url": "https://dashboard.elering.ee/api/nps/price"
+  },
+  {
+   "name": "MISO Day-Ahead Ex-Post LMP Market Reports",
+   "url": "https://docs.misoenergy.org/marketreports/"
+  }
+ ],
+ "license": "CC BY 4.0 (Bundesnetzagentur SMARD.de via Fraunhofer Energy-Charts), Elering Estonian Open Data CC BY 3.0 and public MISO market settlement disclosures.",
+ "seed": 20261222,
+ "error_kinds": {
+  "adjacent_hour_shift": 35,
+  "daily_mean_for_spot_hour": 35,
+  "stale_prior_day_value": 35,
+  "unit_or_scale_error": 35,
+  "wrong_bidding_zone_or_hub": 35
+ },
+ "scenarios": 175,
+ "max_rows_per_scenario": 1
+}

@@ -1,0 +1,21 @@
+{
+ "intent": "FX_NOW_EUR",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Dated institutional USD/EUR daily reference exchange rate questions (EUR per 1 USD) grounded in European Central Bank historical fixings from 2018 through 2025 via Frankfurter.",
+ "truth_derivation": "Every USD/EUR rate (EUR per 1 USD) is read directly from the cached Frankfurter historical time-series backed by European Central Bank daily reference fixings for the named ISO date. Worse answers substitute the inverted EUR/USD quote (1/rate), the prior or next business day fixing, a contemporaneous USD/GBP or USD/CHF rate or a decimal/basis-point shifted figure.",
+ "sources": [
+  {
+   "name": "Frankfurter API (European Central Bank daily reference rates)",
+   "url": "https://api.frankfurter.dev/v1/"
+  }
+ ],
+ "license": "European Central Bank reference rate statistics (free public reuse with source attribution) via Frankfurter open API (MIT)",
+ "seed": 20260401,
+ "error_kinds": {
+  "inverted_rate": 40,
+  "neighbour_day": 40,
+  "scale_or_bps_error": 40,
+  "wrong_pair": 40
+ }
+}

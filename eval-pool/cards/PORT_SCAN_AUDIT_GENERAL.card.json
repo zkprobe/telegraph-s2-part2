@@ -1,0 +1,26 @@
+{
+ "intent": "PORT_SCAN_AUDIT_GENERAL",
+ "rows": 160,
+ "grounding": "constructed",
+ "describe": "Port-scan audit questions over 71 constructed dated scans: open port lists and counts, banner text, port states, service names, highest open port and filtered versus closed sets, each answered from the transcript embedded in the prompt.",
+ "truth_derivation": "Each scenario is rendered into a scan transcript (nmap, netcat log, ss table, CSV or JSON) and parsed back by a format-specific parser in gen.py; every truth fact (open port list, counts, states, banners, highest port, filtered and closed sets) is computed from that parse, with a round-trip assertion against the scenario spec.",
+ "sources": [
+  {
+   "name": "Constructed port-scan audit scenarios (computed truths)",
+   "url": "https://nmap.org/book/man-output.html"
+  }
+ ],
+ "license": "Constructed scenarios; port and service naming conventions follow the nmap reference guide (nmap.org). No live host is scanned.",
+ "seed": 20261216,
+ "error_kinds": {
+  "banner_swap": 12,
+  "stale_version": 11,
+  "unsupported_claim": 30,
+  "wrong_count": 29,
+  "wrong_port": 29,
+  "wrong_service": 25,
+  "wrong_state": 24
+ },
+ "scenarios": 71,
+ "scenario_rows_max": 3
+}

@@ -1,0 +1,55 @@
+{
+ "registration_id": 2348,
+ "author_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+ "intent_id": "CONTRACT_OBLIGATION_AUDIT",
+ "wasm_url": "https://tga1.zkasuran.dev/_pkg/455a68b2fc3f2478a1e64b2945e234b1c42e880710b6790c7c96f12c8bde8bfc.safetensors",
+ "wasm_runnable_url": "https://tga1.zkasuran.dev/_s2o_contract_obligation_audit_455a68b2/runnable",
+ "wasm_hash": "455a68b2fc3f2478a1e64b2945e234b1c42e880710b6790c7c96f12c8bde8bfc",
+ "activation_status": "active",
+ "stage": "canonical",
+ "bond_amount": 0,
+ "is_champion": true,
+ "eval_score": 0.9,
+ "eval": {
+  "decision": "won",
+  "reason": "promoted: won the competition for CONTRACT_OBLIGATION_AUDIT at 27 of 30 pairs vs the incumbent (registration 1798) at 25 of 30 (margin 2 pairs, corpus fd9e75ca4482)",
+  "corpus_version": "fd9e75ca4482984d264a218fe56f0819b9e52fce022e3963fd513cb257ff1c46",
+  "sample_root": "2ea5a186e0871cc9d56f9763c062dd035a1ff533db6600ac327c239c9673934d",
+  "seed": {
+   "epoch_id": 299,
+   "block_hash": "10c287cdf47b0a33bb516a4e9e3ccaf8687d78d5a95cf0a3bf1944d266108d1a",
+   "intent_id": "CONTRACT_OBLIGATION_AUDIT",
+   "corpus_version": "fd9e75ca4482984d264a218fe56f0819b9e52fce022e3963fd513cb257ff1c46",
+   "seed": "8b51cf6f28c555531bc947fe41ffb07173e55443710eb432e25ba0501fde3672"
+  },
+  "candidate_win_rate": 0.9,
+  "candidate_pairs": 30,
+  "candidate_child_win_rates": {
+   "CONTRACT_OBLIGATION_AUDIT": 0.8666666666666667,
+   "CONTRACT_OBLIGATION_AUDIT_GENERAL": 0.9333333333333333
+  },
+  "candidate_child_pairs": {
+   "CONTRACT_OBLIGATION_AUDIT": 15,
+   "CONTRACT_OBLIGATION_AUDIT_GENERAL": 15
+  },
+  "opponent": "incumbent",
+  "incumbent_registration_id": "1798",
+  "incumbent_win_rate": 0.8333333333333334,
+  "incumbent_pairs": 30,
+  "replacement_margin_pairs": 2,
+  "effective_margin_pairs": 2,
+  "tie_break_max_rounds": 2,
+  "tie_break_rounds": 0,
+  "min_win_rate": 0,
+  "child_min_win_rate": 0.6,
+  "rank": 1,
+  "round_candidates": 1,
+  "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+  "engine_hash": "95436331aebd81ba5db9c21aa77fdf338cafbe270d574dd1299ab98a82f369bf",
+  "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+  "precision": "wasm-f32",
+  "input_root": "151f23aa6b82c8f903febaf3b5383c3eed060ee91cf3acbabc9b307a6641b56d"
+ },
+ "registered_at": "2026-12-29T01:37:39Z",
+ "updated_at": "2026-12-29T18:29:01Z"
+}

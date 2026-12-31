@@ -1,0 +1,37 @@
+{
+ "intent": "CLOUD_RESOURCE_USAGE_GENERAL",
+ "rows": 164,
+ "grounding": "public",
+ "describe": "Audits of container CPU utilization, memory pressure and disk usage from the public Google Borg trace of May 2011 (clusterdata-2011-2): field lookups, memory headroom and in-use percentages, page-cache shares, CPU burst gaps, cross-window CPU changes, and the meaning of aggregation flags, zero usage, normalization, trace timestamps and CPI.",
+ "truth_derivation": "Every truth is a value read verbatim from a cached row of task_usage/part-00000-of-00500.csv.gz (range bytes 0-2400000, the first two full 300 s windows), or exact Decimal arithmetic on two such values (differences, percentages rounded to one decimal), or a semantics fact from the cached format + schema document tied to a cached row. The worse answer swaps a column, a record, a window or a scale, inverts a ratio or direction, or states a confident claim the schema contradicts.",
+ "sources": [
+  {
+   "name": "Google clusterdata-2011-2 trace, task_usage table (GCS object)",
+   "url": "https://storage.googleapis.com/clusterdata-2011-2/task_usage/part-00000-of-00500.csv.gz"
+  },
+  {
+   "name": "Google clusterdata-2011-2 schema.csv",
+   "url": "https://storage.googleapis.com/clusterdata-2011-2/schema.csv"
+  },
+  {
+   "name": "Google cluster-usage traces: format + schema (PDF)",
+   "url": "https://drive.google.com/uc?export=download&id=0B5g07T_gRDg9Z0lsSTEtTWtpOW8&resourcekey=0-cozD56gA4fUDdrkHnLJSrQ"
+  },
+  {
+   "name": "google/cluster-data trace README (ClusterData2011_2.md)",
+   "url": "https://raw.githubusercontent.com/google/cluster-data/master/ClusterData2011_2.md"
+  }
+ ],
+ "license": "Google cluster data and trace documentation, CC BY 4.0",
+ "seed": 20261216,
+ "error_kinds": {
+  "inverted": 30,
+  "scale": 31,
+  "wrong_column": 31,
+  "wrong_record": 29,
+  "wrong_semantics": 31,
+  "wrong_window": 12
+ },
+ "scenarios": 175,
+ "scenario_rule": "one measurement record (job, task, machine, start, end); at most 3 rows per record"
+}

@@ -1,0 +1,122 @@
+version: '1'
+kind: miner
+slug: zk-sla-days
+protocol: generic
+name: AsuraMesh Asuramesh SLA Days (Public Homepage Availability - Bounded Day Windows)
+description: 'Dedicated AsuraMesh endpoint /m/zk-sla-days for Asuramesh SLA Days (SLA_COMPLIANCE_GENERAL): Calculates exact
+  period uptime_pct to 4 decimal places, subtracts carved-out maintenance windows and verifies SLA compliance.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/zk-sla-days
+  external_path: /m/zk-sla-days
+  method: GET
+  description: Dedicated zk-sla-days endpoint for SLA_COMPLIANCE_GENERAL. Computes uptime_pct and compliant status for service
+    and period. Returns service, uptime_pct, sla_target_pct, compliant and period.
+  intents:
+  - SLA_COMPLIANCE_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: service
+        type: string
+        intents:
+        - '*'
+        description: Service name or SLA metrics.
+      - name: period
+        type: string
+        intents:
+        - '*'
+        description: Measurement window such as 30d or monthly.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    service:
+      type: string
+      description: Service name or SLA metrics.
+    period:
+      type: string
+      description: Measurement window such as 30d or monthly.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    service:
+      type: string
+    uptime_pct:
+      type: number
+    sla_target_pct:
+      type: number
+    compliant:
+      type: boolean
+    period:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - SLA_COMPLIANCE_GENERAL
+intent_mapping:
+  SLA_COMPLIANCE_GENERAL:
+    endpoint: /m/zk-sla-days
+    input:
+      service:
+        from: service
+      period:
+        from: period
+    output:
+      service:
+        path: service
+      uptime_pct:
+        path: uptime_pct
+      sla_target_pct:
+        path: sla_target_pct
+      compliant:
+        path: compliant
+      period:
+        path: period

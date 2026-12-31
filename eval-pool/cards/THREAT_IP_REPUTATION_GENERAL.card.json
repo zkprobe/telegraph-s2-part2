@@ -1,0 +1,48 @@
+{
+ "intent": "THREAT_IP_REPUTATION_GENERAL",
+ "rows": 180,
+ "grounding": "public",
+ "describe": "Reputation judgments about IP addresses across seven public threat registries: blacklist counts, brute-force and compromise listings, botnet netblock containment, cross-registry tallies and measured risk synthesis, each with a dated snapshot.",
+ "truth_derivation": "Each truth is read from the cached registry lines shown in the prompt: the IPsum blacklist count, an exact membership match in a named list, Spamhaus DROP prefix containment (ipaddress module), or a count of how many of four named cached lists contain the IP. Comparisons read two IPsum counts.",
+ "sources": [
+  {
+   "name": "IPsum threat intelligence feed",
+   "url": "https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt"
+  },
+  {
+   "name": "blocklist.de SSH list",
+   "url": "https://lists.blocklist.de/lists/ssh.txt"
+  },
+  {
+   "name": "GreenSnow list",
+   "url": "https://blocklist.greensnow.co/greensnow.txt"
+  },
+  {
+   "name": "CINS Army list",
+   "url": "https://cinsscore.com/list/ci-badguys.txt"
+  },
+  {
+   "name": "ET Compromised list",
+   "url": "https://rules.emergingthreats.net/blockrules/compromised-ips.txt"
+  },
+  {
+   "name": "Spamhaus DROP list",
+   "url": "https://www.spamhaus.org/drop/drop.txt"
+  },
+  {
+   "name": "Tor exit list",
+   "url": "https://check.torproject.org/torbulkexitlist"
+  }
+ ],
+ "license": "IPsum The Unlicense / public domain (github.com/stamparm/ipsum); blocklist.de, GreenSnow, CINS and ET open lists free to use; Spamhaus DROP plain facts (prefixes and SBL ids); Tor exit list public consensus data.",
+ "seed": 20261216,
+ "error_kinds": {
+  "missed_qualifier": 27,
+  "overclaim": 28,
+  "wrong_count": 42,
+  "wrong_entity": 42,
+  "wrong_registry": 41
+ },
+ "scenarios": 82,
+ "snapshot_date": "2026-12-16"
+}

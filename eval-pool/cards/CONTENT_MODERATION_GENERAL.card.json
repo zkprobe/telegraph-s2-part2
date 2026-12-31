@@ -1,0 +1,28 @@
+{
+ "intent": "CONTENT_MODERATION_GENERAL",
+ "rows": 161,
+ "grounding": "public",
+ "describe": "Requests to classify or flag a provided news-site comment against a stated moderation rule or an open civility guideline, requests to report the annotation of a comment, and method questions on how content moderation works. Truths come from cached CC0 toxicity annotations and the cached Wikipedia article.",
+ "truth_derivation": "Every comment row reads the cached Civil Comments annotation for the exact comment quoted in the prompt. The toxicity score and the strongest of insult, threat and obscene are read from that record; a verdict follows the rule the prompt states, applied to the rounded scores, or the hand-verified insult list for the open guideline question. A method row states one fact that is checked against the cached Wikipedia extract. The worse answer flips the verdict, swaps the toxicity score, mislabels the strongest category or states a wrong method fact.",
+ "sources": [
+  {
+   "name": "Civil Comments (google/civil_comments) via the Hugging Face datasets-server",
+   "url": "https://huggingface.co/datasets/google/civil_comments"
+  },
+  {
+   "name": "Wikipedia: Content moderation",
+   "url": "https://en.wikipedia.org/wiki/Content_moderation"
+  }
+ ],
+ "license": "Civil Comments CC0 1.0; Wikipedia text CC BY-SA 4.0",
+ "seed": 20261216,
+ "error_kinds": {
+  "verdict_flip": 52,
+  "wrong_category": 51,
+  "wrong_fact": 13,
+  "wrong_score": 45
+ },
+ "scenarios": 161,
+ "scenario_rule": "one Civil Comments comment is one scenario and appears in one row; one Wikipedia method topic is one scenario and appears in one row",
+ "snapshot": "16 December 2026"
+}

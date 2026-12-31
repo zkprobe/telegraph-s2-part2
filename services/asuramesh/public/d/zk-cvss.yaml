@@ -1,0 +1,118 @@
+version: '1'
+kind: miner
+slug: zk-cvss
+protocol: generic
+name: AsuraMesh Asuramesh CVSS (SecWire Source-Verified CVSS v3)
+description: 'Dedicated AsuraMesh endpoint /m/zk-cvss for Asuramesh CVSS (CVE_LOOKUP_CVSS): Retrieves authoritative CVSS v3
+  base scores, severity tiers, publication dates and advisories from NVD 2.0, MITRE CVE Services v5 and Shodan CVEDB.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/zk-cvss
+  external_path: /m/zk-cvss
+  method: GET
+  description: Dedicated zk-cvss endpoint for CVE_LOOKUP_CVSS. Looks up CVSS v3 score and details for cve_id. Returns cve_id,
+    cvss_score, severity, description, published and references.
+  intents:
+  - CVE_LOOKUP_CVSS
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: cve_id
+        type: string
+        intents:
+        - '*'
+        description: CVE identifier such as CVE-2024-3094.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    cve_id:
+      type: string
+      description: CVE identifier such as CVE-2024-3094.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    cve_id:
+      type: string
+    cvss_score:
+      type: number
+    severity:
+      type: string
+    description:
+      type: string
+    published:
+      type: string
+    references:
+      type: array
+      items:
+        type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CVE_LOOKUP_CVSS
+intent_mapping:
+  CVE_LOOKUP_CVSS:
+    endpoint: /m/zk-cvss
+    input:
+      cve_id:
+        from: cve_id
+    output:
+      cve_id:
+        path: cve_id
+      cvss_score:
+        path: cvss_score
+      severity:
+        path: severity
+      description:
+        path: description
+      published:
+        path: published
+      references:
+        path: references

@@ -1,0 +1,31 @@
+{
+ "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+ "rows": 170,
+ "grounding": "public",
+ "describe": "Requests to judge a generative model's output for factual fidelity, citation support or hallucination markers against a reference excerpt: World Bank indicator values and series, USGS earthquake records and dated ECB exchange rates, each answered with an expert verdict and the published evidence.",
+ "truth_derivation": "Every verdict is computed by comparing the model answer's claims with the cached public source: the World Bank API value for the country, indicator and year, the full World Bank series for a superlative, the USGS event record for an earthquake, or the Frankfurter/ECB snapshot for a dated rate. The model answer under judgment is scenario material carried in the prompt. The worse evaluation misses the planted error, corrects to a wrong value, flags a correct claim, slips a scale or misnames the source.",
+ "sources": [
+  {
+   "name": "World Bank World Development Indicators API",
+   "url": "https://api.worldbank.org/v2/"
+  },
+  {
+   "name": "USGS Earthquake Catalog (FDSN event web service)",
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/"
+  },
+  {
+   "name": "Frankfurter (ECB reference exchange rates)",
+   "url": "https://api.frankfurter.app/"
+  }
+ ],
+ "license": "World Bank open data, CC BY 4.0. USGS earthquake catalog, public domain (US Government work). Frankfurter API, MIT; underlying ECB reference rates, public.",
+ "seed": 20261216,
+ "error_kinds": {
+  "false_flag": 50,
+  "missed_error": 51,
+  "scale_slip": 25,
+  "wrong_correction": 31,
+  "wrong_source": 13
+ },
+ "scenarios": 159
+}

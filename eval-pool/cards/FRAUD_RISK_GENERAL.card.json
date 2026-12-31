@@ -1,0 +1,32 @@
+{
+ "intent": "FRAUD_RISK_GENERAL",
+ "rows": 160,
+ "grounding": "constructed",
+ "describe": "Questions about forward-looking fraud risk of an actor: weighted risk scores out of 100, risk bands and policy-calibrated fraud probabilities, dominant risk signals, auto-block and manual-review threshold decisions, and counterfactual re-scores, each answered from a dated actor snapshot and policy in the prompt.",
+ "truth_derivation": "Every truth is computed by gen.py from the actor snapshot and scoring policy embedded in the prompt: exact integer sums of signal weights with interaction bonuses and mitigation deductions clamped to 0..100, band assignment from the policy ranges, band-calibrated probabilities, threshold comparisons and counterfactual re-scores, with Decimal arithmetic for scale mistakes. The scenario manifest is constructed with a seeded RNG and cached in cache/scenarios.json.",
+ "sources": [
+  {
+   "name": "RFC 5737 reserved IPv4 documentation ranges (fictional IPs)",
+   "url": "https://www.rfc-editor.org/rfc/rfc5737"
+  },
+  {
+   "name": "RFC 2606 reserved example domains (fictional platforms)",
+   "url": "https://www.rfc-editor.org/rfc/rfc2606"
+  },
+  {
+   "name": "IANA reserved example domains",
+   "url": "https://www.iana.org/domains/reserved"
+  }
+ ],
+ "license": "Constructed scenarios; no third-party data. IPs use RFC 5737 documentation ranges and platform domains use reserved .example (RFC 2606).",
+ "seed": 20261216,
+ "error_kinds": {
+  "band_boundary": 27,
+  "double_count": 27,
+  "missed_signal": 26,
+  "overclaim": 27,
+  "scale_slip": 27,
+  "stale_weight": 26
+ },
+ "scenarios": 70
+}

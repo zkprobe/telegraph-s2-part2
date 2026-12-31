@@ -1,0 +1,17 @@
+{
+ "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+ "grounding": "constructed",
+ "node_rows": 233,
+ "by_status": {
+  "eligible": 39,
+  "quarantine": 193,
+  "rejected": 1
+ },
+ "by_provenance": {
+  "unverified": 233
+ },
+ "first": "2026-12-25T02:39:03.913772Z",
+ "last": "2026-12-25T02:43:53.251771Z",
+ "describe": "Evaluation rows the submission wallet signed for the OPTIMAL_EXECUTION_ROUTE_GENERAL Intent. Counts, states and provenance are read from the node, which returns no row content.",
+ "note": "The authored generation method for this Intent (truth derivation, error kinds and sources) is not recorded in this repository."
+}

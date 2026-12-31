@@ -1,0 +1,103 @@
+version: '1'
+kind: miner
+slug: asuraproof-media-auth
+protocol: generic
+name: AsuraProof Multimodal and C2PA Media Authenticity Verifier
+description: Examines image, video and audio provenance across Wikimedia Commons File records, PNG/JPEG/WebP/WebM/ISO-BMFF
+  headers, EXIF/XMP/zTXt/C2PA metadata and visual inspection.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /media-auth
+  external_path: /media-auth
+  method: GET
+  description: Verifies media authenticity and provenance. Returns verdict, confidence, evidence and summary.
+  intents:
+  - MEDIA_AUTHENTICITY_CHECK_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: media_url
+        type: string
+        intents:
+        - '*'
+        description: URL of the media file or Commons page.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    media_url:
+      type: string
+      description: URL of the media file or Commons page.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    confidence:
+      type: number
+    evidence:
+      type: array
+      items:
+        type: string
+    summary:
+      type: string
+    reason:
+      type: string
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - MEDIA_AUTHENTICITY_CHECK_GENERAL
+intent_mapping:
+  MEDIA_AUTHENTICITY_CHECK_GENERAL:
+    endpoint: /media-auth
+    input:
+      media_url:
+        from: media_url
+    output:
+      verdict:
+        path: verdict
+      confidence:
+        path: confidence
+      evidence:
+        path: evidence
+      summary:
+        path: summary

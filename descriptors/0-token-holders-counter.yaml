@@ -1,0 +1,101 @@
+version: '1'
+kind: miner
+slug: 0-token-holders-counter
+protocol: generic
+name: Multi-chain GeckoTerminal and Ethplorer token holder count indexer
+description: Queries live distinct token holder counts, holder concentration and token metadata across 15 EVM networks and
+  Solana mainnet via GeckoTerminal v2 and Ethplorer.
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /holders
+  external_path: /holders
+  method: GET
+  description: Looks up the number of distinct addresses holding a token. Send the whole request as question, with token and
+    chain when known. Returns token, chain, holders_count and token_symbol.
+  intents:
+  - TOKEN_HOLDER_COUNT_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: token
+        type: string
+        intents:
+        - '*'
+        description: Token contract address or symbol.
+      - name: chain
+        type: string
+        intents:
+        - '*'
+        description: Chain of the token.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    token:
+      type: string
+      description: Token contract address or symbol.
+    chain:
+      type: string
+      description: Chain of the token.
+output_schema:
+  type: object
+  properties:
+    token:
+      type: string
+    chain:
+      type: string
+    holders_count:
+      type: integer
+    token_symbol:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - TOKEN_HOLDER_COUNT_GENERAL

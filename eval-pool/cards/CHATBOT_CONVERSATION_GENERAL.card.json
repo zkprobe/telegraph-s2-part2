@@ -1,0 +1,16 @@
+{
+ "intent": "CHATBOT_CONVERSATION_GENERAL",
+ "grounding": "constructed",
+ "node_rows": 60,
+ "by_status": {
+  "eligible": 15,
+  "quarantine": 45
+ },
+ "by_provenance": {
+  "unverified": 60
+ },
+ "first": "2026-12-25T03:45:34.09666Z",
+ "last": "2026-12-25T03:45:34.175129Z",
+ "describe": "Evaluation rows the submission wallet signed for the CHATBOT_CONVERSATION_GENERAL Intent. Counts, states and provenance are read from the node, which returns no row content.",
+ "note": "The authored generation method for this Intent (truth derivation, error kinds and sources) is not recorded in this repository."
+}

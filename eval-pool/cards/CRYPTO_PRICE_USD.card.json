@@ -1,0 +1,34 @@
+{
+ "intent": "CRYPTO_PRICE_USD",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Historical daily cryptocurrency UTC closing price questions in USD across 23 major cryptocurrencies from 2024 to 2025, grounded in Binance Vision 1d klines and Coinbase Exchange USD daily candles.",
+ "truth_derivation": "Every daily UTC closing price is read with exact Decimal precision from the cached 24-hour UTC candle for the named cryptocurrency, exchange feed and UTC date. Worse answers substitute an adjacent UTC day close, another cryptocurrency's close from the same UTC date, the daily open or intraday high/low from the same bar, an erroneous currency or decimal scale or the prior-month UTC close.",
+ "sources": [
+  {
+   "name": "Binance Public Market Data Vision Klines API (1d UTC)",
+   "url": "https://data-api.binance.vision/api/v3/klines"
+  },
+  {
+   "name": "Coinbase Exchange Public Candles API (86400s UTC USD)",
+   "url": "https://api.exchange.coinbase.com/products/"
+  }
+ ],
+ "license": "Plain factual market prices, UTC dates and trading pair identifiers from public keyless exchange APIs; non-copyrightable numerical facts.",
+ "seed": 20261224,
+ "error_kinds": {
+  "adjacent_day_swap": 32,
+  "currency_or_scale_error": 32,
+  "ohlc_field_confusion": 32,
+  "prior_month_swap": 32,
+  "wrong_asset_swap": 32
+ },
+ "scenarios": {
+  "distinct": 160,
+  "distinct_assets": 23,
+  "distinct_feeds": 40,
+  "max_rows_per_feed": 4,
+  "max_rows_per_scenario": 1,
+  "counting": "scenario = (venue, crypto symbol, UTC date)"
+ }
+}

@@ -1,0 +1,116 @@
+version: '1'
+kind: miner
+slug: zk-xfer-bnb
+protocol: generic
+name: BNB Smart Chain BEP-20 and Multi-EVM Transfer Receipt Verifier
+description: Inspects BNB Smart Chain and EVM transaction receipts and ERC-20/BEP-20 Transfer logs to confirm sender, recipient,
+  token symbol and amount.
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/zk-xfer-bnb
+  external_path: /m/zk-xfer-bnb
+  method: GET
+  description: Dedicated zk-xfer-bnb endpoint for CRYPTO_TRANSFER_VERIFY_GENERAL. Verifies whether a crypto transfer is confirmed
+    on chain. Returns verified, tx_hash, from, to, amount and symbol.
+  intents:
+  - CRYPTO_TRANSFER_VERIFY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: tx_hash
+        type: string
+        intents:
+        - '*'
+        description: Transaction hash.
+      - name: chain
+        type: string
+        intents:
+        - '*'
+        description: Blockchain network.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    tx_hash:
+      type: string
+      description: Transaction hash.
+    chain:
+      type: string
+      description: Blockchain network.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    verified:
+      type: boolean
+    tx_hash:
+      type: string
+    from:
+      type: string
+    to:
+      type: string
+    amount:
+      type: number
+    symbol:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CRYPTO_TRANSFER_VERIFY_GENERAL
+intent_mapping:
+  CRYPTO_TRANSFER_VERIFY_GENERAL:
+    endpoint: /m/zk-xfer-bnb
+    input:
+      query:
+        from: query
+    output:
+      answer:
+        path: answer
+      summary:
+        path: summary

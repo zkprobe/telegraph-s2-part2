@@ -1,0 +1,108 @@
+version: '1'
+kind: miner
+slug: zk-contract-spans
+protocol: generic
+name: AsuraMesh Asuramesh Contract Spans (ZK Contract Literal Evidence Index)
+description: 'Dedicated AsuraMesh endpoint /m/zk-contract-spans for Asuramesh Contract Spans (CONTRACT_OBLIGATION_AUDIT_GENERAL):
+  Audits contract clauses for deliverable deadlines, Net payment terms, notice windows, liability caps and compliance status.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/zk-contract-spans
+  external_path: /m/zk-contract-spans
+  method: GET
+  description: Dedicated zk-contract-spans endpoint for CONTRACT_OBLIGATION_AUDIT_GENERAL. Audits contract compliance and
+    obligations. Returns verdict, obligations, clauses and summary.
+  intents:
+  - CONTRACT_OBLIGATION_AUDIT_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: contract
+        type: string
+        intents:
+        - '*'
+        description: Contract clauses and performance facts.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    contract:
+      type: string
+      description: Contract clauses and performance facts.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    obligations:
+      type: array
+      items:
+        type: string
+    clauses:
+      type: array
+      items:
+        type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CONTRACT_OBLIGATION_AUDIT_GENERAL
+intent_mapping:
+  CONTRACT_OBLIGATION_AUDIT_GENERAL:
+    endpoint: /m/zk-contract-spans
+    input:
+      contract:
+        from: contract
+    output:
+      verdict:
+        path: verdict
+      obligations:
+        path: obligations
+      clauses:
+        path: clauses
+      summary:
+        path: summary

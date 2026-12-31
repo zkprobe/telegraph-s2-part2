@@ -1,0 +1,10 @@
+{
+  "name": "asuraproof",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AsuraProof unified verification suite for 30 Telegraph Protocol Season II Part 2 intents",
+  "engines": {
+    "node": "24.x"
+  }
+}

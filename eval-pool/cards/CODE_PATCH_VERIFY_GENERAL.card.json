@@ -1,0 +1,25 @@
+{
+ "intent": "CODE_PATCH_VERIFY_GENERAL",
+ "rows": 172,
+ "grounding": "constructed",
+ "describe": "Mechanical verification of small Python patches: does the diff apply, does the unittest suite exit zero, is the named defect fixed and does anything regress. 172 rows over 86 Exercism exercises, each row a distinct defect and patch scenario.",
+ "truth_derivation": "Every verdict is computed by running code: gen.py mutates the cached reference solution, applies the unified diff with a strict applier and runs python3 -m unittest -v in a subprocess with a 10 second timeout and no network. Exit codes and per-test pass/fail lists come from those runs.",
+ "sources": [
+  {
+   "name": "Exercism Python track, practice exercises (reference solutions and unittest suites)",
+   "url": "https://github.com/exercism/python"
+  },
+  {
+   "name": "Exercism Python track raw exercise files",
+   "url": "https://raw.githubusercontent.com/exercism/python/main/exercises/practice/"
+  }
+ ],
+ "license": "Exercism Python track, MIT license",
+ "seed": 20261216,
+ "error_kinds": {
+  "claims_applies": 43,
+  "false_fail": 68,
+  "false_pass": 35,
+  "misses_regression": 26
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "intent": "URL_SCAN_VERDICT",
+ "rows": 180,
+ "grounding": "public",
+ "describe": "URL safety and reputation scan verdicts across verified active phishing URLs from Phishing.Database and official U.S. federal .gov domains from CISA dotgov-data.",
+ "truth_derivation": "Every malicious URL verdict is read from the cached Phishing.Database active feed and every benign institutional verdict (organization, branch type, city and state) is read from CISA's official federal .gov registry CSV.",
+ "sources": [
+  {
+   "name": "Phishing.Database Active Phishing Links",
+   "url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-links-NEW-today.txt"
+  },
+  {
+   "name": "OpenPhish Community Phishing Feed",
+   "url": "https://openphish.com/feed.txt"
+  },
+  {
+   "name": "CISA Official U.S. Federal .gov Domain Registry",
+   "url": "https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-federal.csv"
+  }
+ ],
+ "license": "MIT License (Phishing.Database) and CC0 1.0 / U.S. Government Public Domain (CISA dotgov-data).",
+ "seed": 20261220,
+ "error_kinds": {
+  "inverted_safety_verdict": 45,
+  "wrong_hostname_parse": 45,
+  "wrong_org_or_feed": 45,
+  "wrong_scheme_or_tld": 45
+ }
+}

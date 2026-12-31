@@ -1,0 +1,16 @@
+{
+ "intent": "CREDIT_SCORE_VERIFY_GENERAL",
+ "grounding": "public",
+ "node_rows": 77,
+ "by_status": {
+  "eligible": 17,
+  "quarantine": 60
+ },
+ "by_provenance": {
+  "attested": 77
+ },
+ "first": "2026-12-25T03:41:48.188249Z",
+ "last": "2026-12-25T03:42:11.684937Z",
+ "describe": "Evaluation rows the submission wallet signed for the CREDIT_SCORE_VERIFY_GENERAL Intent. Counts, states and provenance are read from the node, which returns no row content.",
+ "note": "The authored generation method for this Intent (truth derivation, error kinds and sources) is not recorded in this repository."
+}

@@ -1,0 +1,28 @@
+{
+ "intent": "KYC_BIOMETRIC_LIVENESS_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "KYC biometric liveness judgements grounded in documented capture records from a public face anti-spoofing dataset: a capture record plus an identity document, asking live versus presentation attack and what the finding establishes.",
+ "truth_derivation": "Each truth is the documented label of one capture record: the leaf folder it sits in maps to an attack class and a live/spoof verdict, and the file path, byte size and format are read from the cached tree API answer. The worse answer swaps one documented token (verdict, class, record path, byte size or finding scope) in the same frame.",
+ "sources": [
+  {
+   "name": "AxonData face-anti-spoofing-dataset (capture records and attack-class folders)",
+   "url": "https://huggingface.co/datasets/AxonData/face-anti-spoofing-dataset"
+  },
+  {
+   "name": "Hugging Face dataset tree API (file paths and byte sizes)",
+   "url": "https://huggingface.co/api/datasets/AxonData/face-anti-spoofing-dataset/tree/main/"
+  }
+ ],
+ "license": "AxonData face-anti-spoofing-dataset is CC BY-NC 4.0. Rows use only plain factual metadata (file path, byte size, format and the dataset's documented attack-class label), not creative text.",
+ "seed": 20261216,
+ "error_kinds": {
+  "flip_verdict": 32,
+  "overclaim_scope": 32,
+  "wrong_attack": 32,
+  "wrong_record": 32,
+  "wrong_size": 32
+ },
+ "scenario_count": 111,
+ "scenario_rule": "one scenario per unique capture file path; at most 3 rows per path"
+}

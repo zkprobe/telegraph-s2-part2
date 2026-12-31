@@ -1,0 +1,107 @@
+version: '1'
+kind: miner
+slug: asuraproof-claim-check
+protocol: generic
+name: AsuraProof Primary-Evidence Claim Fact-Checker
+description: Adjudicates checkable factual claims into True, Mostly True, Mixed, Misleading, Mostly False, False or Unverified
+  using Wikipedia and peer-reviewed literature.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /claim-check
+  external_path: /claim-check
+  method: GET
+  description: Verifies a factual claim with cited evidence. Returns claim, verdict, reasoning and sources.
+  intents:
+  - FACT_CHECK_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: claim
+        type: string
+        intents:
+        - '*'
+        description: Specific claim to fact-check.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    claim:
+      type: string
+      description: Specific claim to fact-check.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    claim:
+      type: string
+    verdict:
+      type: string
+    reasoning:
+      type: string
+    sources:
+      type: array
+      items:
+        type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - FACT_CHECK_GENERAL
+intent_mapping:
+  FACT_CHECK_GENERAL:
+    endpoint: /claim-check
+    input:
+      claim:
+        from: claim
+    output:
+      claim:
+        path: claim
+      verdict:
+        path: verdict
+      reasoning:
+        path: reasoning
+      sources:
+        path: sources

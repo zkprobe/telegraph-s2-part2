@@ -1,0 +1,91 @@
+version: '1'
+kind: miner
+slug: 0-crypto-spot-usd
+protocol: generic
+name: Multi-exchange Coinbase, Kraken and DefiLlama USD spot oracle
+description: Quotes real-time USD spot prices for cryptocurrencies and chain:0x token keys by taking the corroborated median
+  across Coinbase Exchange, Kraken, DefiLlama Coins API and CoinGecko.
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /cryptoprice
+  external_path: /cryptoprice
+  method: GET
+  description: Quotes current USD spot price of a cryptocurrency. Send the whole request as question, with symbol when known.
+    Returns price_usd, symbol and as_of.
+  intents:
+  - CRYPTO_PRICE_USD
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: symbol
+        type: string
+        intents:
+        - '*'
+        description: Crypto ticker symbol such as BTC, ETH or SOL.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    symbol:
+      type: string
+      description: Crypto ticker symbol such as BTC, ETH or SOL.
+output_schema:
+  type: object
+  properties:
+    price_usd:
+      type: number
+    symbol:
+      type: string
+    as_of:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CRYPTO_PRICE_USD

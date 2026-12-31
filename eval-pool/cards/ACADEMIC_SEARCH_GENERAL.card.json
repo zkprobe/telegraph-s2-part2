@@ -1,0 +1,21 @@
+{
+ "intent": "ACADEMIC_SEARCH_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Questions that ask to search scholarly literature for peer-reviewed journal articles on a topic within a publication-year window, with the first three matching Crossref records as the reference answer.",
+ "truth_derivation": "Every record is read from the cached Crossref works answer for the topic and year window in the question: DOI, first author family name, issued year and title. The worse answer changes the first record's year, DOI or author, or replaces it with a fabricated paper.",
+ "sources": [
+  {
+   "name": "Crossref REST API",
+   "url": "https://api.crossref.org/works"
+  }
+ ],
+ "license": "Crossref metadata is openly reusable; facts are plain bibliographic data (titles, names, years, DOIs).",
+ "seed": 20261216,
+ "error_kinds": {
+  "invented_paper": 40,
+  "wrong_author": 40,
+  "wrong_doi": 40,
+  "wrong_year": 40
+ }
+}

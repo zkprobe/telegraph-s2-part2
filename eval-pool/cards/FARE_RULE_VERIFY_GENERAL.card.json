@@ -1,0 +1,16 @@
+{
+ "intent": "FARE_RULE_VERIFY_GENERAL",
+ "grounding": "constructed",
+ "node_rows": 101,
+ "by_status": {
+  "eligible": 11,
+  "quarantine": 90
+ },
+ "by_provenance": {
+  "unverified": 101
+ },
+ "first": "2026-12-25T02:49:02.853955Z",
+ "last": "2026-12-25T02:49:27.259432Z",
+ "describe": "Evaluation rows the submission wallet signed for the FARE_RULE_VERIFY_GENERAL Intent. Counts, states and provenance are read from the node, which returns no row content.",
+ "note": "The authored generation method for this Intent (truth derivation, error kinds and sources) is not recorded in this repository."
+}

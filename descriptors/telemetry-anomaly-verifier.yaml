@@ -1,0 +1,106 @@
+version: '1'
+kind: miner
+slug: telemetry-anomaly-verifier
+protocol: generic
+name: Time-series sensor telemetry statistical verifier
+description: Computes exact sample statistics over sensor reading arrays (mean, median, standard deviation, min, max, step
+  deltas, z-score outliers, stuck-sensor flatlines and spec-envelope breach counts) and cross-checks live USGS seismic feeds
+  when asked.
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /telemetry
+  external_path: /telemetry
+  method: GET
+  description: Verifies sensor telemetry readings. Send the whole request as question. Returns verdict, anomaly_detected,
+    sample_count, mean_value, min_value, max_value, out_of_bounds_count and summary.
+  intents:
+  - SENSOR_TELEMETRY_VERIFY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: readings
+        type: string
+        intents:
+        - '*'
+        description: Sensor readings array or series.
+      - name: threshold
+        type: string
+        intents:
+        - '*'
+        description: Operating range or threshold.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    readings:
+      type: string
+      description: Sensor readings array or series.
+    threshold:
+      type: string
+      description: Operating range or threshold.
+output_schema:
+  type: object
+  properties:
+    verdict:
+      type: string
+    anomaly_detected:
+      type: boolean
+    sample_count:
+      type: integer
+    mean_value:
+      type: number
+    min_value:
+      type: number
+    max_value:
+      type: number
+    out_of_bounds_count:
+      type: integer
+    summary:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - SENSOR_TELEMETRY_VERIFY_GENERAL

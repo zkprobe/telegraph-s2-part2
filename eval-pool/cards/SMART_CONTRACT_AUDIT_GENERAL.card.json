@@ -1,0 +1,41 @@
+{
+ "intent": "SMART_CONTRACT_AUDIT_GENERAL",
+ "rows": 160,
+ "grounding": "constructed",
+ "describe": "Judgment rows that inspect supplied smart contract source code and EVM bytecode for reentrancy, access control and integer overflow, with the computed finding, its evidence, severity and a fix as the reference answer.",
+ "truth_derivation": "Every verdict is computed by gen.py: a structural analyzer parses the pragma version, functions, applied modifiers and statement order of each rendered Solidity snippet to detect reentrancy, missing access control, tx.origin auth, integer overflow and underflow, unchecked call returns, arbitrary delegatecall, unprotected selfdestruct and unprotected initializers; a disassembler skips PUSH1 to PUSH32 immediates to count real DELEGATECALL and SELFDESTRUCT opcodes in the bytecode programs. The analyzer output is asserted to match each renderer's intent. Nothing is guessed and nothing depends on the clock.",
+ "sources": [
+  {
+   "name": "OSV API (probed; OpenZeppelin library advisories, a version lookup not code inspection)",
+   "url": "https://api.osv.dev/v1/query"
+  },
+  {
+   "name": "NVD CVE API (probed; CVE-2018-10299 metadata, not a code-inspection judgment)",
+   "url": "https://services.nvd.nist.gov/rest/json/cves/2.0"
+  },
+  {
+   "name": "publicnode EVM RPC (probed; eth_getCode refused with HTTP 403)",
+   "url": "https://ethereum-rpc.publicnode.com"
+  },
+  {
+   "name": "Solidity security considerations (taxonomy reference)",
+   "url": "https://docs.soliditylang.org/en/v0.8.24/security-considerations.html"
+  },
+  {
+   "name": "SWC-107 reentrancy (taxonomy reference)",
+   "url": "https://swcregistry.io/docs/SWC-107"
+  }
+ ],
+ "license": "Constructed scenarios; no third party data is reused in any row. Probed and rejected: OSV (library-version advisories), NVD (CVE metadata) and publicnode EVM RPC (HTTP 403). Taxonomy references: Solidity security considerations and SWC-107.",
+ "seed": 20261216,
+ "error_kinds": {
+  "false_alarm": 30,
+  "missed_finding": 42,
+  "wrong_fix": 41,
+  "wrong_location": 7,
+  "wrong_semantics": 40
+ },
+ "scenarios": 80,
+ "max_rows_per_scenario": 2,
+ "scenario_key": "sha1 of the rendered contract source or bytecode program underlying the row"
+}

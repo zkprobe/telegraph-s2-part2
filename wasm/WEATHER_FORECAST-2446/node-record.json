@@ -1,0 +1,55 @@
+{
+ "registration_id": 2446,
+ "author_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+ "intent_id": "WEATHER_FORECAST",
+ "wasm_url": "https://tga1.zkasuran.dev/_pkg/6971abe58f578314ba12cb18bc5c137193955e12f1cfd2fc657056eabbe21716.safetensors",
+ "wasm_runnable_url": "https://tga1.zkasuran.dev/_s2o_weather_forecast_6971abe5/runnable",
+ "wasm_hash": "6971abe58f578314ba12cb18bc5c137193955e12f1cfd2fc657056eabbe21716",
+ "activation_status": "active",
+ "stage": "canonical",
+ "bond_amount": 0,
+ "is_champion": true,
+ "eval_score": 0.8965517,
+ "eval": {
+  "decision": "won",
+  "reason": "promoted: won the competition for WEATHER_FORECAST at 26 of 29 pairs vs the incumbent (registration 2413) at 26 of 29 (margin 2 pairs, corpus 4eecc1d488a5); tied the incumbent (registration 2413) on the main sample, then won tie-break round 1 at 23 of 29 vs 22 of 29",
+  "corpus_version": "4eecc1d488a5618f58ce2bac43e00fb1e247af314abe4afb89ba5edd849c4bc5",
+  "sample_root": "c2d41067e0fdee1c5d2208b699b970a2eb69ea79b3c4e583ed525e9a39f07ace",
+  "seed": {
+   "epoch_id": 302,
+   "block_hash": "729eec246df25ff8a3d7708bb5410de7b86bc3b955a2e608a75b2d41cb6323e0",
+   "intent_id": "WEATHER_FORECAST",
+   "corpus_version": "4eecc1d488a5618f58ce2bac43e00fb1e247af314abe4afb89ba5edd849c4bc5",
+   "seed": "6f1a4a2b05ade8589a3e2432ca88fa7bf9f00be7875e5fe1f1d1608918ee32cf"
+  },
+  "candidate_win_rate": 0.896551724137931,
+  "candidate_pairs": 29,
+  "candidate_child_win_rates": {
+   "WEATHER_FORECAST_GENERAL": 0.9285714285714286,
+   "WEATHER_FORECAST_VERIFY_GENERAL": 0.8666666666666667
+  },
+  "candidate_child_pairs": {
+   "WEATHER_FORECAST_GENERAL": 14,
+   "WEATHER_FORECAST_VERIFY_GENERAL": 15
+  },
+  "opponent": "incumbent",
+  "incumbent_registration_id": "2413",
+  "incumbent_win_rate": 0.896551724137931,
+  "incumbent_pairs": 29,
+  "replacement_margin_pairs": 2,
+  "effective_margin_pairs": 2,
+  "tie_break_max_rounds": 2,
+  "tie_break_rounds": 1,
+  "min_win_rate": 0,
+  "child_min_win_rate": 0.6,
+  "rank": 1,
+  "round_candidates": 1,
+  "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+  "engine_hash": "95436331aebd81ba5db9c21aa77fdf338cafbe270d574dd1299ab98a82f369bf",
+  "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+  "precision": "wasm-f32",
+  "input_root": "7ad3c6efe920589d44d9b11fbbaa03283c7b05d94484719277bd65af31457bb1"
+ },
+ "registered_at": "2026-12-29T11:13:57Z",
+ "updated_at": "2026-12-30T00:09:52Z"
+}

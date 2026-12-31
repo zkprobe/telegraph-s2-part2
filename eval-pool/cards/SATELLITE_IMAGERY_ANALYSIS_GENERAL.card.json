@@ -1,0 +1,24 @@
+{
+ "intent": "SATELLITE_IMAGERY_ANALYSIS_GENERAL",
+ "rows": 165,
+ "grounding": "public",
+ "describe": "Questions about what the satellite event catalog shows over an area: wildfire burn area, iceberg position and drift, volcanic activity and tropical-cyclone winds, answered from named EONET entries with a fixed retrieval snapshot.",
+ "truth_derivation": "Every fact is read from the cached EONET event record named in the prompt (category, coordinates, date, magnitude, reporting source, closed date). Drift separations are great-circle distances computed by gen.py from the cached coordinates. The worse answer swaps one fact: a scaled magnitude, an offset position, a shifted date, a wrong category or a wrong reporting source.",
+ "sources": [
+  {
+   "name": "NASA EONET v3 events API",
+   "url": "https://eonet.gsfc.nasa.gov/api/v3/events"
+  }
+ ],
+ "license": "NASA EONET open data; underlying sources IRWIN, InciWeb, NATICE, SIVolcano, JTWC, NOAA NHC and GDACS as attributed per event.",
+ "seed": 20261216,
+ "error_kinds": {
+  "wrong_category": 24,
+  "wrong_date": 21,
+  "wrong_location": 48,
+  "wrong_magnitude": 48,
+  "wrong_source": 24
+ },
+ "scenarios": 165,
+ "retrieved": "2026-12-16"
+}

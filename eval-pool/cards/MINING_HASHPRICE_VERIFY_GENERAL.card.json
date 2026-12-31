@@ -1,0 +1,33 @@
+{
+ "intent": "MINING_HASHPRICE_VERIFY_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Verification of Bitcoin hashprice (daily revenue per PH/s) at 72 named blocks from 2012 to 2026: compute it in sats, USD or BTC from the block's own reward and difficulty, split it into subsidy and fees, check a quoted figure, or compare a halving block with its predecessor. Every prompt carries a dated snapshot retrieved 2026-12-16.",
+ "truth_derivation": "Every hashprice is computed with Decimal arithmetic from the cached mempool.space block snapshot: reward (subsidy plus fees) times 86400 times 10^15 divided by (difficulty times 2^32), giving sats per PH/s per day at the 600-second target. USD rows convert at the cached Kraken XBTUSD daily close for the block's UTC date. Fee shares are fees divided by reward. Halving rows compute both blocks' hashprices and their ratio. The worse answer swaps in a scaled value, a stale difficulty or price or subsidy schedule, a subsidy-only reward, a mislabeled unit, another block's reward, or endorses a false dashboard claim.",
+ "sources": [
+  {
+   "name": "mempool.space block API",
+   "url": "https://mempool.space/api/v1/blocks/840000"
+  },
+  {
+   "name": "mempool.space difficulty adjustments",
+   "url": "https://mempool.space/api/v1/mining/difficulty-adjustments/all"
+  },
+  {
+   "name": "Kraken public OHLC (XBTUSD daily candles)",
+   "url": "https://api.kraken.com/0/public/OHLC"
+  }
+ ],
+ "license": "Bitcoin blockchain data is public domain; mempool.space serves it through its public API. Kraken OHLC prices are public market facts from the keyless public API.",
+ "seed": 20261216,
+ "error_kinds": {
+  "bad_claim": 35,
+  "fees_ignored": 25,
+  "scale": 25,
+  "stale": 25,
+  "unit_mix": 25,
+  "wrong_block": 25
+ },
+ "scenarios": 72,
+ "scenario_definition": "one block height; gen.py counts distinct heights among accepted rows and caps each at three rows"
+}

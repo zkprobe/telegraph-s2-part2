@@ -1,0 +1,43 @@
+{
+ "intent": "PAYMENT_METHOD_VERIFY_GENERAL",
+ "rows": 165,
+ "grounding": "constructed",
+ "describe": "Constructed payment-method verification questions: is a card PAN, BIN, ABA routing number or IBAN structurally valid, which network or country it maps to, and what the correct check digit or remainder is.",
+ "truth_derivation": "Every verdict is computed by gen.py: Luhn mod 10 for card PANs, the ABA 3-7-1 weighted checksum for routing numbers, ISO 13616 mod-97-10 for IBANs, and the documented IIN range and country length tables. The constants are verified at build time against the cached Wikipedia references and binlist cross-checks. No result is guessed.",
+ "sources": [
+  {
+   "name": "Wikipedia Payment card number (IIN range table)",
+   "url": "https://en.wikipedia.org/wiki/Payment_card_number"
+  },
+  {
+   "name": "Wikipedia Luhn algorithm",
+   "url": "https://en.wikipedia.org/wiki/Luhn_algorithm"
+  },
+  {
+   "name": "Wikipedia Routing transit number (ABA checksum)",
+   "url": "https://en.wikipedia.org/wiki/Routing_transit_number"
+  },
+  {
+   "name": "Wikipedia International Bank Account Number (mod-97 and lengths)",
+   "url": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
+  },
+  {
+   "name": "Wikipedia ISO/IEC 7812",
+   "url": "https://en.wikipedia.org/wiki/ISO/IEC_7812"
+  },
+  {
+   "name": "binlist.net keyless BIN lookup (scheme cross-check only)",
+   "url": "https://lookup.binlist.net/"
+  }
+ ],
+ "license": "Rule references are Wikipedia text CC BY-SA 4.0; binlist.net lookups are plain facts used only to cross-check scheme ranges. The scenarios themselves are constructed and the truths are computed.",
+ "seed": 20261216,
+ "error_kinds": {
+  "fix": 34,
+  "method": 36,
+  "qualifier": 36,
+  "scheme": 17,
+  "verdict": 42
+ },
+ "scenarios": 66
+}

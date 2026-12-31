@@ -1,0 +1,28 @@
+{
+ "intent": "LANGUAGE_GENERATION_GENERAL",
+ "rows": 177,
+ "grounding": "constructed",
+ "describe": "Questions about how language generation works: softmax and temperature, top-k and top-p filtering, greedy and beam decoding, perplexity, BPE tokenization, n-gram estimation, attention weights, repetition penalty and logit bias, and sequence probability and entropy.",
+ "truth_derivation": "Every truth is computed by gen.py: Decimal softmax, perplexity, entropy and attention; a real BPE merge loop; executed greedy and beam search; and bigram counts read from the cached public-domain Gutenberg texts. No value is guessed.",
+ "sources": [
+  {
+   "name": "Project Gutenberg: Shakespeare's Sonnets (public domain)",
+   "url": "https://www.gutenberg.org/cache/epub/1041/pg1041.txt"
+  },
+  {
+   "name": "Project Gutenberg: Metamorphosis by Franz Kafka (public domain)",
+   "url": "https://www.gutenberg.org/cache/epub/5200/pg5200.txt"
+  }
+ ],
+ "license": "Project Gutenberg texts are public domain in the United States. All decoding setups are constructed by the generator.",
+ "seed": 20261216,
+ "error_kinds": {
+  "missed_qualifier": 30,
+  "overclaim": 7,
+  "scale_error": 63,
+  "stale_default": 8,
+  "wrong_token": 69
+ },
+ "scenario_count": 80,
+ "max_rows_per_scenario": 3
+}

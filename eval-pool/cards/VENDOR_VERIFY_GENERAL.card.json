@@ -1,0 +1,48 @@
+{
+ "intent": "VENDOR_VERIFY_GENERAL",
+ "rows": 160,
+ "grounding": "constructed",
+ "describe": "Questions that name a supplier and ask whether it checks out for onboarding or payment as one combined verdict over tax identifier, bank account, registration, ISO certification and sanctions screening.",
+ "truth_derivation": "Every verdict is computed in gen.py from the packet quoted in the prompt: IBAN length and BBAN structure from the cached SWIFT-registry table plus ISO 13616 mod-97, the national VAT checksums (FR key and SIREN Luhn, IT Luhn, BE mod-97, NL elfproef, PL weights, PT mod-11, GB mod-97, SE Luhn, ES NIF letter, CH UID mod-11, DE format), FR SIRET Luhn, IN GSTIN Luhn-mod-36, CIN and IFSC structure, certificate date arithmetic against the snapshot date and normalized account-holder and registry name comparison. The checksum code is self-tested against published example identifiers before any row is built.",
+ "sources": [
+  {
+   "name": "Wikipedia: International Bank Account Number (ISO 13616 structure, mod-97, SWIFT registry table)",
+   "url": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
+  },
+  {
+   "name": "Wikipedia: VAT identification number (national formats and checksum rules)",
+   "url": "https://en.wikipedia.org/wiki/VAT_identification_number"
+  },
+  {
+   "name": "Wikipedia: SIREN code",
+   "url": "https://en.wikipedia.org/wiki/SIREN_code"
+  },
+  {
+   "name": "Wikipedia: SIRET code",
+   "url": "https://en.wikipedia.org/wiki/SIRET_code"
+  },
+  {
+   "name": "Wikipedia: Corporate Identification Number (India)",
+   "url": "https://en.wikipedia.org/wiki/Corporate_Identification_Number"
+  },
+  {
+   "name": "Wikipedia: Indian Financial System Code",
+   "url": "https://en.wikipedia.org/wiki/Indian_Financial_System_Code"
+  },
+  {
+   "name": "python-stdnum documentation: stdnum.in_.gstin (GSTIN Luhn mod-36 check digit)",
+   "url": "https://arthurdejong.org/python-stdnum/doc/stdnum.in_.gstin"
+  }
+ ],
+ "license": "Wikipedia text CC BY-SA 4.0 (plain facts reused: lengths, formats, algorithms); python-stdnum documentation (LGPL project, algorithm facts and test vectors cited, implementation written here). All vendor names and identifiers are fictional and constructed.",
+ "seed": 20261216,
+ "error_kinds": {
+  "cert_date_ignored": 7,
+  "checksum_accepted": 56,
+  "country_format": 35,
+  "name_mismatch_ignored": 14,
+  "screening_hit_ignored": 4,
+  "valid_rejected": 44
+ },
+ "scenarios": 68
+}

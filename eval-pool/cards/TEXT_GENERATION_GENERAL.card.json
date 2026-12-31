@@ -1,0 +1,36 @@
+{
+ "intent": "TEXT_GENERATION_GENERAL",
+ "rows": 163,
+ "grounding": "constructed",
+ "describe": "Constructed free-form writing tasks (draft, rewrite, summarise, compose) under a stated constraint, with a reference output that gen.py verifies satisfies every constraint and a worse output that fails one.",
+ "truth_derivation": "Every truth is computed by gen.py running the actual check on the reference output: word counts, letter checks for acrostic/lipogram/alliteration, rhyme-set membership given in the prompt, Decimal totals and unit conversions with prompt-given factors, datetime ordering and ISO rendering, character limits and required-element presence. The worse answer is the same output on the same frames with one computed corruption that fails the targeted check. Unit constants are cross-checked against cached Wikipedia extracts. No result is guessed.",
+ "sources": [
+  {
+   "name": "Wikipedia Mile (international mile factor)",
+   "url": "https://en.wikipedia.org/wiki/Mile"
+  },
+  {
+   "name": "Wikipedia Pound (mass) (avoirdupois pound factor)",
+   "url": "https://en.wikipedia.org/wiki/Pound_(mass)"
+  },
+  {
+   "name": "Wikipedia Gallon (US gallon factor)",
+   "url": "https://en.wikipedia.org/wiki/Gallon"
+  },
+  {
+   "name": "Wikipedia ISO 8601 (date format)",
+   "url": "https://en.wikipedia.org/wiki/ISO_8601"
+  }
+ ],
+ "license": "Rule references are Wikipedia text CC BY-SA 4.0. The scenarios are constructed and the truths are computed.",
+ "seed": 20261216,
+ "error_kinds": {
+  "broken_form": 45,
+  "missing_element": 37,
+  "tone_slip": 5,
+  "wrong_count": 23,
+  "wrong_figure": 48,
+  "wrong_order": 5
+ },
+ "scenarios": 61
+}

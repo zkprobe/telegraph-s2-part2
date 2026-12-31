@@ -1,0 +1,92 @@
+version: '1'
+kind: miner
+slug: asuraproof-agent-task
+protocol: generic
+name: AsuraProof Multi-Tool Grounded Execution Agent
+description: Executes multi-step research, FX conversion, URL extraction and verification tasks across Wikipedia, ECB Frankfurter
+  and live web endpoints.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /agent-task
+  external_path: /agent-task
+  method: GET
+  description: Executes a multi-step agent task with live tool grounding. Returns result, status, steps, sources and brief.
+  intents:
+  - AGENT_TASK_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: task
+        type: string
+        intents:
+        - '*'
+        description: Multi-step task or question.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    task:
+      type: string
+      description: Multi-step task or question.
+output_schema:
+  type: object
+  properties:
+    result:
+      type: string
+    status:
+      type: string
+    steps:
+      type: array
+    sources:
+      type: array
+    brief:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - AGENT_TASK_GENERAL

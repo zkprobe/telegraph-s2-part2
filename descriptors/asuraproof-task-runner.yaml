@@ -1,0 +1,109 @@
+version: '1'
+kind: miner
+slug: asuraproof-task-runner
+protocol: generic
+name: AsuraProof Structured Multi-Step Task Runner
+description: Completes structured reasoning, sorting, arithmetic, data-formatting and synthesis tasks with ordered execution
+  steps.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /task-runner
+  external_path: /task-runner
+  method: GET
+  description: Completes a structured task. Returns result, status, steps and brief.
+  intents:
+  - TASK_COMPLETION_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: task
+        type: string
+        intents:
+        - '*'
+        description: Task specification.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    task:
+      type: string
+      description: Task specification.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    result:
+      type: string
+    status:
+      type: string
+    steps:
+      type: array
+      items:
+        type: string
+    brief:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - TASK_COMPLETION_GENERAL
+intent_mapping:
+  TASK_COMPLETION_GENERAL:
+    endpoint: /task-runner
+    input:
+      task:
+        from: task
+    output:
+      result:
+        path: result
+      status:
+        path: status
+      steps:
+        path: steps
+      brief:
+        path: brief

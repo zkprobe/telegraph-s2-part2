@@ -1,0 +1,24 @@
+{
+ "intent": "TWITTER_SEARCH_GENERAL",
+ "rows": 153,
+ "grounding": "constructed",
+ "describe": "Search questions over dated X/Twitter export snapshots: filtered counts, the leading account, the most liked post, like totals, distinct accounts and hashtag counts, each computed from the embedded export.",
+ "truth_derivation": "Each scenario is rendered into one of four export formats, parsed back, and a round-trip assertion proves the parse equals the spec. Every truth fact is computed from that parse with the named filter and local-time window.",
+ "sources": [
+  {
+   "name": "Constructed X/Twitter search-export scenarios (computed truths); reserved example domains per RFC 2606",
+   "url": "https://www.rfc-editor.org/rfc/rfc2606"
+  }
+ ],
+ "license": "Constructed scenarios; original post text and fictional accounts. Reserved example domains follow RFC 2606 (rfc-editor.org). No live account is contacted.",
+ "seed": 20261216,
+ "error_kinds": {
+  "include_excluded": 30,
+  "scale_off": 30,
+  "utc_shift": 31,
+  "wrong_account": 30,
+  "wrong_filter": 32
+ },
+ "scenarios": 80,
+ "scenario_rows_max": 2
+}

@@ -1,0 +1,108 @@
+version: '1'
+kind: miner
+slug: asuraproof-code-synth
+protocol: generic
+name: AsuraProof Type-Safe Algorithm and Code Synthesizer
+description: Synthesizes clean, self-contained, edge-case-hardened executable code across Python, TypeScript, Rust, Go, Solidity
+  and SQL.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /code-synth
+  external_path: /code-synth
+  method: GET
+  description: Generates executable code for prompt. Returns code, language, explanation and brief.
+  intents:
+  - CODE_GENERATION_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: Functional code specification.
+      - name: language
+        type: string
+        intents:
+        - '*'
+        description: Target programming language.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: Functional code specification.
+    language:
+      type: string
+      description: Target programming language.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    code:
+      type: string
+    language:
+      type: string
+    explanation:
+      type: string
+    brief:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CODE_GENERATION_GENERAL
+intent_mapping:
+  CODE_GENERATION_GENERAL:
+    endpoint: /code-synth
+    input:
+      query:
+        from: query
+    output:
+      answer:
+        path: answer
+      summary:
+        path: summary

@@ -1,0 +1,9 @@
+{
+  "name": "telegraph-answers-p2b",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Public-data and language-model answer services for Telegraph Season II Part 2: filings, energy, logistics, supply chain, code verification and synthesis.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" }
+}

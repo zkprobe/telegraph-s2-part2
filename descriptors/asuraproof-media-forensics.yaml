@@ -1,0 +1,103 @@
+version: '1'
+kind: miner
+slug: asuraproof-media-forensics
+protocol: generic
+name: AsuraProof Chain-of-Custody Binary Media Forensic Examiner
+description: Performs binary container chunk, SHA-256 digest, EXIF/XMP/C2PA and visual chain-of-custody forensics on digital
+  media.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /media-forensics
+  external_path: /media-forensics
+  method: GET
+  description: Runs forensic verification on media_url. Returns verdict, findings, confidence and summary.
+  intents:
+  - MEDIA_FORENSIC_VERIFY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: media_url
+        type: string
+        intents:
+        - '*'
+        description: Media URL to examine.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    media_url:
+      type: string
+      description: Media URL to examine.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    findings:
+      type: array
+      items:
+        type: string
+    confidence:
+      type: number
+    summary:
+      type: string
+    reason:
+      type: string
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - MEDIA_FORENSIC_VERIFY_GENERAL
+intent_mapping:
+  MEDIA_FORENSIC_VERIFY_GENERAL:
+    endpoint: /media-forensics
+    input:
+      media_url:
+        from: media_url
+    output:
+      verdict:
+        path: verdict
+      findings:
+        path: findings
+      confidence:
+        path: confidence
+      summary:
+        path: summary

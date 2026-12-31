@@ -1,0 +1,41 @@
+{
+ "intent": "EMBEDDING_GENERATION_GENERAL",
+ "rows": 168,
+ "grounding": "constructed",
+ "describe": "Requests to embed text into standardized float vectors for retrieval, where the prompt pins a complete deterministic encoder recipe and asks about the produced vector: dimension, raw norm, sparsity, a coordinate, a dot product, the nearest candidate vector, tokenizer invariance, hash collisions or the normalization scale. The worse answer makes one believable embedding-pipeline mistake.",
+ "truth_derivation": "Every truth is computed in process by gen.py running the exact encoder recipe pinned in the prompt: SHA-256 feature hashing of word unigrams or character trigrams, an unsigned variant, or a fixed weighted vocabulary, each L2 normalized. Values are rounded to six decimals. A validator confirms the better answer carries every fact and the worse answer lacks at least one. Method references are re-checked against cached Wikipedia extracts on every build.",
+ "sources": [
+  {
+   "name": "Wikipedia: Feature hashing (method reference)",
+   "url": "https://en.wikipedia.org/wiki/Feature_hashing"
+  },
+  {
+   "name": "Wikipedia: Vector space model (method reference)",
+   "url": "https://en.wikipedia.org/wiki/Vector_space_model"
+  },
+  {
+   "name": "Wikipedia: Cosine similarity (method reference)",
+   "url": "https://en.wikipedia.org/wiki/Cosine_similarity"
+  },
+  {
+   "name": "Wikipedia: SHA-2 (hash method reference)",
+   "url": "https://en.wikipedia.org/wiki/SHA-2"
+  },
+  {
+   "name": "Hugging Face: sentence-transformers/all-MiniLM-L6-v2 config (384-wide stale default)",
+   "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+  }
+ ],
+ "license": "Constructed scenarios; method references from Wikipedia, CC BY-SA 4.0; model metadata from Hugging Face, Apache-2.0",
+ "seed": 20261216,
+ "error_kinds": {
+  "false_invariance": 24,
+  "wrong_collision": 24,
+  "wrong_count": 12,
+  "wrong_rank": 24,
+  "wrong_scale": 44,
+  "wrong_value": 40
+ },
+ "scenarios": 168,
+ "max_rows_per_scenario": 1
+}

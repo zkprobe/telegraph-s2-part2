@@ -1,0 +1,27 @@
+{
+ "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+ "rows": 177,
+ "grounding": "public",
+ "describe": "Questions about the official SEC EDGAR register record of 59 public filers: incorporation state, current legal name, CIK, fiscal year end, business address and filer category, each answered from a dated snapshot.",
+ "truth_derivation": "Every field is read from the cached SEC EDGAR submissions extract for the company in the question, dated by the latest filing acceptance timestamp in that file. The worse answer swaps in the headquarters state, a former name, a subsidiary CIK, a wrong fiscal year end, another filer's address or a wrong filer category.",
+ "sources": [
+  {
+   "name": "SEC EDGAR submissions API",
+   "url": "https://data.sec.gov/submissions/"
+  },
+  {
+   "name": "SEC EDGAR company tickers map",
+   "url": "https://www.sec.gov/files/company_tickers.json"
+  }
+ ],
+ "license": "SEC EDGAR public data, US Government work (public domain)",
+ "seed": 20261216,
+ "error_kinds": {
+  "former_name": 30,
+  "hq_state": 51,
+  "subsidiary_cik": 3,
+  "wrong_address": 28,
+  "wrong_category": 31,
+  "wrong_fye": 34
+ }
+}

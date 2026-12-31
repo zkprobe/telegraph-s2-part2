@@ -1,0 +1,111 @@
+version: '1'
+kind: miner
+slug: asuraproof-bin-iin-check
+protocol: generic
+name: AsuraProof ISO 7812 BIN/IIN and Luhn Card Verifier
+description: Validates 6-to-8 digit payment card BIN/IIN prefixes and Luhn check digits across HandyAPI, Binlist and ISO/IEC
+  7812 network allocations.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /bin-iin-check
+  external_path: /bin-iin-check
+  method: GET
+  description: Verifies payment card BIN/IIN issuer details. Returns network, issuing_bank, issuing_country, valid and card_type.
+  intents:
+  - PAYMENT_METHOD_VERIFY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: bin
+        type: integer
+        intents:
+        - '*'
+        description: 6-to-8 digit card BIN/IIN or test card number.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    bin:
+      type: integer
+      description: 6-to-8 digit card BIN/IIN or test card number.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    network:
+      type: string
+    issuing_bank:
+      type: string
+    issuing_country:
+      type: string
+    valid:
+      type: boolean
+    card_type:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - PAYMENT_METHOD_VERIFY_GENERAL
+intent_mapping:
+  PAYMENT_METHOD_VERIFY_GENERAL:
+    endpoint: /bin-iin-check
+    input:
+      bin:
+        from: bin
+    output:
+      network:
+        path: network
+      issuing_bank:
+        path: issuing_bank
+      issuing_country:
+        path: issuing_country
+      valid:
+        path: valid
+      card_type:
+        path: card_type

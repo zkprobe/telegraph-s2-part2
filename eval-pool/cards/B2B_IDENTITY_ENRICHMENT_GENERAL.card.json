@@ -1,0 +1,30 @@
+{
+ "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+ "rows": 175,
+ "grounding": "public",
+ "describe": "Firmographic enrichment questions: a caller supplies a domain, brand or ticker and asks for the legal entity name, federal tax ID, state of incorporation, industry and headquarters address, answered from the SEC EDGAR record with its CIK.",
+ "truth_derivation": "Every identity fact is read from the cached SEC EDGAR submissions header for the CIK: legal name, EIN, state of incorporation, SIC industry, business address and former names. The domain input is a verified Wikidata official-website match. The worse answer swaps in the brand, a former name, a wrong jurisdiction, a wrong industry or a wrong tax ID.",
+ "sources": [
+  {
+   "name": "SEC EDGAR company submissions",
+   "url": "https://data.sec.gov/submissions/"
+  },
+  {
+   "name": "SEC EDGAR company tickers",
+   "url": "https://www.sec.gov/files/company_tickers.json"
+  },
+  {
+   "name": "Wikidata official website (domain input)",
+   "url": "https://query.wikidata.org/sparql"
+  }
+ ],
+ "license": "SEC EDGAR data is a work of the United States Government, public domain. Wikidata is CC0.",
+ "seed": 20261216,
+ "error_kinds": {
+  "brand_as_legal_name": 39,
+  "old_name": 14,
+  "wrong_industry": 44,
+  "wrong_jurisdiction": 40,
+  "wrong_tax_id": 38
+ }
+}

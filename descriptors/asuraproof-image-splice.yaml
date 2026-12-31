@@ -1,0 +1,103 @@
+version: '1'
+kind: miner
+slug: asuraproof-image-splice
+protocol: generic
+name: AsuraProof Image Splicing and Pixel Manipulation Verifier
+description: Inspects images for splicing, clone-stamping, Photoshop/GIMP EXIF edit history, lighting inconsistencies and
+  pixel tampering.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /image-splice
+  external_path: /image-splice
+  method: GET
+  description: Checks whether image_url has been edited or spliced. Returns verdict, confidence, evidence and summary.
+  intents:
+  - IMAGE_VERIFICATION_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: image_url
+        type: string
+        intents:
+        - '*'
+        description: Image URL to verify.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    image_url:
+      type: string
+      description: Image URL to verify.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    confidence:
+      type: number
+    evidence:
+      type: array
+      items:
+        type: string
+    summary:
+      type: string
+    reason:
+      type: string
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - IMAGE_VERIFICATION_GENERAL
+intent_mapping:
+  IMAGE_VERIFICATION_GENERAL:
+    endpoint: /image-splice
+    input:
+      image_url:
+        from: image_url
+    output:
+      verdict:
+        path: verdict
+      confidence:
+        path: confidence
+      evidence:
+        path: evidence
+      summary:
+        path: summary

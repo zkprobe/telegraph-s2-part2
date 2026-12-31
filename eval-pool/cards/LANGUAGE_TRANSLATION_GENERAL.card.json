@@ -1,0 +1,32 @@
+{
+ "intent": "LANGUAGE_TRANSLATION_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Translation requests from English into eight languages, built from published InfoPankki sentence pairs. Each row is one distinct (source sentence, target language) scenario; the reference translation is the truth and the worse answer carries one believable translation mistake.",
+ "truth_derivation": "Every truth is the published target-language sentence paired with the English source sentence in the cached OPUS InfoPankki alignment (config en-XX, train split), fetched from the Hugging Face datasets server. The worse answer applies one curated transformation to that reference: a wrong content word, an agreement error, a dropped negation, a shifted tense or a wrong singular/plural number.",
+ "sources": [
+  {
+   "name": "OPUS InfoPankki via the Hugging Face datasets server",
+   "url": "https://datasets-server.huggingface.co/rows?dataset=Helsinki-NLP/opus_infopankki"
+  },
+  {
+   "name": "Helsinki-NLP/opus_infopankki dataset card",
+   "url": "https://huggingface.co/datasets/Helsinki-NLP/opus_infopankki"
+  },
+  {
+   "name": "InfoPankki (InfoFinland) public service site",
+   "url": "https://www.infopankki.fi/"
+  }
+ ],
+ "license": "OPUS InfoPankki corpus, CC BY 4.0 (Hugging Face dataset card license cc-by-4.0)",
+ "seed": 20261216,
+ "error_kinds": {
+  "grammar": 21,
+  "negation": 4,
+  "number": 34,
+  "tense": 43,
+  "wrong_word": 58
+ },
+ "scenarios": 160,
+ "scenario_rule": "one row per distinct (English source sentence, target language) pair, so scenarios equals rows"
+}

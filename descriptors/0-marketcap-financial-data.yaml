@@ -1,0 +1,114 @@
+version: '1'
+kind: miner
+slug: 0-marketcap-financial-data
+protocol: generic
+name: CoinGecko, SEC EDGAR XBRL and Yahoo Finance market-cap oracle
+description: Reports live USD market capitalizations, 24-hour trading volumes, share/token prices and XBRL fundamentals across
+  listed equities and top/long-tail digital assets.
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /findata
+  external_path: /findata
+  method: GET
+  description: Looks up market cap, 24h volume and financial metrics for a company or crypto asset. Send the whole request
+    as question, with asset when known. Returns asset, market_cap_usd, volume_24h_usd, metrics and as_of.
+  intents:
+  - FINANCIAL_DATA_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: asset
+        type: string
+        intents:
+        - '*'
+        description: Company, ticker symbol or token.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    asset:
+      type: string
+      description: Company, ticker symbol or token.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    asset:
+      type: string
+    market_cap_usd:
+      type: number
+    volume_24h_usd:
+      type: number
+    metrics:
+      type: string
+    as_of:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - FINANCIAL_DATA_GENERAL
+intent_mapping:
+  FINANCIAL_DATA_GENERAL:
+    endpoint: /findata
+    input:
+      asset:
+        from: asset
+    output:
+      asset:
+        path: asset
+      market_cap_usd:
+        path: market_cap_usd
+      volume_24h_usd:
+        path: volume_24h_usd
+      metrics:
+        path: metrics
+      as_of:
+        path: as_of

@@ -1,0 +1,36 @@
+{
+ "intent": "API_HEALTH_CHECK_GENERAL",
+ "rows": 152,
+ "grounding": "public",
+ "describe": "Questions that ask what a health checker should conclude from a dated snapshot of a real REST or GraphQL response: status class and monitor action, JSON schema conformance, latency against an SLO, header and content-type checks, GraphQL errors and partial data, and POST echo integrity.",
+ "truth_derivation": "Every truth is computed by gen.py from the cached capture envelope: HTTP status class tables, a JSON schema validator run on the cached body, nearest-rank p95 and mean over measured elapsed_ms samples, header values read from the cached headers, and GraphQL envelope inspection. The worse answer swaps one computed value or verdict for a believable wrong one from the same scenario.",
+ "sources": [
+  {
+   "name": "httpbin.org public test service",
+   "url": "https://httpbin.org/"
+  },
+  {
+   "name": "GitHub public REST API",
+   "url": "https://api.github.com/"
+  },
+  {
+   "name": "The Rick and Morty API (REST and GraphQL)",
+   "url": "https://rickandmortyapi.com/"
+  },
+  {
+   "name": "Countries GraphQL API by Trevor Blades",
+   "url": "https://countries.trevorblades.com/"
+  }
+ ],
+ "license": "httpbin is ISC licensed. GitHub REST metadata is factual public data under the GitHub Terms of Service. The Rick and Morty API is free to use and its character metadata is factual. The Countries GraphQL API is MIT licensed. Captures redact the client User-Agent contact and origin IP.",
+ "seed": 20261216,
+ "error_kinds": {
+  "graphql_miss": 12,
+  "header_misread": 28,
+  "metric_miscalc": 16,
+  "schema_flip": 50,
+  "status_misread": 46
+ },
+ "scenarios": 76,
+ "max_rows_per_scenario": 2
+}

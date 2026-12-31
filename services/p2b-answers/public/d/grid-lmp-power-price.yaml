@@ -1,0 +1,124 @@
+version: '1'
+kind: miner
+slug: grid-lmp-power-price
+protocol: generic
+name: Wholesale grid electricity LMP and spot monitor
+description: Quotes wholesale day-ahead and spot electricity prices across CAISO OASIS PRC_LMP (TH_NP15, TH_SP15, TH_ZP26,
+  DLAP_PGAE, DLAP_SCE, DLAP_SDGE, DLAP_VEA and all APNodes/PNodes with rate-paced retry), NYISO zonal LBMP, MISO Day-Ahead
+  hubs, Elexon BMRS Great Britain and Fraunhofer Energy-Charts / ENTSO-E / Nord Pool European bidding zones, reporting exact
+  USD/MWh and native currency/MWh at the requested settlement interval.
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /grid
+  external_path: /grid
+  method: GET
+  description: Quotes grid electricity prices. Send the whole request as question, with node_or_zone and interval_start when
+    known. Returns lmp_usd_per_mwh, node_or_zone, grid_region, market, interval_start, currency, price_per_mwh, day_average_mwh,
+    peak_mwh and offpeak_mwh.
+  intents:
+  - GRID_POWER_PRICE_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: node_or_zone
+        type: string
+        intents:
+        - '*'
+        description: Pricing node, hub or bidding zone.
+      - name: interval_start
+        type: string
+        intents:
+        - '*'
+        description: Target ISO-8601 settlement interval.
+      - name: region
+        type: string
+        intents:
+        - '*'
+        description: Grid operator or region alias.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    node_or_zone:
+      type: string
+      description: Pricing node, hub or bidding zone.
+    interval_start:
+      type: string
+      description: Target ISO-8601 settlement interval.
+    region:
+      type: string
+      description: Grid operator or region alias.
+output_schema:
+  type: object
+  properties:
+    lmp_usd_per_mwh:
+      type: number
+    node_or_zone:
+      type: string
+    grid_region:
+      type: string
+    market:
+      type: string
+    interval_start:
+      type: string
+    currency:
+      type: string
+    price_per_mwh:
+      type: number
+    day_average_mwh:
+      type: number
+    peak_mwh:
+      type: number
+    offpeak_mwh:
+      type: number
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - GRID_POWER_PRICE_GENERAL

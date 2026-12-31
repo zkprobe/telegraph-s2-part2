@@ -1,0 +1,29 @@
+{
+ "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+ "rows": 183,
+ "grounding": "public",
+ "describe": "Look up a specific on-chain transaction by hash and report its status, block, gas, value, fee, parties or timestamp. Ethereum transactions come from three fixed historical blocks and Bitcoin transactions from block 800000, so every answer is a settled record.",
+ "truth_derivation": "Every fact is read from the cached explorer record for the named transaction: Blockscout block transaction lists for Ethereum and mempool.space transaction details for Bitcoin. Unit conversions use exact decimal arithmetic; the Bitcoin fee rate is fee divided by virtual size rounded to two decimals. The worse answer reuses the better answer's frame and corrupts one value.",
+ "sources": [
+  {
+   "name": "Blockscout Ethereum API",
+   "url": "https://eth.blockscout.com/api/v2/"
+  },
+  {
+   "name": "mempool.space Bitcoin API",
+   "url": "https://mempool.space/api/"
+  }
+ ],
+ "license": "On-chain transaction records are public factual data (identifiers, numbers, dates). Retrieved via the open source Blockscout and mempool.space explorer APIs.",
+ "seed": 20261216,
+ "error_kinds": {
+  "swapped_parties": 25,
+  "wrong_block": 19,
+  "wrong_gas": 15,
+  "wrong_scale": 33,
+  "wrong_status": 20,
+  "wrong_time": 26,
+  "wrong_value": 45
+ },
+ "scenarios": 69
+}

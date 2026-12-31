@@ -1,0 +1,39 @@
+{
+ "intent": "TELEGRAPH_KNOWLEDGE_GENERAL",
+ "rows": 169,
+ "grounding": "public",
+ "describe": "Questions about the Telegraph protocol and ecosystem: tokenomics, roles, consensus and scoring parameters, miner registration, YAML, intents, delivery paths, the bounty board, applications built on Telegraph, the miner leaderboard at epoch 204 and the assistant itself, each with a reference answer from the public documentation.",
+ "truth_derivation": "Every truth is read from the cached text extract of the documentation page named in its source line; gen.py stops when a fact's needle is not in that extract. Two sections (demand multiplier price, registration bond for n intents) are computed with decimal arithmetic from the tiers and rates printed on the cached pages. Leaderboard rows read the cached snapshot of epoch 204 that the prompt shows. Rows about the assistant quote the introduction page. A scenario is a group of at most three items (facts) of one documentation section; a scenario is used in at most 3 rows and card.json counts them. Kinds of mistake: wrong_value: a value from the wrong entity or parameter on the same page; wrong_scale: a figure on the wrong scale; stale_fact: a superseded fact from before V2 or from a retired release; missed_qualifier: a dropped qualifier that changes the claim; overclaim: a confident claim the documentation does not support; wrong_entity: the right kind of fact attached to the wrong entity; wrong_source: the right fact cited to the wrong documentation page.",
+ "sources": [
+  {
+   "name": "Telegraph documentation",
+   "url": "https://docs.telegraphprotocol.com/docs/introduction"
+  },
+  {
+   "name": "Telegraph node leaderboard API",
+   "url": "https://devnode.telegraphprotocol.com/leaderboard/miners"
+  },
+  {
+   "name": "Telegraph site",
+   "url": "https://telegraphprotocol.com/"
+  }
+ ],
+ "license": "Telegraph documentation and site text are quoted in short extracts for fact checking (© Telegraph Protocol; facts only). Leaderboard data is public node output.",
+ "seed": 20261216,
+ "error_kinds": {
+  "missed_qualifier": 25,
+  "overclaim": 27,
+  "stale_fact": 10,
+  "wrong_entity": 23,
+  "wrong_scale": 26,
+  "wrong_source": 25,
+  "wrong_value": 33
+ },
+ "scenarios": {
+  "count": 109,
+  "max_rows_in_one_scenario": 3,
+  "rule": "a scenario is a group of at most three items of one documentation section, or one intent in the epoch 204 leaderboard snapshot"
+ },
+ "snapshot_day": "2026-12-16",
+ "leaderboard_epoch": 204
+}

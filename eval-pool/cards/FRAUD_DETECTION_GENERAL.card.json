@@ -1,0 +1,52 @@
+{
+ "intent": "FRAUD_DETECTION_GENERAL",
+ "rows": 188,
+ "grounding": "constructed",
+ "describe": "Fraud-likelihood judgments on 64 constructed scenarios across 8 families (IBAN redirection, card phishing, Bitcoin and Ethereum address scams, phishing URLs, forged payment confirmations, bank-detail and invoice arithmetic, and email-header spoofing). Each scenario yields 3 question angles; the worse answer makes one believable mistake drawn from the scenario itself.",
+ "truth_derivation": "Every truth is computed by gen.py: IBAN mod-97, Luhn, Base58Check double-SHA256, a pure-Python Keccak-256 EIP-55 check, HMAC-SHA256 and JWT verification, URL/email/Unicode parsing, and Decimal and date arithmetic. Each primitive is verified against a published vector in self_test() before any row is built.",
+ "sources": [
+  {
+   "name": "ISO 13616 IBAN structure and mod-97 check (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/IBAN"
+  },
+  {
+   "name": "Luhn algorithm (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Luhn_algorithm"
+  },
+  {
+   "name": "Base58Check encoding (Bitcoin wiki)",
+   "url": "https://en.bitcoin.it/wiki/Base58Check_encoding"
+  },
+  {
+   "name": "EIP-55 mixed-case checksum address encoding",
+   "url": "https://eips.ethereum.org/EIPS/eip-55"
+  },
+  {
+   "name": "RFC 2104 HMAC",
+   "url": "https://www.rfc-editor.org/rfc/rfc2104"
+  },
+  {
+   "name": "RFC 7519 JSON Web Token",
+   "url": "https://www.rfc-editor.org/rfc/rfc7519"
+  },
+  {
+   "name": "ABA routing transit number checksum (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/ABA_routing_transit_number"
+  },
+  {
+   "name": "Python urllib.parse and email.utils parsing",
+   "url": "https://docs.python.org/3/library/urllib.parse.html"
+  }
+ ],
+ "license": "Constructed scenarios; identifiers are synthetic and seeded. Method references are the listed specifications.",
+ "seed": 20261216,
+ "error_kinds": {
+  "missed_qualifier": 38,
+  "verdict_flip": 39,
+  "wrong_rule": 38,
+  "wrong_target": 34,
+  "wrong_value": 39
+ },
+ "scenario_count": 64,
+ "max_rows_per_scenario": 3
+}

@@ -1,0 +1,109 @@
+version: '1'
+kind: miner
+slug: zk-hp-proof
+protocol: generic
+name: AsuraMesh Asuramesh Hashprice Proof (Bitcoin Coinbase-Proven Hashprice)
+description: 'Dedicated AsuraMesh endpoint /m/zk-hp-proof for Asuramesh Hashprice Proof (MINING_HASHPRICE_VERIFY_GENERAL):
+  Derives exact subsidy-only Bitcoin mining hashprice in satoshis per PH/s per day from committed block-header difficulty
+  and halving schedule via mempool.space.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/zk-hp-proof
+  external_path: /m/zk-hp-proof
+  method: GET
+  description: Dedicated zk-hp-proof endpoint for MINING_HASHPRICE_VERIFY_GENERAL. Computes hashprice_sats_per_ph_day at block_height.
+    Returns hashprice_sats_per_ph_day, block_height, hashrate_eh_s and hashprice_usd_per_ph_day.
+  intents:
+  - MINING_HASHPRICE_VERIFY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: block_height
+        type: integer
+        intents:
+        - '*'
+        description: Bitcoin block height.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    block_height:
+      type: integer
+      description: Bitcoin block height.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    hashprice_sats_per_ph_day:
+      type: integer
+    block_height:
+      type: integer
+    hashrate_eh_s:
+      type: number
+    hashprice_usd_per_ph_day:
+      type: number
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - MINING_HASHPRICE_VERIFY_GENERAL
+intent_mapping:
+  MINING_HASHPRICE_VERIFY_GENERAL:
+    endpoint: /m/zk-hp-proof
+    input:
+      block_height:
+        from: block_height
+    output:
+      hashprice_sats_per_ph_day:
+        path: hashprice_sats_per_ph_day
+      block_height:
+        path: block_height
+      hashrate_eh_s:
+        path: hashrate_eh_s
+      hashprice_usd_per_ph_day:
+        path: hashprice_usd_per_ph_day

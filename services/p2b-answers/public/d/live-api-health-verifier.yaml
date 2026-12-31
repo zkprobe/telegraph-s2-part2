@@ -1,0 +1,102 @@
+version: '1'
+kind: miner
+slug: live-api-health-verifier
+protocol: generic
+name: Live REST/GraphQL endpoint latency, status and schema verifier
+description: Probes live REST and GraphQL endpoints over HTTPS (sending {__typename} to GraphQL APIs), measuring exact latency
+  in ms, HTTP status class, content-type and JSON payload keys, and computing exact nearest-rank p50/p95/p99 percentiles from
+  telemetry arrays.
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /apihealth
+  external_path: /apihealth
+  method: GET
+  description: Checks live API health, latency and payload structure. Send the whole request as question, with url when known.
+    Returns verdict, healthy, http_status, latency_ms, content_type and summary.
+  intents:
+  - API_HEALTH_CHECK_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: url
+        type: string
+        intents:
+        - '*'
+        description: Target HTTPS REST or GraphQL endpoint URL.
+      - name: endpoint
+        type: string
+        intents:
+        - '*'
+        description: Alias for url.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    url:
+      type: string
+      description: Target HTTPS REST or GraphQL endpoint URL.
+    endpoint:
+      type: string
+      description: Alias for url.
+output_schema:
+  type: object
+  properties:
+    verdict:
+      type: string
+    healthy:
+      type: boolean
+    http_status:
+      type: integer
+    latency_ms:
+      type: number
+    content_type:
+      type: string
+    summary:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - API_HEALTH_CHECK_GENERAL

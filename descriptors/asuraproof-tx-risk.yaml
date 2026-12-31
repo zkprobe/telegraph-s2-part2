@@ -1,0 +1,88 @@
+version: '1'
+kind: miner
+slug: asuraproof-tx-risk
+protocol: generic
+name: AsuraProof Web3 Transaction Risk Firewall
+description: Screens on-chain transactions and calldata for OFAC SDN sanctions, ScamSniffer drainers, unlimited ERC-20 MAX_UINT256
+  approvals, NFT operator grants and Permit2 phishing.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /tx-risk
+  external_path: /tx-risk
+  method: GET
+  description: Assesses transaction risk level and score. Returns risk_level, risk_score, signals and summary.
+  intents:
+  - TRANSACTION_RISK_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: transaction
+        type: string
+        intents:
+        - '*'
+        description: Transaction hash, calldata or description.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    transaction:
+      type: string
+      description: Transaction hash, calldata or description.
+output_schema:
+  type: object
+  properties:
+    risk_level:
+      type: string
+    risk_score:
+      type: number
+    signals:
+      type: array
+    summary:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - TRANSACTION_RISK_GENERAL

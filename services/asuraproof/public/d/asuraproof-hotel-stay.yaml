@@ -1,0 +1,133 @@
+version: '1'
+kind: miner
+slug: asuraproof-hotel-stay
+protocol: generic
+name: AsuraProof CRS Hotel Room Allotment and MLOS Verifier
+description: Audits night-by-night hotel room allotments, minimum-length-of-stay rules, closed-to-arrival restrictions and
+  nightly ADR.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /hotel-stay
+  external_path: /hotel-stay
+  method: GET
+  description: Checks hotel room availability for hotel, check_in and nights. Returns hotel, check_in, available, price_per_night
+    and currency.
+  intents:
+  - HOTEL_AVAILABILITY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: hotel
+        type: string
+        intents:
+        - '*'
+        description: Hotel name and room type.
+      - name: check_in
+        type: string
+        intents:
+        - '*'
+        description: YYYY-MM-DD check-in date.
+      - name: nights
+        type: integer
+        intents:
+        - '*'
+        description: Length of stay in nights.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    hotel:
+      type: string
+      description: Hotel name and room type.
+    check_in:
+      type: string
+      description: YYYY-MM-DD check-in date.
+    nights:
+      type: integer
+      description: Length of stay in nights.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    hotel:
+      type: string
+    check_in:
+      type: string
+    available:
+      type: boolean
+    price_per_night:
+      type: number
+    currency:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - HOTEL_AVAILABILITY_GENERAL
+intent_mapping:
+  HOTEL_AVAILABILITY_GENERAL:
+    endpoint: /hotel-stay
+    input:
+      hotel:
+        from: hotel
+      check_in:
+        from: check_in
+        time_format: date
+      nights:
+        from: nights
+    output:
+      hotel:
+        path: hotel
+      check_in:
+        path: check_in
+      available:
+        path: available
+      price_per_night:
+        path: price_per_night
+      currency:
+        path: currency

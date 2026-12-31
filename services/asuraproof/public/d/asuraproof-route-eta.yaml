@@ -1,0 +1,99 @@
+version: '1'
+kind: miner
+slug: asuraproof-route-eta
+protocol: generic
+name: AsuraProof Road Route ETA Verifier
+description: Computes exact point-to-point road driving duration in seconds and distance in kilometres across global road
+  networks via OSRM and Open-Meteo / Photon geocoding.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /route-eta
+  external_path: /route-eta
+  method: GET
+  description: Computes driving duration in seconds between origin and destination. Returns duration, origin, destination
+    and distance_km.
+  intents:
+  - ROUTE_ETA_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: origin
+        type: string
+        intents:
+        - '*'
+        description: Start city, address or coordinates.
+      - name: destination
+        type: string
+        intents:
+        - '*'
+        description: End city, address or coordinates.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    origin:
+      type: string
+      description: Start city, address or coordinates.
+    destination:
+      type: string
+      description: End city, address or coordinates.
+output_schema:
+  type: object
+  properties:
+    duration:
+      type: integer
+    origin:
+      type: string
+    destination:
+      type: string
+    distance_km:
+      type: number
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - ROUTE_ETA_GENERAL

@@ -1,0 +1,25 @@
+{
+ "intent": "RESEARCH_SYNTHESIS_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Synthesis questions that supply two or three study excerpts and ask for one combined answer across nutrition, supplements, sleep, vaccines, pain, mental health, cancer prevention and oral health, grounded in cached PubMed abstracts.",
+ "truth_derivation": "Every number is checked against the cached Europe PMC abstract for its PMID. Each truth synthesises two or three cached studies, stating their agreement, their disagreement and the effect sizes with the PMIDs. The worse answer merges one study's number into another, drops the disagreement, credits a result to the wrong PMID, or overstates the combined conclusion.",
+ "sources": [
+  {
+   "name": "Europe PMC REST search API",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+  },
+  {
+   "name": "Europe PMC article records",
+   "url": "https://europepmc.org/article/MED/29897866"
+  }
+ ],
+ "license": "PubMed abstracts via Europe PMC; bibliographic data and factual conclusions are public domain facts. Excerpts are short paraphrases and only identifiers and effect sizes are quoted.",
+ "seed": 20261216,
+ "error_kinds": {
+  "dropped_finding": 40,
+  "merged_numbers": 40,
+  "overstated": 40,
+  "wrong_source": 40
+ }
+}

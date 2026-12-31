@@ -1,0 +1,104 @@
+version: '1'
+kind: miner
+slug: 0-calibrated-sentiment
+protocol: generic
+name: Aspect- and polarity-calibrated sentiment analyzer
+description: Classifies text passages into Positive, Negative, Neutral or Mixed sentiment with calibrated polarity scores
+  in [-1, 1] and textual justification.
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /sentiment
+  external_path: /sentiment
+  method: GET
+  description: Analyzes sentiment polarity of text. Send the whole request as question, with text when known. Returns sentiment,
+    score and reason.
+  intents:
+  - SENTIMENT_ANALYSIS_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: text
+        type: string
+        intents:
+        - '*'
+        description: Text passage to analyze.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    text:
+      type: string
+      description: Text passage to analyze.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    sentiment:
+      type: string
+    score:
+      type: number
+    reason:
+      type: string
+    verdict:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - SENTIMENT_ANALYSIS_GENERAL
+intent_mapping:
+  SENTIMENT_ANALYSIS_GENERAL:
+    endpoint: /sentiment
+    input:
+      text:
+        from: text
+    output:
+      sentiment:
+        path: sentiment
+      score:
+        path: score
+      reason:
+        path: reason

@@ -1,0 +1,120 @@
+version: '1'
+kind: miner
+slug: 0-multichain-wallet-balance
+protocol: generic
+name: Multi-chain EVM, Solana and Bitcoin wallet balance verifier
+description: Reads live and pinned-block native coin and token balances in whole token units across 17 EVM networks (with
+  ENS resolution and ERC-20 balanceOf/decimals), Solana mainnet (SOL and SPL tokens) and Bitcoin mainnet (mempool.space confirmed
+  UTXO balances).
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /walletbal
+  external_path: /walletbal
+  method: GET
+  description: Checks wallet native or token balance in whole units. Send the whole request as question, with address, chain
+    and token when known. Returns balance, address, chain, token_symbol and as_of.
+  intents:
+  - WALLET_BALANCE_CHECK_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: address
+        type: string
+        intents:
+        - '*'
+        description: Wallet address or ENS name.
+      - name: chain
+        type: string
+        intents:
+        - '*'
+        description: Blockchain network name.
+      - name: token
+        type: string
+        intents:
+        - '*'
+        description: Token symbol or contract address; empty for native coin.
+      - name: block
+        type: string
+        intents:
+        - '*'
+        description: Optional block number or latest.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    address:
+      type: string
+      description: Wallet address or ENS name.
+    chain:
+      type: string
+      description: Blockchain network name.
+    token:
+      type: string
+      description: Token symbol or contract address; empty for native coin.
+    block:
+      type: string
+      description: Optional block number or latest.
+output_schema:
+  type: object
+  properties:
+    balance:
+      type: number
+    address:
+      type: string
+    chain:
+      type: string
+    token_symbol:
+      type: string
+    as_of:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - WALLET_BALANCE_CHECK_GENERAL

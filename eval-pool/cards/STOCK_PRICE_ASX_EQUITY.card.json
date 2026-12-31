@@ -1,0 +1,33 @@
+{
+ "intent": "STOCK_PRICE_ASX_EQUITY",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Historical Australian Securities Exchange (ASX) equity share price questions in AUD across 53 major ASX-listed companies from 2022 to 2025, covering regular-session close, open, high and low prices.",
+ "truth_derivation": "Every share price is read from the cached daily OHLCV bar in AUD for the named ASX issuer and Sydney trading date, cross-checked against split history so only post-split dates with exact two-decimal AUD prices are used. Worse answers substitute an adjacent trading day, another ASX ticker on the same date, a different OHLC print from the same session, a wrong currency or cents scale or the prior-month session figure.",
+ "sources": [
+  {
+   "name": "Yahoo Finance v8 Chart API (ASX .AX daily OHLCV)",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/"
+  },
+  {
+   "name": "ASX MarkitDigital Research Company Header API",
+   "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/"
+  }
+ ],
+ "license": "Plain factual market prices, dates and ticker identifiers from public ASX MarkitDigital and Yahoo Finance chart endpoints; non-copyrightable numerical facts.",
+ "seed": 20261222,
+ "error_kinds": {
+  "adjacent_day_swap": 32,
+  "currency_or_scale_error": 32,
+  "ohlc_field_confusion": 32,
+  "prior_month_swap": 32,
+  "wrong_ticker_swap": 32
+ },
+ "scenarios": {
+  "distinct": 160,
+  "distinct_companies": 53,
+  "max_rows_per_company": 4,
+  "max_rows_per_scenario": 1,
+  "counting": "scenario = (ASX ticker, Sydney trading date)"
+ }
+}

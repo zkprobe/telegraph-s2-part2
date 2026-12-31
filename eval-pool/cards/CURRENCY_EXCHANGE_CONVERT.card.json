@@ -1,0 +1,21 @@
+{
+ "intent": "CURRENCY_EXCHANGE_CONVERT",
+ "rows": 165,
+ "grounding": "public",
+ "describe": "Dated institutional multi-currency conversion questions across 22 global currencies grounded in ECB Frankfurter historical reference rates from 2022 through 2025.",
+ "truth_derivation": "Every row reads the published daily reference rate for the named base currency, quote currency and ISO date from cached Frankfurter historical JSON backed by European Central Bank fixings, then computes exact Decimal(amount) * Decimal(str(cross_rate)) to two decimal places. Worse answers divide by the rate (1/rate), apply an adjacent fixing day's rate, pull a peer currency column or introduce a decimal/basis-point scale error.",
+ "sources": [
+  {
+   "name": "Frankfurter API (European Central Bank daily reference rates)",
+   "url": "https://api.frankfurter.dev/v1/"
+  }
+ ],
+ "license": "European Central Bank reference rate statistics (free public reuse with attribution) via Frankfurter open API (MIT)",
+ "seed": 20260404,
+ "error_kinds": {
+  "inverted_rate": 42,
+  "neighbour_day": 41,
+  "scale_or_bps_error": 41,
+  "wrong_pair": 41
+ }
+}

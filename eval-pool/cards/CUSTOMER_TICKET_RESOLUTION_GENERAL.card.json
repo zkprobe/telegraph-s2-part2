@@ -1,0 +1,28 @@
+{
+ "intent": "CUSTOMER_TICKET_RESOLUTION_GENERAL",
+ "rows": 160,
+ "grounding": "constructed",
+ "describe": "Judgment rows for support tickets: was the issue resolved, did the agent follow the stated policy, and how satisfied is the customer likely to be. 160 constructed scenarios across 12 ticket families, one row per scenario.",
+ "truth_derivation": "Every verdict is computed by the policy engine in gen.py from the dated ticket facts and the policy excerpt carried in the prompt: datetime date arithmetic for windows and business days, Decimal money arithmetic for refunds, fees and differences. Resolution, policy compliance and likely satisfaction follow from comparing the agent action with the computed entitlement.",
+ "sources": [
+  {
+   "name": "Hugging Face datasets server (probed, no resolution or policy verdicts)",
+   "url": "https://datasets-server.huggingface.co/rows?dataset=NebulaByte/E-Commerce_Customer_Support_Conversations&config=default&split=train&offset=0&length=2"
+  },
+  {
+   "name": "Hugging Face dataset search API (probed)",
+   "url": "https://huggingface.co/api/datasets?search=customer%20support&limit=30"
+  }
+ ],
+ "license": "Constructed scenarios; no third party data is reused in any row. Probed and rejected: NebulaByte/E-Commerce_Customer_Support_Conversations and gorkemsevinc/customer_support_tickets (no license declared, no resolution or policy verdicts) and bitext/Bitext-customer-support-llm-chatbot-training-dataset (CDLA-Sharing-1.0, templated instruction/response pairs only).",
+ "seed": 20261216,
+ "error_kinds": {
+  "amount_error": 28,
+  "policy_flip": 43,
+  "resolution_flip": 56,
+  "satisfaction_flip": 33
+ },
+ "scenarios": 160,
+ "max_rows_per_scenario": 1,
+ "scenario_key": "ticket id printed in the prompt"
+}

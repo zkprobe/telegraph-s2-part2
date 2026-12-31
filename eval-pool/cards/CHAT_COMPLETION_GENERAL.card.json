@@ -1,0 +1,27 @@
+{
+ "intent": "CHAT_COMPLETION_GENERAL",
+ "rows": 195,
+ "grounding": "constructed",
+ "describe": "General knowledge and reasoning questions answerable without live data: date and time arithmetic, checksums, number theory, probability, percentages, unit conversion, word problems and small string or bit puzzles, each with the computed result as the reference answer.",
+ "truth_derivation": "Every truth is computed in process by gen.py: datetime and Gregorian rules for dates, the Luhn and ISBN checksum algorithms, Decimal arithmetic for money and interest, Fraction for probabilities, and explicit algorithms for numerals, ciphers and puzzles. Each worse answer runs a believable flawed method on the same scenario and uses that computed result. Rule constants are cross-checked against the cached Wikipedia references by verify_refs.",
+ "sources": [
+  {
+   "name": "Wikipedia rule references (CC BY-SA 4.0), cached extracts",
+   "url": "https://en.wikipedia.org/wiki/Luhn_algorithm"
+  }
+ ],
+ "license": "Constructed scenarios; rule references from Wikipedia, CC BY-SA 4.0",
+ "seed": 20261216,
+ "error_kinds": {
+  "off_by_one": 48,
+  "rounding_error": 9,
+  "scale_error": 18,
+  "stale_rule": 6,
+  "unit_confusion": 18,
+  "wrong_formula": 39,
+  "wrong_method": 51,
+  "wrong_verdict": 6
+ },
+ "scenarios": 65,
+ "max_rows_per_scenario": 3
+}

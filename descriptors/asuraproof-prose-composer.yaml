@@ -1,0 +1,100 @@
+version: '1'
+kind: miner
+slug: asuraproof-prose-composer
+protocol: generic
+name: AsuraProof Constraint-Verified Prose Composer
+description: Composes original essays, business correspondence, creative text and rewrites adhering strictly to length, format
+  and style constraints.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /prose-composer
+  external_path: /prose-composer
+  method: GET
+  description: Generates written text from prompt. Returns text, title and brief.
+  intents:
+  - TEXT_GENERATION_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: Writing or drafting instruction.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: Writing or drafting instruction.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    text:
+      type: string
+    title:
+      type: string
+    brief:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - TEXT_GENERATION_GENERAL
+intent_mapping:
+  TEXT_GENERATION_GENERAL:
+    endpoint: /prose-composer
+    input:
+      prompt:
+        from: prompt
+    output:
+      text:
+        path: text
+      title:
+        path: title
+      brief:
+        path: brief

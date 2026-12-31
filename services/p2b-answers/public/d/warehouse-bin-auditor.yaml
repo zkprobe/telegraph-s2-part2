@@ -1,0 +1,108 @@
+version: '1'
+kind: miner
+slug: warehouse-bin-auditor
+protocol: generic
+name: Fulfilment-centre bin, ATP and replenishment auditor
+description: 'Computes internal warehouse stock balances across bin locations: physical on-hand rollup, open-order allocations,
+  quarantined stock, net available-to-promise (ATP), reorder-point triggers, order-up-to replenishment quantities and cycle-count
+  shrinkage.'
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /warehouse
+  external_path: /warehouse
+  method: GET
+  description: Audits warehouse bin inventory. Send the whole request as question, with sku and warehouse when known. Returns
+    sku, on_hand, allocated, available_to_promise, reorder_triggered, replenishment_qty and bin_locations.
+  intents:
+  - WAREHOUSE_INVENTORY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: sku
+        type: string
+        intents:
+        - '*'
+        description: Item SKU.
+      - name: warehouse
+        type: string
+        intents:
+        - '*'
+        description: Fulfilment centre or bin.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    sku:
+      type: string
+      description: Item SKU.
+    warehouse:
+      type: string
+      description: Fulfilment centre or bin.
+output_schema:
+  type: object
+  properties:
+    sku:
+      type: string
+    on_hand:
+      type: integer
+    allocated:
+      type: integer
+    available_to_promise:
+      type: integer
+    reorder_triggered:
+      type: boolean
+    replenishment_qty:
+      type: integer
+    bin_locations:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - WAREHOUSE_INVENTORY_GENERAL

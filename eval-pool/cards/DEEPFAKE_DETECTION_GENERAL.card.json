@@ -1,0 +1,28 @@
+{
+ "intent": "DEEPFAKE_DETECTION_GENERAL",
+ "rows": 165,
+ "grounding": "public",
+ "describe": "Questions that name a real media reference (a FaceForensics++ file path, a YouTube id or a Commons file URL) and ask whether it is a deepfake, with the documented label as the reference answer.",
+ "truth_derivation": "Every verdict reports documented provenance: FaceForensics++ split files, conversion_dict.json and method READMEs for dataset clips, and the author, date, license and description on a Wikimedia Commons file page for web media. No row judges pixels. The worse answer changes one fact slot (label, method, source detail, dataset) or overclaims a detector score.",
+ "sources": [
+  {
+   "name": "FaceForensics++ repository (MIT license)",
+   "url": "https://github.com/ondyari/FaceForensics"
+  },
+  {
+   "name": "Wikimedia Commons file pages and imageinfo API",
+   "url": "https://commons.wikimedia.org/"
+  }
+ ],
+ "license": "FaceForensics++ repository MIT; Wikimedia Commons metadata CC BY-SA and per-file free licenses",
+ "seed": 20261216,
+ "error_kinds": {
+  "flip_label": 28,
+  "overclaim": 28,
+  "wrong_dataset": 27,
+  "wrong_figure": 26,
+  "wrong_method": 28,
+  "wrong_provenance": 28
+ },
+ "scenarios": 165
+}

@@ -1,0 +1,32 @@
+{
+ "intent": "ENTITY_EXTRACTION_GENERAL",
+ "rows": 184,
+ "grounding": "public",
+ "describe": "Named-entity extraction (PERSON, ORGANIZATION, LOCATION, DATE) with 0-based end-exclusive character offsets over passages cut from Wikipedia lead sections; the reference answer is the typed span list of the passage.",
+ "truth_derivation": "Each lead is parsed into plain text. A linked mention is an entity when its surface names the linked page (up to a disambiguation bracket) or it is the bold subject name of the article. Its type comes from the Wikidata item of that page: instance-of, then up to two subclass hops, checked hop by hop with person before place before organization; conflict, document and belief-system classes never resolve to a type. Dates are matched by regular expression. Offsets are computed by gen.py on the passage embedded in the prompt. The worse answer shifts one span by one word, drops an organization, types a person as a location or swaps one surface for an invented name.",
+ "sources": [
+  {
+   "name": "Wikipedia action API (lead section HTML and pageprops)",
+   "url": "https://en.wikipedia.org/w/api.php"
+  },
+  {
+   "name": "Wikidata Query Service (instance-of P31 and subclass P279)",
+   "url": "https://query.wikidata.org/sparql"
+  }
+ ],
+ "license": "Wikipedia text CC BY-SA 4.0; Wikidata data CC0",
+ "seed": 20261216,
+ "error_kinds": {
+  "invented": 47,
+  "missed_org": 45,
+  "offset_shift": 48,
+  "type_swap": 44
+ },
+ "entity_mentions": {
+  "DATE": 100,
+  "LOCATION": 389,
+  "ORGANIZATION": 211,
+  "PERSON": 145
+ },
+ "articles": 67
+}

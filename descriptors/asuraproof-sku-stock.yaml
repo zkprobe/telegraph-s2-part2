@@ -1,0 +1,116 @@
+version: '1'
+kind: miner
+slug: asuraproof-sku-stock
+protocol: generic
+name: AsuraProof Retail SKU Stock and GTIN Availability Verifier
+description: Determines whether a retail SKU or GTIN is currently in stock and computes net purchasable quantity.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /sku-stock
+  external_path: /sku-stock
+  method: GET
+  description: Checks in_stock status and quantity for sku at retailer. Returns sku, retailer, in_stock and quantity.
+  intents:
+  - SKU_IN_STOCK_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: sku
+        type: string
+        intents:
+        - '*'
+        description: SKU, ASIN or GTIN barcode.
+      - name: retailer
+        type: string
+        intents:
+        - '*'
+        description: Merchant or store name.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    sku:
+      type: string
+      description: SKU, ASIN or GTIN barcode.
+    retailer:
+      type: string
+      description: Merchant or store name.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    sku:
+      type: string
+    retailer:
+      type: string
+    in_stock:
+      type: boolean
+    quantity:
+      type: integer
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - SKU_IN_STOCK_GENERAL
+intent_mapping:
+  SKU_IN_STOCK_GENERAL:
+    endpoint: /sku-stock
+    input:
+      sku:
+        from: sku
+      retailer:
+        from: retailer
+    output:
+      sku:
+        path: sku
+      retailer:
+        path: retailer
+      in_stock:
+        path: in_stock
+      quantity:
+        path: quantity

@@ -1,0 +1,29 @@
+{
+ "intent": "VIDEO_VERIFICATION_GENERAL",
+ "rows": 168,
+ "grounding": "public",
+ "describe": "Questions that reference a real video file on Wikimedia Commons and ask to verify its origin, license, integrity, edit history or authenticity. Answers are grounded in documented file-page provenance, never in invented pixel verdicts.",
+ "truth_derivation": "Every fact is read from the cached Commons imageinfo and revision record for the named video file: uploader, first-upload timestamp, license, SHA-1, byte size, duration, resolution and revision count. The prompt carries a dated snapshot of that record. The truth states what the record shows and notes that upload provenance is not a forensic certification of the footage. The worse answer swaps one fact for a value from another file or a confused field.",
+ "sources": [
+  {
+   "name": "Wikimedia Commons API (file provenance)",
+   "url": "https://commons.wikimedia.org/w/api.php"
+  },
+  {
+   "name": "Wikimedia Commons file pages",
+   "url": "https://commons.wikimedia.org/wiki/"
+  }
+ ],
+ "license": "Wikimedia Commons content is CC BY-SA; file metadata and provenance facts are reusable. See SOURCES.md.",
+ "seed": 20261216,
+ "error_kinds": {
+  "wrong_count": 28,
+  "wrong_date": 30,
+  "wrong_hash": 25,
+  "wrong_license": 29,
+  "wrong_person": 29,
+  "wrong_specs": 27
+ },
+ "scenarios": 112,
+ "max_rows_per_scenario": 2
+}

@@ -1,0 +1,45 @@
+{
+ "intent": "SLA_COMPLIANCE_GENERAL",
+ "rows": 168,
+ "grounding": "public",
+ "describe": "SLA compliance judgments over dated snapshots of real public incident data: monthly uptime against a stated percent threshold with the month's incident list, and single incident resolution time against a stated hour target.",
+ "truth_derivation": "Every downtime and resolution figure is computed from the incident timestamps cached from the public status page API named in the row. Monthly uptime merges the critical and major intervals clipped to the month, rounds downtime half up to whole minutes and truncates uptime to three decimals; the verdict compares that uptime with the threshold stated in the prompt. Resolution rows compare started_at to resolved_at against the hour target stated in the prompt. The worse answer miscounts timestamps, counts minor incidents as full downtime, miscounts the minutes in the month or misreads the threshold.",
+ "sources": [
+  {
+   "name": "Atlassian status page (Statuspage API v2)",
+   "url": "https://status.atlassian.com/api/v2/incidents.json"
+  },
+  {
+   "name": "Cloudflare status page (Statuspage API v2)",
+   "url": "https://www.cloudflarestatus.com/api/v2/incidents.json"
+  },
+  {
+   "name": "Discord status page (Statuspage API v2)",
+   "url": "https://discordstatus.com/api/v2/incidents.json"
+  },
+  {
+   "name": "GitHub status page (Statuspage API v2)",
+   "url": "https://www.githubstatus.com/api/v2/incidents.json"
+  },
+  {
+   "name": "PyPI status page (Statuspage API v2)",
+   "url": "https://status.python.org/api/v2/incidents.json"
+  },
+  {
+   "name": "Reddit status page (Statuspage API v2)",
+   "url": "https://www.redditstatus.com/api/v2/incidents.json"
+  },
+  {
+   "name": "npm status page (Statuspage API v2)",
+   "url": "https://status.npmjs.com/api/v2/incidents.json"
+  }
+ ],
+ "license": "Incident titles, timestamps and impact levels are plain facts published through the public Statuspage API v2 (no key, no login); see https://developer.statuspage.io/ for the API. Reused as plain facts.",
+ "seed": 20261216,
+ "error_kinds": {
+  "month_minutes": 43,
+  "partial_full": 43,
+  "threshold_read": 42,
+  "wrong_window": 40
+ }
+}

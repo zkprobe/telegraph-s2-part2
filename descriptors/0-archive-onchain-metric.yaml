@@ -1,0 +1,119 @@
+version: '1'
+kind: miner
+slug: 0-archive-onchain-metric
+protocol: generic
+name: Ethereum, Polygon and Arbitrum archive-block Gwei and nonce verifier
+description: Queries corroborated archive EVM RPC nodes on Ethereum mainnet, Polygon PoS and Arbitrum One at exact historical
+  block heights to verify native-coin balances in Gwei (1 ETH/POL = 1,000,000,000 Gwei) and account nonces (tx_count).
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /onchainmetric
+  external_path: /onchainmetric
+  method: GET
+  description: Verifies native balance in Gwei and nonce at a pinned block. Send the whole request as question, with address,
+    block, chain and metric when known. Returns balance_gwei, address, block, chain and tx_count.
+  intents:
+  - ONCHAIN_METRIC_VERIFY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: address
+        type: string
+        intents:
+        - '*'
+        description: Wallet address.
+      - name: block
+        type: string
+        intents:
+        - '*'
+        description: Block number to read at.
+      - name: chain
+        type: string
+        intents:
+        - '*'
+        description: ethereum, polygon or arbitrum.
+      - name: metric
+        type: string
+        intents:
+        - '*'
+        description: balance or tx_count.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    address:
+      type: string
+      description: Wallet address.
+    block:
+      type: string
+      description: Block number to read at.
+    chain:
+      type: string
+      description: ethereum, polygon or arbitrum.
+    metric:
+      type: string
+      description: balance or tx_count.
+output_schema:
+  type: object
+  properties:
+    balance_gwei:
+      type: number
+    address:
+      type: string
+    block:
+      type: string
+    chain:
+      type: string
+    tx_count:
+      type: integer
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - ONCHAIN_METRIC_VERIFY_GENERAL

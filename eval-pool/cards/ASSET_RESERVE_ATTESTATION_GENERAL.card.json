@@ -1,0 +1,31 @@
+{
+ "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+ "rows": 192,
+ "grounding": "public",
+ "describe": "Questions that cross-check the reserves a Chainlink proof-of-reserves feed reports against the Ethereum total supply of a token at a fixed past block: a yes or no verdict, the surplus or shortfall, and the coverage ratio, for eight PoR-backed assets.",
+ "truth_derivation": "Each reserve figure is the latestRoundData() answer of the cached eth_call to the named Chainlink PoR feed at the named block, and each supply figure is the cached totalSupply() of the token contract at the same block. The verdict, the surplus or shortfall and the coverage ratio are computed from those two cached figures with Decimal arithmetic.",
+ "sources": [
+  {
+   "name": "Blast public Ethereum JSON-RPC",
+   "url": "https://eth-mainnet.public.blastapi.io"
+  },
+  {
+   "name": "Blockscout Ethereum explorer (contract pages)",
+   "url": "https://eth.blockscout.com"
+  }
+ ],
+ "license": "On-chain reserve answers and token supplies are public facts read from Ethereum mainnet. Feed and token addresses are public constants.",
+ "seed": 20261216,
+ "error_kinds": {
+  "inverted": 16,
+  "scale": 66,
+  "sign_flip": 16,
+  "stale": 36,
+  "verdict_flip": 16,
+  "wrong_asset": 42
+ },
+ "scenario": "one (PoR feed, block) pair, counted as the distinct (feed, block) pairs behind the rows",
+ "scenarios_selected": 64,
+ "scenarios_used": 64,
+ "max_rows_per_scenario": 3
+}

@@ -1,0 +1,17 @@
+{
+ "intent": "RETURN_POLICY_VERIFY_GENERAL",
+ "grounding": "public",
+ "node_rows": 131,
+ "by_status": {
+  "eligible": 11,
+  "quarantine": 113,
+  "rejected": 7
+ },
+ "by_provenance": {
+  "attested": 131
+ },
+ "first": "2026-12-25T00:17:23.176475Z",
+ "last": "2026-12-25T00:17:49.980544Z",
+ "describe": "Evaluation rows the submission wallet signed for the RETURN_POLICY_VERIFY_GENERAL Intent. Counts, states and provenance are read from the node, which returns no row content.",
+ "note": "The authored generation method for this Intent (truth derivation, error kinds and sources) is not recorded in this repository."
+}

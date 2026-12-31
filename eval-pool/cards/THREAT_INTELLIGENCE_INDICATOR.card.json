@@ -1,0 +1,25 @@
+{
+ "intent": "THREAT_INTELLIGENCE_INDICATOR",
+ "rows": 192,
+ "grounding": "public",
+ "describe": "Cyber threat intelligence indicator enrichment across abuse.ch SSLBL botnet C2 X.509 SHA-1 thumbprints and CISA Known Exploited Vulnerabilities advisories.",
+ "truth_derivation": "Every malicious TLS certificate indicator (SHA-1 thumbprint, C2 malware classification, UTC listing timestamp) and KEV exploitation record (vendor, product, dateAdded, dueDate, ransomware status) is read directly from cached abuse.ch SSLBL and CISA KEV datasets.",
+ "sources": [
+  {
+   "name": "abuse.ch SSLBL Malicious SSL Certificate Blacklist",
+   "url": "https://sslbl.abuse.ch/blacklist/sslblacklist.csv"
+  },
+  {
+   "name": "CISA Known Exploited Vulnerabilities Catalog",
+   "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+  }
+ ],
+ "license": "CC0 1.0 Public Domain (abuse.ch SSLBL) and U.S. Government Public Domain (CISA KEV).",
+ "seed": 20261220,
+ "error_kinds": {
+  "false_benign_clearance": 48,
+  "wrong_family_or_ransomware": 48,
+  "wrong_hash_or_vendor": 48,
+  "wrong_timestamp_or_duedate": 48
+ }
+}

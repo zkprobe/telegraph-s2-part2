@@ -1,0 +1,31 @@
+{
+ "intent": "WAREHOUSE_INVENTORY_GENERAL",
+ "rows": 160,
+ "grounding": "constructed",
+ "describe": "Internal fulfilment-centre inventory questions on constructed snapshots: replay a movement ledger for on-hand, subtract open-order allocations for available-to-promise, roll up bins, reconcile cycle counts, process returns, and test reorder points and days of cover. Each prompt quotes the dated snapshot.",
+ "truth_derivation": "Every truth is computed by gen.py from the cached constructed scenario: integer ledger replay gives on-hand, inbound, allocated and available quantities, count variances and sellable balances, and Decimal arithmetic gives the reorder point (daily demand x lead time + safety stock) and days of cover. The full dated ledger, allocations and policy are quoted in each prompt.",
+ "sources": [
+  {
+   "name": "Wikipedia: Reorder point (formula reference)",
+   "url": "https://en.wikipedia.org/wiki/Reorder_point"
+  },
+  {
+   "name": "Wikipedia: Available-to-promise (formula reference)",
+   "url": "https://en.wikipedia.org/wiki/Available_to_promise"
+  },
+  {
+   "name": "Wikipedia: Safety stock (formula reference)",
+   "url": "https://en.wikipedia.org/wiki/Safety_stock"
+  }
+ ],
+ "license": "Constructed scenarios; formulas follow the standard public definitions of reorder point, safety stock and available-to-promise. All centres, SKUs, bins, quantities and dates are fictional.",
+ "seed": 20261216,
+ "error_kinds": {
+  "adjustment_sign_flip": 30,
+  "allocated_as_available": 32,
+  "allocation_missed": 24,
+  "quarantine_as_available": 13,
+  "return_double_count": 30,
+  "threshold_wrong_direction": 31
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "intent": "DOCUMENT_AUTHENTICITY_GENERAL",
+ "grounding": "constructed",
+ "node_rows": 124,
+ "by_status": {
+  "eligible": 18,
+  "quarantine": 106
+ },
+ "by_provenance": {
+  "unverified": 124
+ },
+ "first": "2026-12-25T02:54:25.199497Z",
+ "last": "2026-12-25T02:54:47.659236Z",
+ "describe": "Evaluation rows the submission wallet signed for the DOCUMENT_AUTHENTICITY_GENERAL Intent. Counts, states and provenance are read from the node, which returns no row content.",
+ "note": "The authored generation method for this Intent (truth derivation, error kinds and sources) is not recorded in this repository."
+}

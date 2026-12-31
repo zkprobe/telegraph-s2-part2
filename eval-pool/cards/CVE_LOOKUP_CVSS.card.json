@@ -1,0 +1,25 @@
+{
+ "intent": "CVE_LOOKUP_CVSS",
+ "rows": 192,
+ "grounding": "public",
+ "describe": "CVE vulnerability lookup and CVSS v3.1 metric verification across published NIST NVD records, testing exact base scores, severity tiers, vector strings, CWE mappings and publication dates.",
+ "truth_derivation": "Every CVSS v3.1 base score, severity rating, vector string, CWE weakness code and publication date is read directly from the cached NIST NVD CVE 2.0 API JSON record.",
+ "sources": [
+  {
+   "name": "National Vulnerability Database (NVD) CVE Detail Pages",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094"
+  },
+  {
+   "name": "NIST NVD CVE 2.0 REST API",
+   "url": "https://services.nvd.nist.gov/rest/json/cves/2.0"
+  }
+ ],
+ "license": "U.S. Government Public Domain (NIST NVD data under 17 U.S.C. 105).",
+ "seed": 20261220,
+ "error_kinds": {
+  "altered_cvss_vector": 48,
+  "wrong_cwe_weakness": 48,
+  "wrong_publication_date": 48,
+  "wrong_score_and_severity": 48
+ }
+}

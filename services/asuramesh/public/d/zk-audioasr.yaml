@@ -1,0 +1,104 @@
+version: '1'
+kind: miner
+slug: zk-audioasr
+protocol: generic
+name: AsuraMesh Asuramesh Audioasr (AudioWire Speech to Text V2)
+description: 'Dedicated AsuraMesh endpoint /m/zk-audioasr for Asuramesh Audioasr (SPEECH_TO_TEXT_GENERAL): Inspects WAV/OGG/FLAC/MP3
+  audio streams and Commons TimedText tracks and produces punctuated, speaker-diarized transcriptions.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/zk-audioasr
+  external_path: /m/zk-audioasr
+  method: GET
+  description: Dedicated zk-audioasr endpoint for SPEECH_TO_TEXT_GENERAL. Transcribes or formats spoken audio content. Returns
+    transcript, language, duration_sec and brief.
+  intents:
+  - SPEECH_TO_TEXT_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: audio_url
+        type: string
+        intents:
+        - '*'
+        description: Audio URL or raw ASR stream text.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    audio_url:
+      type: string
+      description: Audio URL or raw ASR stream text.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    transcript:
+      type: string
+    language:
+      type: string
+    duration_sec:
+      type: number
+    brief:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - SPEECH_TO_TEXT_GENERAL
+intent_mapping:
+  SPEECH_TO_TEXT_GENERAL:
+    endpoint: /m/zk-audioasr
+    input:
+      query:
+        from: query
+    output:
+      answer:
+        path: answer
+      summary:
+        path: summary

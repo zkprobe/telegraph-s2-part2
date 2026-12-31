@@ -1,0 +1,101 @@
+version: '1'
+kind: miner
+slug: zk-sourceatlas
+protocol: generic
+name: NASA EONET Earth Event and Wikipedia Live Web Discovery
+description: Grounds live factual search queries across NASA EONET open Earth-event feeds, Wikipedia REST summaries, DuckDuckGo
+  Instant Answers and Google News RSS.
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/zk-sourceatlas
+  external_path: /m/zk-sourceatlas
+  method: GET
+  description: Dedicated zk-sourceatlas endpoint for WEB_SEARCH_GENERAL. Performs live web grounding for query. Returns answer,
+    sources and brief.
+  intents:
+  - WEB_SEARCH_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: Search query needing live external facts.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: Search query needing live external facts.
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    sources:
+      type: array
+      items:
+        type: string
+    brief:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - WEB_SEARCH_GENERAL
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /m/zk-sourceatlas
+    input:
+      query:
+        from: query
+    output:
+      answer:
+        path: answer
+      sources:
+        path: sources
+      brief:
+        path: brief

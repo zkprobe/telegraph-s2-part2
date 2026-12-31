@@ -1,0 +1,29 @@
+{
+ "intent": "CODE_GENERATION_GENERAL",
+ "rows": 160,
+ "grounding": "constructed",
+ "describe": "Code-generation questions: a Python task is posed with the function signature and one sample check. The reference answer is an implementation executed against the task's own tests and confirmed to pass every check; the worse answer is a plausible mutant confirmed by execution to fail at least one check.",
+ "truth_derivation": "Each row is a distinct MBPP programming task. gen.py executes the reference solution and every candidate mutant against the task's own test list with python3 in a subprocess (timeout 10 seconds, no network, PYTHONHASHSEED pinned, per-candidate SIGALRM guard) and reads the observed pass/fail result back, so the chosen answer is verified to pass all checks and the rejected answer is verified to fail at least one. No verdict is guessed.",
+ "sources": [
+  {
+   "name": "MBPP (Mostly Basic Python Problems) dataset",
+   "url": "https://github.com/google-research/google-research/tree/master/mbpp"
+  },
+  {
+   "name": "MBPP dataset card (license)",
+   "url": "https://huggingface.co/datasets/google-research-datasets/mbpp"
+  }
+ ],
+ "license": "Tasks from MBPP (CC BY 4.0); every pass/fail verdict computed by gen.py running the code.",
+ "seed": 20261216,
+ "error_kinds": {
+  "off_by_one": 40,
+  "sample_only": 40,
+  "wrong_edge": 40,
+  "wrong_type": 40
+ },
+ "scenarios": {
+  "distinct": 160,
+  "max_rows_per_scenario": 1
+ }
+}

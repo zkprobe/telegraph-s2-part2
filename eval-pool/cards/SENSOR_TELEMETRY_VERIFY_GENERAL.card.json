@@ -1,0 +1,16 @@
+{
+ "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+ "grounding": "public",
+ "node_rows": 8,
+ "by_status": {
+  "eligible": 4,
+  "quarantine": 4
+ },
+ "by_provenance": {
+  "attested": 8
+ },
+ "first": "2026-12-25T02:52:39.88062Z",
+ "last": "2026-12-25T02:52:39.890775Z",
+ "describe": "Evaluation rows the submission wallet signed for the SENSOR_TELEMETRY_VERIFY_GENERAL Intent. Counts, states and provenance are read from the node, which returns no row content.",
+ "note": "The authored generation method for this Intent (truth derivation, error kinds and sources) is not recorded in this repository."
+}

@@ -1,0 +1,81 @@
+{
+ "executed_at": "2026-12-20T19:22:49Z",
+ "workflow": "telegraph-mcp-4-stage-procurement-audit",
+ "supplier": "Nokia Oyj (FI01120389)",
+ "invoice_ref": "INV-2026-8840",
+ "decision": "APPROVE_SHORT_PAY_TO_GOODS_RECEIPT",
+ "total_mcp_cost_usd": 0.04,
+ "all_receipts_verified": true,
+ "stages": [
+  {
+   "stage": "kyb_vendor_verify",
+   "miner": "vendor-onboarding-verifier",
+   "intent": "VENDOR_VERIFY_GENERAL",
+   "elapsed_sec": 16.92,
+   "cost_usd": 0.01,
+   "receipt_hash": "0x2bb00a1a3b2f27fd2f92de8ebe836e5992b94cc9f029958fcef0d14568c9bb64",
+   "epoch_id": 236,
+   "answer": {
+    "vendor": "Nokia Oyj",
+    "vat_number": "FI01120389",
+    "valid": true,
+    "registered_name": "Nokia Oyj",
+    "registered_address": "c/oVero-osasto PL 226, 00045 NOKIA GROUP"
+   }
+  },
+  {
+   "stage": "sanctions_screening",
+   "miner": "0-official-sanctions-check",
+   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+   "elapsed_sec": 3.76,
+   "cost_usd": 0.01,
+   "receipt_hash": "0x1b9a20cb6edb4fff91316697744a4bd8fe09d71a4141967d416e0c8055bf8639",
+   "epoch_id": 236,
+   "answer": {
+    "name": "Nokia Oyj",
+    "matched": false,
+    "matches": null,
+    "lists": [
+     "OFAC SDN",
+     "OFAC non-SDN",
+     "UN Security Council",
+     "UK Sanctions List",
+     "Canada SEMA",
+     "EU consolidated"
+    ],
+    "match_score": 0
+   }
+  },
+  {
+   "stage": "statutory_registry_lookup",
+   "miner": "european-company-registers",
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "elapsed_sec": 8.28,
+   "cost_usd": 0.01,
+   "receipt_hash": "0xb9ad30b5aab0605a32ebe88d46d03b2c45566d69c2612f21a8ed564809116a65",
+   "epoch_id": 236,
+   "answer": {
+    "legal_name": "Nokia Oyj",
+    "registration_id": "0112038-9",
+    "active": true,
+    "jurisdiction": "FI",
+    "registered_address": "Karakaari 7, 02610 ESPOO, Finland",
+    "incorporated": "1978-03-15"
+   }
+  },
+  {
+   "stage": "three_way_invoice_reconcile",
+   "miner": "three-way-invoice-reconciler",
+   "intent": "INVOICE_LEDGER_RECONCILE_GENERAL",
+   "elapsed_sec": 11.92,
+   "cost_usd": 0.01,
+   "receipt_hash": "0x84bd4378792d0c41f61055bc0fbd6edb2568b03b3b3631ad11f6ef387427a613",
+   "epoch_id": 236,
+   "answer": {
+    "reconciled": false,
+    "discrepancy": 1000,
+    "explanation": "The records do not reconcile due to a quantity mismatch between the invoice/PO and the goods receipt. Invoice INV-2026-8840 and PO-9920 both list 120 units at $250.00 for a total of $30,000.00, but GRN-4412 confirms only 116 units were accepted, valued at $29,000.00. This results in a $1,000.00 discrepancy representing four unaccepted transceivers. The verified payable amount should be adjusted to match the received quantity of $29,000.00 unless the missing units are accounted for separately."
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "intent": "GRAMMAR_SPELL_CHECK_GENERAL",
+ "rows": 160,
+ "grounding": "constructed",
+ "describe": "Proofreading requests: a user asks for the typos, spelling, punctuation and grammar errors of a short sentence with correction offsets. The truth lists every error with its span, correction and type, or confirms the sentence is clean.",
+ "truth_derivation": "Every scenario is a sentence constructed by gen.py. A deterministic in-process checker computes the errors: spelling lookup against the cached 274,937-word MIT list, plus a rule table for contractions, homophones, repeated words, subject-verb agreement, verb forms, a/an, possessives and capitalization. Offsets are the zero-based half-open match positions in the sentence, computed at generation time, never guessed.",
+ "sources": [
+  {
+   "name": "an-array-of-english-words (MIT word list, Letterpress derived)",
+   "url": "https://github.com/zeke/an-array-of-english-words"
+  }
+ ],
+ "license": "Word list: zeke/an-array-of-english-words, MIT license (cached as cache/LICENSE.txt). Scenarios constructed.",
+ "seed": 20261216,
+ "error_kinds": {
+  "false_positive": 42,
+  "missed_error": 40,
+  "offset_shift": 40,
+  "wrong_fix": 38
+ },
+ "scenario_count": 80,
+ "max_rows_per_scenario": 2
+}

@@ -1,0 +1,104 @@
+version: '1'
+kind: miner
+slug: asuraproof-solidity-audit
+protocol: generic
+name: AsuraProof EVM and Solidity Smart-Contract Security Auditor
+description: Audits Solidity and EVM smart contracts for SWC-107 reentrancy, tx.origin auth, unchecked calls, flash-loan oracle
+  manipulation and access-control flaws.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /solidity-audit
+  external_path: /solidity-audit
+  method: GET
+  description: Audits smart contract source for vulnerabilities. Returns verdict, vulnerability_count, findings, severity
+    and summary.
+  intents:
+  - SMART_CONTRACT_AUDIT_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: code
+        type: string
+        intents:
+        - '*'
+        description: Solidity or Vyper smart-contract source code.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    code:
+      type: string
+      description: Solidity or Vyper smart-contract source code.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    vulnerability_count:
+      type: integer
+    findings:
+      type: array
+      items:
+        type: string
+    severity:
+      type: string
+    summary:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - SMART_CONTRACT_AUDIT_GENERAL
+intent_mapping:
+  SMART_CONTRACT_AUDIT_GENERAL:
+    endpoint: /solidity-audit
+    input:
+      query:
+        from: query
+    output:
+      answer:
+        path: answer
+      summary:
+        path: summary

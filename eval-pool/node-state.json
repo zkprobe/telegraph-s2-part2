@@ -1,0 +1,1720 @@
+{
+ "read_at": "2026-12-30 14:40 UTC",
+ "submitter": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+ "by_status": {
+  "admitted": 14,
+  "eligible": 39515,
+  "quarantine": 76663,
+  "rejected": 3781
+ },
+ "by_provenance": {
+  "attested": 106797,
+  "unverified": 13176
+ },
+ "intents": {
+  "ACADEMIC_SEARCH_GENERAL": {
+   "rows": 2015,
+   "by_status": {
+    "eligible": 458,
+    "quarantine": 1548,
+    "rejected": 9
+   },
+   "by_provenance": {
+    "attested": 2015
+   },
+   "first": "2026-12-20T17:30:02.909659Z",
+   "last": "2026-12-25T02:38:39.588613Z",
+   "hashes": "f802799f0b4e9aed2eb557370ff160f61955759b3619c66ec9c809dcef2437e2"
+  },
+  "AGENT_TASK_GENERAL": {
+   "rows": 180,
+   "by_status": {
+    "eligible": 147,
+    "quarantine": 16,
+    "rejected": 17
+   },
+   "by_provenance": {
+    "unverified": 180
+   },
+   "first": "2026-12-20T17:30:05.991224Z",
+   "last": "2026-12-20T17:30:06.202483Z",
+   "hashes": "10e552dfcadeb024ff4a9d1d91b5572829c85096e47282fe87f93c0e22ec9c05"
+  },
+  "AIR_QUALITY_INDEX_GENERAL": {
+   "rows": 970,
+   "by_status": {
+    "eligible": 194,
+    "quarantine": 752,
+    "rejected": 24
+   },
+   "by_provenance": {
+    "attested": 970
+   },
+   "first": "2026-12-17T00:35:05.153933Z",
+   "last": "2026-12-25T00:54:47.658255Z",
+   "hashes": "6aa2885445f21e6b9d1dfe0bf46e01cfd07a2ee83d6229c4a489b01ca185d099"
+  },
+  "AI_TEXT_DETECTION_GENERAL": {
+   "rows": 520,
+   "by_status": {
+    "eligible": 55,
+    "quarantine": 463,
+    "rejected": 2
+   },
+   "by_provenance": {
+    "attested": 520
+   },
+   "first": "2026-12-22T21:45:09.914931Z",
+   "last": "2026-12-23T01:12:39.841979Z",
+   "hashes": "ffeb88a83f4838f88d11e81a7d6bdd252bb6b823b013d1fe7931a4a1b3bed9fe"
+  },
+  "API_HEALTH_CHECK_GENERAL": {
+   "rows": 413,
+   "by_status": {
+    "eligible": 258,
+    "quarantine": 151,
+    "rejected": 4
+   },
+   "by_provenance": {
+    "attested": 233,
+    "unverified": 180
+   },
+   "first": "2026-12-20T17:30:09.25775Z",
+   "last": "2026-12-23T01:13:36.592065Z",
+   "hashes": "3721dad2d9d5484d61473b908faa64324c93b0c07d305a469a56cea1573bf397"
+  },
+  "ASSET_RESERVE_ATTESTATION_GENERAL": {
+   "rows": 529,
+   "by_status": {
+    "eligible": 265,
+    "quarantine": 262,
+    "rejected": 2
+   },
+   "by_provenance": {
+    "attested": 529
+   },
+   "first": "2026-12-20T17:30:12.670258Z",
+   "last": "2026-12-25T00:25:27.177618Z",
+   "hashes": "3f91b19cdb607e50dddfffcccd4f118252d4e2fca5cb91c2963bc8abe609aed5"
+  },
+  "B2B_IDENTITY_ENRICHMENT_GENERAL": {
+   "rows": 632,
+   "by_status": {
+    "eligible": 297,
+    "quarantine": 330,
+    "rejected": 5
+   },
+   "by_provenance": {
+    "attested": 632
+   },
+   "first": "2026-12-22T21:46:51.151665Z",
+   "last": "2026-12-23T01:25:47.524Z",
+   "hashes": "5be09f441a89e260b9081c5fc51c7648288107f9b18c40fd50c3566a9a3bdaf0"
+  },
+  "CHATBOT_CONVERSATION_GENERAL": {
+   "rows": 60,
+   "by_status": {
+    "eligible": 15,
+    "quarantine": 45
+   },
+   "by_provenance": {
+    "unverified": 60
+   },
+   "first": "2026-12-25T03:45:34.09666Z",
+   "last": "2026-12-25T03:45:34.175129Z",
+   "hashes": "6e726830ec94bfa965fdfccc439478d31a6a47eb9bed1c090c67a55c15b17a87"
+  },
+  "CHAT_COMPLETION_GENERAL": {
+   "rows": 202,
+   "by_status": {
+    "eligible": 201,
+    "quarantine": 1
+   },
+   "by_provenance": {
+    "unverified": 202
+   },
+   "first": "2026-12-20T17:30:15.775629Z",
+   "last": "2026-12-23T00:38:53.475771Z",
+   "hashes": "a8bd99b647fb1a4ed63bfeeb15b20c655ebd9dd8f77cd43d8586c3719719eda6"
+  },
+  "CLOUD_RESOURCE_USAGE_GENERAL": {
+   "rows": 72,
+   "by_status": {
+    "eligible": 18,
+    "quarantine": 52,
+    "rejected": 2
+   },
+   "by_provenance": {
+    "attested": 72
+   },
+   "first": "2026-12-22T21:47:14.904924Z",
+   "last": "2026-12-22T21:47:14.990771Z",
+   "hashes": "ca3c0664bb4a719a5916314c26b5b161c95a20086951bb240a59dac166c0214a"
+  },
+  "CODE_GENERATION_GENERAL": {
+   "rows": 8,
+   "by_status": {
+    "eligible": 6,
+    "quarantine": 2
+   },
+   "by_provenance": {
+    "unverified": 8
+   },
+   "first": "2026-12-22T21:47:38.573213Z",
+   "last": "2026-12-22T21:47:38.584126Z",
+   "hashes": "9ffa70115c61718186fd757d42f81de64bac95f959c4aca60f02e6ed349c523b"
+  },
+  "CODE_PATCH_VERIFY_GENERAL": {
+   "rows": 227,
+   "by_status": {
+    "eligible": 138,
+    "quarantine": 88,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "unverified": 227
+   },
+   "first": "2026-12-22T21:47:54.244343Z",
+   "last": "2026-12-23T03:06:31.618113Z",
+   "hashes": "7cf93817bbabae710dafae255d8f05c64966f285fde82d864073e11387575c5b"
+  },
+  "CODE_REVIEW_GENERAL": {
+   "rows": 446,
+   "by_status": {
+    "eligible": 409,
+    "quarantine": 30,
+    "rejected": 7
+   },
+   "by_provenance": {
+    "unverified": 446
+   },
+   "first": "2026-12-17T00:35:10.754674Z",
+   "last": "2026-12-23T03:25:22.266328Z",
+   "hashes": "ed256a67fdc9223c194fc51eb5f7e38033cb86bec23532d8ce44d4bc76a765e2"
+  },
+  "COMMERCE_PURCHASE_VERIFY_GENERAL": {
+   "rows": 50,
+   "by_status": {
+    "eligible": 12,
+    "quarantine": 38
+   },
+   "by_provenance": {
+    "unverified": 50
+   },
+   "first": "2026-12-22T21:48:17.995944Z",
+   "last": "2026-12-22T21:48:18.06785Z",
+   "hashes": "43166782b76508251eb8204df9bfd26ff478d69e4f1faccc20c57432c9e82d07"
+  },
+  "CONTENT_EXTRACTION_GENERAL": {
+   "rows": 2594,
+   "by_status": {
+    "eligible": 120,
+    "quarantine": 2474
+   },
+   "by_provenance": {
+    "attested": 2594
+   },
+   "first": "2026-12-25T00:11:42.045932Z",
+   "last": "2026-12-28T15:08:08.112725Z",
+   "hashes": "4e14a148a1733416a76d92ebe6cb2b768d8733c840a7c33b8a9c352f3bed08c4"
+  },
+  "CONTENT_MODERATION_GENERAL": {
+   "rows": 168,
+   "by_status": {
+    "eligible": 61,
+    "quarantine": 104,
+    "rejected": 3
+   },
+   "by_provenance": {
+    "attested": 168
+   },
+   "first": "2026-12-20T17:30:18.955391Z",
+   "last": "2026-12-23T03:07:00.8985Z",
+   "hashes": "b82d10b680241f7e6ee17449c179d6d543af852f94d27e433e1a6a15c9dd3d64"
+  },
+  "CONTENT_VERIFICATION_GENERAL": {
+   "rows": 380,
+   "by_status": {
+    "eligible": 285,
+    "quarantine": 81,
+    "rejected": 14
+   },
+   "by_provenance": {
+    "attested": 220,
+    "unverified": 160
+   },
+   "first": "2026-12-20T17:30:21.950567Z",
+   "last": "2026-12-23T00:21:03.755007Z",
+   "hashes": "e7e4eb0bd682fde4efa86debad7a63fad0b7b09a99f8fed50ba7150ee5fc52d3"
+  },
+  "CONTRACT_OBLIGATION_AUDIT_GENERAL": {
+   "rows": 728,
+   "by_status": {
+    "eligible": 593,
+    "quarantine": 134,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "unverified": 728
+   },
+   "first": "2026-12-17T00:35:16.583964Z",
+   "last": "2026-12-23T00:56:31.931797Z",
+   "hashes": "de5f15a3e05109f86dfea99ed957db82cb6741ad0919484dc5c379152b9faaa3"
+  },
+  "CORPORATE_REGISTRY_LOOKUP_GENERAL": {
+   "rows": 3495,
+   "by_status": {
+    "eligible": 158,
+    "quarantine": 3292,
+    "rejected": 45
+   },
+   "by_provenance": {
+    "attested": 3495
+   },
+   "first": "2026-12-22T21:48:41.782067Z",
+   "last": "2026-12-25T01:34:27.338968Z",
+   "hashes": "7e29091d8ff92b514edfae0ab6a68bd727d758b7c5d856e2c120106f1fb42bbc"
+  },
+  "CREDIT_SCORE_VERIFY_GENERAL": {
+   "rows": 77,
+   "by_status": {
+    "eligible": 17,
+    "quarantine": 60
+   },
+   "by_provenance": {
+    "attested": 77
+   },
+   "first": "2026-12-25T03:41:48.188249Z",
+   "last": "2026-12-25T03:42:11.684937Z",
+   "hashes": "3917bb208e92ae2104d3ded1b8089bc41c2a378132238974738489add527ce66"
+  },
+  "CROSS_CHAIN_STATE_VERIFY_GENERAL": {
+   "rows": 303,
+   "by_status": {
+    "eligible": 196,
+    "quarantine": 78,
+    "rejected": 29
+   },
+   "by_provenance": {
+    "attested": 303
+   },
+   "first": "2026-12-17T00:35:22.002373Z",
+   "last": "2026-12-23T00:01:18.409897Z",
+   "hashes": "aa2039ceea559faf5da8c5466b34504e18f48cb00b9f1d34d67bc9177daf8d2a"
+  },
+  "CRYPTO_PRICE_USD": {
+   "rows": 154,
+   "by_status": {
+    "eligible": 1,
+    "quarantine": 132,
+    "rejected": 21
+   },
+   "by_provenance": {
+    "attested": 153,
+    "unverified": 1
+   },
+   "first": "2026-12-20T17:47:04.281405Z",
+   "last": "2026-12-22T23:53:40.618217Z",
+   "hashes": "78bf2936af73c72488cdab8853c9d43f3a595f894857e1e1e6ac88f94cedd24e"
+  },
+  "CRYPTO_TRANSFER_VERIFY_GENERAL": {
+   "rows": 1212,
+   "by_status": {
+    "eligible": 361,
+    "quarantine": 851
+   },
+   "by_provenance": {
+    "attested": 1212
+   },
+   "first": "2026-12-17T00:35:27.636309Z",
+   "last": "2026-12-25T00:50:47.464377Z",
+   "hashes": "ab8df0cad2a6604943072828befb7476e7f3b550019c1a93e32ddaace4fdacc4"
+  },
+  "CRYPTO_YIELD_RATE_GENERAL": {
+   "rows": 621,
+   "by_status": {
+    "eligible": 438,
+    "quarantine": 182,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "attested": 621
+   },
+   "first": "2026-12-17T00:35:33.007573Z",
+   "last": "2026-12-25T00:07:19.499778Z",
+   "hashes": "2a6724ac144e4ac497360a97e5d6f9fa384898f7d354bad72fbe65663cb67b8e"
+  },
+  "CURRENCY_EXCHANGE_CONVERT": {
+   "rows": 161,
+   "by_status": {
+    "eligible": 129,
+    "quarantine": 32
+   },
+   "by_provenance": {
+    "attested": 160,
+    "unverified": 1
+   },
+   "first": "2026-12-20T17:47:03.015001Z",
+   "last": "2026-12-22T22:38:45.90444Z",
+   "hashes": "1e2dc61bb850ad993d8e774879980f9874464e29467afba12334860230b312bf"
+  },
+  "CUSTOMER_TICKET_RESOLUTION_GENERAL": {
+   "rows": 366,
+   "by_status": {
+    "eligible": 285,
+    "quarantine": 79,
+    "rejected": 2
+   },
+   "by_provenance": {
+    "unverified": 366
+   },
+   "first": "2026-12-20T17:30:25.339721Z",
+   "last": "2026-12-23T01:27:07.171542Z",
+   "hashes": "c6070c80879b458c50ed3d268f188043be9e949a81f7807742d6b32671213f77"
+  },
+  "CVE_LOOKUP_CVSS": {
+   "rows": 1903,
+   "by_status": {
+    "eligible": 249,
+    "quarantine": 1640,
+    "rejected": 14
+   },
+   "by_provenance": {
+    "attested": 1903
+   },
+   "first": "2026-12-20T17:41:14.334921Z",
+   "last": "2026-12-25T01:24:10.261367Z",
+   "hashes": "77ae00cd631d00269044acbdc9f55f3abefa555d133ec85272354786ede67744"
+  },
+  "DEEPFAKE_DETECTION_GENERAL": {
+   "rows": 165,
+   "by_status": {
+    "eligible": 158,
+    "quarantine": 7
+   },
+   "by_provenance": {
+    "attested": 165
+   },
+   "first": "2026-12-20T17:30:28.764583Z",
+   "last": "2026-12-20T17:30:28.974461Z",
+   "hashes": "655c5243343a33b5fa6c8e899339967839730d2bff0558cbaeb6d87d2b79f642"
+  },
+  "DELIVERY_WINDOW_VERIFY_GENERAL": {
+   "rows": 191,
+   "by_status": {
+    "eligible": 134,
+    "quarantine": 57
+   },
+   "by_provenance": {
+    "attested": 191
+   },
+   "first": "2026-12-17T00:35:38.656618Z",
+   "last": "2026-12-23T00:25:43.382918Z",
+   "hashes": "cd06f4ec64cafb670f4791bf1e858523735e787b6d62090386aefc083c982dfa"
+  },
+  "DNS_RECORD_LOOKUP_GENERAL": {
+   "rows": 1150,
+   "by_status": {
+    "eligible": 222,
+    "quarantine": 907,
+    "rejected": 21
+   },
+   "by_provenance": {
+    "attested": 1150
+   },
+   "first": "2026-12-17T00:35:43.951561Z",
+   "last": "2026-12-25T00:32:14.136678Z",
+   "hashes": "31be1cd2deacffc6d86b66252208573f35ba5c73370ef6948e9df2f87842aa3c"
+  },
+  "DOCUMENT_AUTHENTICITY_GENERAL": {
+   "rows": 124,
+   "by_status": {
+    "eligible": 18,
+    "quarantine": 106
+   },
+   "by_provenance": {
+    "unverified": 124
+   },
+   "first": "2026-12-25T02:54:25.199497Z",
+   "last": "2026-12-25T02:54:47.659236Z",
+   "hashes": "79a1b657703df1ae20a4adbe0b125859da8f820ab19c0cf07897e42565adbe0c"
+  },
+  "EMAIL_SECURITY_GENERAL": {
+   "rows": 982,
+   "by_status": {
+    "eligible": 542,
+    "quarantine": 440
+   },
+   "by_provenance": {
+    "attested": 982
+   },
+   "first": "2026-12-17T00:35:49.854988Z",
+   "last": "2026-12-25T00:30:36.49226Z",
+   "hashes": "ecaad1088f119e4ee5bb2503555bebdaeb87826278c4431c7f9265a6e5dd1904"
+  },
+  "EMBEDDING_GENERATION_GENERAL": {
+   "rows": 79,
+   "by_status": {
+    "eligible": 29,
+    "quarantine": 50
+   },
+   "by_provenance": {
+    "unverified": 79
+   },
+   "first": "2026-12-22T21:49:05.57073Z",
+   "last": "2026-12-22T21:49:05.671445Z",
+   "hashes": "e966e8a50ef07cbbe9694ba019cc52e0c1aacacbe8bddd7e3d0ebeb168d81b36"
+  },
+  "ENTITY_EXTRACTION_GENERAL": {
+   "rows": 659,
+   "by_status": {
+    "eligible": 536,
+    "quarantine": 123
+   },
+   "by_provenance": {
+    "attested": 659
+   },
+   "first": "2026-12-22T21:49:29.221844Z",
+   "last": "2026-12-23T19:42:43.87682Z",
+   "hashes": "a1b7051ab2f4a41dfc0bcce4fdd452be2a6ad122cdd7de23515a2884bb9f6e51"
+  },
+  "EVENT_OUTCOME_RESOLUTION_GENERAL": {
+   "rows": 1704,
+   "by_status": {
+    "eligible": 874,
+    "quarantine": 817,
+    "rejected": 13
+   },
+   "by_provenance": {
+    "attested": 1704
+   },
+   "first": "2026-12-17T00:35:55.650625Z",
+   "last": "2026-12-25T00:32:46.770545Z",
+   "hashes": "d896070a63b9267cfa0e685daac610adcf9868a4cdb6b12aa33ede643ea6ef6c"
+  },
+  "FACT_CHECK_GENERAL": {
+   "rows": 7857,
+   "by_status": {
+    "admitted": 14,
+    "eligible": 1802,
+    "quarantine": 6032,
+    "rejected": 9
+   },
+   "by_provenance": {
+    "attested": 7857
+   },
+   "first": "2026-12-17T00:36:01.154406Z",
+   "last": "2026-12-28T14:49:27.685525Z",
+   "hashes": "6afba7d889b9132c2d44a619357b3f08e8f25145dd1263d5d2f73a7fc4665dc8"
+  },
+  "FARE_RULE_VERIFY_GENERAL": {
+   "rows": 101,
+   "by_status": {
+    "eligible": 11,
+    "quarantine": 90
+   },
+   "by_provenance": {
+    "unverified": 101
+   },
+   "first": "2026-12-25T02:49:02.853955Z",
+   "last": "2026-12-25T02:49:27.259432Z",
+   "hashes": "64b46b7d338b9e80155dc8ad870826ea9214f8f170ef5d880172f28116ce75bf"
+  },
+  "FINANCIAL_DATA_GENERAL": {
+   "rows": 3037,
+   "by_status": {
+    "eligible": 856,
+    "quarantine": 2145,
+    "rejected": 36
+   },
+   "by_provenance": {
+    "attested": 3037
+   },
+   "first": "2026-12-22T21:49:53.018042Z",
+   "last": "2026-12-25T03:34:06.960267Z",
+   "hashes": "64e90f3fe401d129fcdf108d56b446c8018d7bfaa6da0753e69b3d816945e94d"
+  },
+  "FRAUD_DETECTION_GENERAL": {
+   "rows": 226,
+   "by_status": {
+    "eligible": 174,
+    "quarantine": 51,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "unverified": 226
+   },
+   "first": "2026-12-20T17:30:31.92343Z",
+   "last": "2026-12-23T10:47:29.28784Z",
+   "hashes": "7578d9e50204337539894ff2f5f024fe98c6fac08760bea802281a40562d163b"
+  },
+  "FRAUD_RISK_GENERAL": {
+   "rows": 353,
+   "by_status": {
+    "eligible": 287,
+    "quarantine": 66
+   },
+   "by_provenance": {
+    "unverified": 353
+   },
+   "first": "2026-12-20T17:30:35.198102Z",
+   "last": "2026-12-22T23:40:49.270517Z",
+   "hashes": "85adc82da8603b224953edd99b69bac34e8591131a42193680404968a00fdecf"
+  },
+  "FX_NOW_CAD": {
+   "rows": 161,
+   "by_status": {
+    "eligible": 3,
+    "quarantine": 107,
+    "rejected": 51
+   },
+   "by_provenance": {
+    "attested": 160,
+    "unverified": 1
+   },
+   "first": "2026-12-20T17:46:59.150998Z",
+   "last": "2026-12-22T22:37:56.306505Z",
+   "hashes": "0b3a16c34fa0e91eb66bc43af3ff92e8c14b87870d1c139695bb29db373cf5c1"
+  },
+  "FX_NOW_EUR": {
+   "rows": 161,
+   "by_status": {
+    "eligible": 1,
+    "quarantine": 119,
+    "rejected": 41
+   },
+   "by_provenance": {
+    "attested": 160,
+    "unverified": 1
+   },
+   "first": "2026-12-20T17:47:00.625919Z",
+   "last": "2026-12-22T22:37:32.059436Z",
+   "hashes": "3ed1938e832f4aa56f81250e698aa3bd3d1c46819c474b6e54cabaede57bb6e6"
+  },
+  "FX_NOW_SEK": {
+   "rows": 161,
+   "by_status": {
+    "eligible": 1,
+    "quarantine": 114,
+    "rejected": 46
+   },
+   "by_provenance": {
+    "attested": 160,
+    "unverified": 1
+   },
+   "first": "2026-12-20T17:47:01.884115Z",
+   "last": "2026-12-22T22:38:21.340916Z",
+   "hashes": "3b9cb47f29a0650b18998b1fb355b85aba08d03e4fa2455cebc3c6a15abcd2a7"
+  },
+  "GAME_RESULT_GENERAL": {
+   "rows": 9740,
+   "by_status": {
+    "eligible": 3196,
+    "quarantine": 6544
+   },
+   "by_provenance": {
+    "attested": 9740
+   },
+   "first": "2026-12-17T00:36:06.047262Z",
+   "last": "2026-12-28T15:39:45.905739Z",
+   "hashes": "1fb2d0247220d6b13c08e6edff3becb44f1e046a8ed93c2d5ad00d1c7b9b863a"
+  },
+  "GAS_PRICE_GENERAL": {
+   "rows": 314,
+   "by_status": {
+    "eligible": 177,
+    "quarantine": 130,
+    "rejected": 7
+   },
+   "by_provenance": {
+    "attested": 314
+   },
+   "first": "2026-12-17T00:36:10.880785Z",
+   "last": "2026-12-23T03:26:32.628467Z",
+   "hashes": "10bc387b68ef8ec0940fdb431af6d1492cefe0a8c39601bc922247ad63cf539f"
+  },
+  "GRAMMAR_SPELL_CHECK_GENERAL": {
+   "rows": 749,
+   "by_status": {
+    "eligible": 510,
+    "quarantine": 239
+   },
+   "by_provenance": {
+    "unverified": 749
+   },
+   "first": "2026-12-22T21:50:16.716318Z",
+   "last": "2026-12-23T19:41:34.456061Z",
+   "hashes": "93ebff48ff45df62fa17d4863dbf266b19741a05e01d4226263ac3c70ffae247"
+  },
+  "GRID_POWER_PRICE_GENERAL": {
+   "rows": 1000,
+   "by_status": {
+    "eligible": 376,
+    "quarantine": 624
+   },
+   "by_provenance": {
+    "attested": 1000
+   },
+   "first": "2026-12-17T00:36:16.190231Z",
+   "last": "2026-12-25T00:29:00.876654Z",
+   "hashes": "1d04c88d5760281c240ae772d8bfc28d42c1dab6c9668080df0120fd4553f3fe"
+  },
+  "IMAGE_VERIFICATION_GENERAL": {
+   "rows": 162,
+   "by_status": {
+    "eligible": 151,
+    "quarantine": 10,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "attested": 162
+   },
+   "first": "2026-12-20T17:30:38.580743Z",
+   "last": "2026-12-20T17:30:38.780577Z",
+   "hashes": "256fb8d49ecf8f46513ab61dc2d7726dbc8f033dc6dea67913dccc7c3413ce14"
+  },
+  "INVOICE_LEDGER_RECONCILE_GENERAL": {
+   "rows": 2264,
+   "by_status": {
+    "eligible": 597,
+    "quarantine": 1620,
+    "rejected": 47
+   },
+   "by_provenance": {
+    "unverified": 2264
+   },
+   "first": "2026-12-17T00:36:21.74674Z",
+   "last": "2026-12-25T03:34:31.976858Z",
+   "hashes": "38c6cba1d787385363bb97bc8a486cee739a2f767bb4400df1e98e6d32ed3a87"
+  },
+  "IP_GEOLOCATION_GENERAL": {
+   "rows": 776,
+   "by_status": {
+    "eligible": 168,
+    "quarantine": 608
+   },
+   "by_provenance": {
+    "attested": 776
+   },
+   "first": "2026-12-17T00:36:27.527624Z",
+   "last": "2026-12-25T00:33:02.39162Z",
+   "hashes": "a77047bea14f9577b077ff0aa788abc3bb3a9dcc536deffb8ca6b750d0b37942"
+  },
+  "KEYWORD_EXTRACTION_GENERAL": {
+   "rows": 123,
+   "by_status": {
+    "eligible": 66,
+    "quarantine": 30,
+    "rejected": 27
+   },
+   "by_provenance": {
+    "unverified": 123
+   },
+   "first": "2026-12-22T21:50:40.773827Z",
+   "last": "2026-12-22T23:54:14.096377Z",
+   "hashes": "e145dc51b21374dd458647a7728f758b849d88b250fa3ee8cf0b8bbdfcbc03d2"
+  },
+  "KYC_BIOMETRIC_LIVENESS_GENERAL": {
+   "rows": 160,
+   "by_status": {
+    "eligible": 160
+   },
+   "by_provenance": {
+    "attested": 160
+   },
+   "first": "2026-12-20T17:30:41.710026Z",
+   "last": "2026-12-20T17:30:41.906133Z",
+   "hashes": "6199e0a0f77769b17496fea852077177d712576ae5a6b93db2b2e293edc846f1"
+  },
+  "LANGUAGE_GENERATION_GENERAL": {
+   "rows": 177,
+   "by_status": {
+    "eligible": 143,
+    "quarantine": 20,
+    "rejected": 14
+   },
+   "by_provenance": {
+    "unverified": 177
+   },
+   "first": "2026-12-20T17:30:44.935413Z",
+   "last": "2026-12-20T17:30:45.149553Z",
+   "hashes": "ee10c61146f558d6a39e7da490c284b653c51687bda78ae30d30e0ad717eb898"
+  },
+  "LANGUAGE_TRANSLATION_GENERAL": {
+   "rows": 2377,
+   "by_status": {
+    "eligible": 488,
+    "quarantine": 1889
+   },
+   "by_provenance": {
+    "attested": 2377
+   },
+   "first": "2026-12-20T17:30:48.557076Z",
+   "last": "2026-12-28T14:50:21.84261Z",
+   "hashes": "01a5cb0c581fc5527050c3ebef345a5320d0c9649cf2cbbbd504758cf858bb16"
+  },
+  "LIQUIDITY_DEPTH_VERIFY_GENERAL": {
+   "rows": 705,
+   "by_status": {
+    "eligible": 648,
+    "quarantine": 57
+   },
+   "by_provenance": {
+    "attested": 705
+   },
+   "first": "2026-12-17T00:36:33.001735Z",
+   "last": "2026-12-22T23:42:07.369006Z",
+   "hashes": "a00ef4d7a478de1a6588304f5241c250c9eaa0c6834f5bf8f2d1a2df99446943"
+  },
+  "LIVE_PORT_CONGESTION_GENERAL": {
+   "rows": 215,
+   "by_status": {
+    "eligible": 123,
+    "quarantine": 72,
+    "rejected": 20
+   },
+   "by_provenance": {
+    "attested": 215
+   },
+   "first": "2026-12-17T00:36:38.372063Z",
+   "last": "2026-12-23T03:25:14.287295Z",
+   "hashes": "b190dc836804309e3a36c4acd69ea58738de763f7dcd2c8cf611da085ac28561"
+  },
+  "LIVE_SHELF_PRICE_GENERAL": {
+   "rows": 249,
+   "by_status": {
+    "eligible": 184,
+    "quarantine": 52,
+    "rejected": 13
+   },
+   "by_provenance": {
+    "attested": 249
+   },
+   "first": "2026-12-17T00:36:44.224321Z",
+   "last": "2026-12-22T23:54:25.560405Z",
+   "hashes": "bf92d67a6e92c84fac11f81e1c15306b475bbca9ed7b1cbf587690e92b3cf739"
+  },
+  "LLM_OUTPUT_EVALUATION_GENERAL": {
+   "rows": 2146,
+   "by_status": {
+    "eligible": 283,
+    "quarantine": 1670,
+    "rejected": 193
+   },
+   "by_provenance": {
+    "attested": 1530,
+    "unverified": 616
+   },
+   "first": "2026-12-20T17:30:51.847961Z",
+   "last": "2026-12-28T13:59:08.362095Z",
+   "hashes": "7fd821da6a13bbdb96521c6e27cb4e240228f889740df71932d033eecc3ef39c"
+  },
+  "LOAN_INTEREST_RATE_QUOTE_GENERAL": {
+   "rows": 620,
+   "by_status": {
+    "eligible": 111,
+    "quarantine": 486,
+    "rejected": 23
+   },
+   "by_provenance": {
+    "attested": 620
+   },
+   "first": "2026-12-17T00:36:49.175836Z",
+   "last": "2026-12-25T00:08:42.089171Z",
+   "hashes": "62011c92575cc87ed3a38c8eece97ce1b90eab752906b67e3372f52b3fdd5cc2"
+  },
+  "MACRO_ECONOMIC_INDICATOR_GENERAL": {
+   "rows": 3393,
+   "by_status": {
+    "eligible": 635,
+    "quarantine": 2197,
+    "rejected": 561
+   },
+   "by_provenance": {
+    "attested": 3393
+   },
+   "first": "2026-12-17T00:36:54.174476Z",
+   "last": "2026-12-25T00:35:02.454864Z",
+   "hashes": "7f8fd431336f295763e92c7c980ecaeea897d64ea82dc67f780341cf149e96fe"
+  },
+  "MALWARE_DETECTION_HASH": {
+   "rows": 268,
+   "by_status": {
+    "eligible": 64,
+    "quarantine": 204
+   },
+   "by_provenance": {
+    "attested": 268
+   },
+   "first": "2026-12-22T22:42:43.529925Z",
+   "last": "2026-12-23T00:23:22.773657Z",
+   "hashes": "cdb9d7817296fd44dad2c6b10285dd545b7fe227d860cc9551e38bceaa63998f"
+  },
+  "MEDIA_AUTHENTICITY_CHECK_GENERAL": {
+   "rows": 156,
+   "by_status": {
+    "eligible": 156
+   },
+   "by_provenance": {
+    "attested": 156
+   },
+   "first": "2026-12-20T17:30:55.096405Z",
+   "last": "2026-12-20T17:30:55.282404Z",
+   "hashes": "8b14f51b66a333c13eb432701d37533363105e3d194a694803d474d48e8a2d9c"
+  },
+  "MINING_HASHPRICE_VERIFY_GENERAL": {
+   "rows": 1677,
+   "by_status": {
+    "eligible": 441,
+    "quarantine": 1232,
+    "rejected": 4
+   },
+   "by_provenance": {
+    "attested": 1677
+   },
+   "first": "2026-12-20T17:30:58.213179Z",
+   "last": "2026-12-23T17:12:55.264185Z",
+   "hashes": "75af312ed487f00906009ad12d813b8897af0c57ed3c24d3bc44c359abf12123"
+  },
+  "NEWS_HEADLINES_GENERAL": {
+   "rows": 439,
+   "by_status": {
+    "eligible": 256,
+    "quarantine": 52,
+    "rejected": 131
+   },
+   "by_provenance": {
+    "attested": 439
+   },
+   "first": "2026-12-17T00:36:59.579051Z",
+   "last": "2026-12-23T03:10:12.703819Z",
+   "hashes": "6f84eaee9c90793dfd60d8e40dc8855e81eb024c059e9213760d3ef6be8aa285"
+  },
+  "NEWS_SEARCH_GENERAL": {
+   "rows": 227,
+   "by_status": {
+    "eligible": 218,
+    "quarantine": 9
+   },
+   "by_provenance": {
+    "attested": 227
+   },
+   "first": "2026-12-17T00:37:04.66132Z",
+   "last": "2026-12-23T01:21:51.651617Z",
+   "hashes": "28e04a67f99162d9dcdd0405bb41a02d51a49882c7f0582c058498e336135e06"
+  },
+  "ONCHAIN_METRIC_VERIFY_GENERAL": {
+   "rows": 726,
+   "by_status": {
+    "eligible": 54,
+    "quarantine": 603,
+    "rejected": 69
+   },
+   "by_provenance": {
+    "attested": 726
+   },
+   "first": "2026-12-22T23:54:34.222529Z",
+   "last": "2026-12-25T00:31:38.164492Z",
+   "hashes": "4ecaab4cc1937a640fa8adcfb7d76f4f76e2f67b5c0320c5c05010ae204c21f1"
+  },
+  "ONCHAIN_TX_LOOKUP_GENERAL": {
+   "rows": 4046,
+   "by_status": {
+    "eligible": 527,
+    "quarantine": 3519
+   },
+   "by_provenance": {
+    "attested": 4046
+   },
+   "first": "2026-12-22T21:51:05.638782Z",
+   "last": "2026-12-25T05:07:44.237658Z",
+   "hashes": "ce688911e2cb30e303f85f672d196cd6481de2bb27ff4ad81989c32d859e8bb9"
+  },
+  "OPTIMAL_EXECUTION_ROUTE_GENERAL": {
+   "rows": 233,
+   "by_status": {
+    "eligible": 39,
+    "quarantine": 193,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "unverified": 233
+   },
+   "first": "2026-12-25T02:39:03.913772Z",
+   "last": "2026-12-25T02:43:53.251771Z",
+   "hashes": "a7782f93a03b5be8f1422a15fd5c42800bb311af5e45330ff17b206656c8c606"
+  },
+  "PACKAGE_STATUS_GENERAL": {
+   "rows": 196,
+   "by_status": {
+    "eligible": 158,
+    "quarantine": 37,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "unverified": 196
+   },
+   "first": "2026-12-20T17:31:01.28195Z",
+   "last": "2026-12-23T03:10:30.22755Z",
+   "hashes": "e272f7a8cac7e8eddbf31b201f5fe5ea13ddbf4893f44138bc32a2d7efc0d172"
+  },
+  "PAYMENT_METHOD_VERIFY_GENERAL": {
+   "rows": 921,
+   "by_status": {
+    "eligible": 240,
+    "quarantine": 660,
+    "rejected": 21
+   },
+   "by_provenance": {
+    "attested": 761,
+    "unverified": 160
+   },
+   "first": "2026-12-20T17:31:04.751676Z",
+   "last": "2026-12-23T03:55:50.108025Z",
+   "hashes": "240f9da38a857af4bf50f0cb6d71b83b7300d2404499a81046128690e16d33ee"
+  },
+  "PORT_SCAN_AUDIT_GENERAL": {
+   "rows": 160,
+   "by_status": {
+    "eligible": 151,
+    "quarantine": 9
+   },
+   "by_provenance": {
+    "unverified": 160
+   },
+   "first": "2026-12-20T17:31:07.881794Z",
+   "last": "2026-12-20T17:31:08.076951Z",
+   "hashes": "450c0e5f57cf22cbc02c86a14335f24e28209aeb1cc5d7822f25f0d5d3463836"
+  },
+  "PURCHASE_ORDER_VERIFY_GENERAL": {
+   "rows": 632,
+   "by_status": {
+    "eligible": 193,
+    "quarantine": 437,
+    "rejected": 2
+   },
+   "by_provenance": {
+    "attested": 160,
+    "unverified": 472
+   },
+   "first": "2026-12-22T21:51:29.91771Z",
+   "last": "2026-12-23T00:22:35.87694Z",
+   "hashes": "be77a78ac91c4b8c9fd49f3dc37c9c7f7ab3182d0f52634466d1d5dd5a797f7b"
+  },
+  "QUESTION_ANSWERING_GENERAL": {
+   "rows": 3280,
+   "by_status": {
+    "eligible": 1333,
+    "quarantine": 1878,
+    "rejected": 69
+   },
+   "by_provenance": {
+    "attested": 3280
+   },
+   "first": "2026-12-17T00:37:10.500185Z",
+   "last": "2026-12-25T00:51:20.656771Z",
+   "hashes": "22b2cd06e644ca16aeee1e07653008cdade7d301d0d5bac532b6849afc56d031"
+  },
+  "REGULATORY_FILING_MONITOR_GENERAL": {
+   "rows": 5522,
+   "by_status": {
+    "eligible": 384,
+    "quarantine": 3747,
+    "rejected": 1391
+   },
+   "by_provenance": {
+    "attested": 5522
+   },
+   "first": "2026-12-17T00:37:15.683503Z",
+   "last": "2026-12-25T03:50:56.83048Z",
+   "hashes": "ef650181c99d749d04cae3ecdeff1c587352f95d310e4cc3b8cf857037dac5b7"
+  },
+  "RESEARCH_QUERY_GENERAL": {
+   "rows": 1124,
+   "by_status": {
+    "eligible": 291,
+    "quarantine": 833
+   },
+   "by_provenance": {
+    "attested": 1124
+   },
+   "first": "2026-12-17T00:37:21.49175Z",
+   "last": "2026-12-23T02:10:55.549963Z",
+   "hashes": "4163e655474c97185b6a77cd29cc71342ff30910d5360b9f06a452ae7f4de0a2"
+  },
+  "RESEARCH_SYNTHESIS_GENERAL": {
+   "rows": 239,
+   "by_status": {
+    "eligible": 213,
+    "quarantine": 18,
+    "rejected": 8
+   },
+   "by_provenance": {
+    "attested": 239
+   },
+   "first": "2026-12-22T21:51:54.035738Z",
+   "last": "2026-12-22T23:41:36.419987Z",
+   "hashes": "42b83220b0b41dd6a105b41ac11e63b7a12fe319e525f3424056b86a2998147e"
+  },
+  "RETURN_POLICY_VERIFY_GENERAL": {
+   "rows": 131,
+   "by_status": {
+    "eligible": 11,
+    "quarantine": 113,
+    "rejected": 7
+   },
+   "by_provenance": {
+    "attested": 131
+   },
+   "first": "2026-12-25T00:17:23.176475Z",
+   "last": "2026-12-25T00:17:49.980544Z",
+   "hashes": "617f4cd976acdac98b97c54d8241ea2925a319be45db200b5005e321448ed103"
+  },
+  "ROUTE_ETA_GENERAL": {
+   "rows": 339,
+   "by_status": {
+    "eligible": 23,
+    "quarantine": 316
+   },
+   "by_provenance": {
+    "attested": 339
+   },
+   "first": "2026-12-25T00:09:24.319403Z",
+   "last": "2026-12-25T00:27:23.793224Z",
+   "hashes": "f46ccf519a49b83741c747d5c20dfaf9e86e7dbebc2d8a314e7a4878b4cec2f8"
+  },
+  "SANCTIONS_SCREENING_MATCH_GENERAL": {
+   "rows": 5047,
+   "by_status": {
+    "eligible": 1148,
+    "quarantine": 3878,
+    "rejected": 21
+   },
+   "by_provenance": {
+    "attested": 5047
+   },
+   "first": "2026-12-17T00:37:27.70867Z",
+   "last": "2026-12-25T01:50:43.005026Z",
+   "hashes": "844c79c147e7a2de286fb747f5132b9b6986ab2c9e31812d592d1996cd4bfa0f"
+  },
+  "SATELLITE_IMAGERY_ANALYSIS_GENERAL": {
+   "rows": 112,
+   "by_status": {
+    "eligible": 7,
+    "quarantine": 11,
+    "rejected": 94
+   },
+   "by_provenance": {
+    "attested": 112
+   },
+   "first": "2026-12-22T21:52:17.856842Z",
+   "last": "2026-12-23T03:24:08.065592Z",
+   "hashes": "586c904b904419a9f2ee5e3f822c6931b94601bec77c9fb897bbf21f6c65cad3"
+  },
+  "SECURITY_REVIEW_GENERAL": {
+   "rows": 339,
+   "by_status": {
+    "eligible": 229,
+    "quarantine": 110
+   },
+   "by_provenance": {
+    "attested": 339
+   },
+   "first": "2026-12-17T00:37:34.019904Z",
+   "last": "2026-12-22T23:43:15.588862Z",
+   "hashes": "62e3283418aa472a830ec327a650a0679691904775b2ede42283d4f24bdd56da"
+  },
+  "SEMANTIC_SIMILARITY_GENERAL": {
+   "rows": 457,
+   "by_status": {
+    "eligible": 437,
+    "quarantine": 19,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "unverified": 457
+   },
+   "first": "2026-12-22T21:52:41.607489Z",
+   "last": "2026-12-23T03:11:25.143651Z",
+   "hashes": "48f8fa3c89c98ad4d9410d1eec22d1ed4aec4aca6294c3513d18d6c80f344aed"
+  },
+  "SENSOR_TELEMETRY_VERIFY_GENERAL": {
+   "rows": 8,
+   "by_status": {
+    "eligible": 4,
+    "quarantine": 4
+   },
+   "by_provenance": {
+    "attested": 8
+   },
+   "first": "2026-12-25T02:52:39.88062Z",
+   "last": "2026-12-25T02:52:39.890775Z",
+   "hashes": "71c2ed9c6219f298fe84acab5255e2b895ca2623cda3e3a2659fbcb067fa7369"
+  },
+  "SENTIMENT_ANALYSIS_GENERAL": {
+   "rows": 769,
+   "by_status": {
+    "eligible": 453,
+    "quarantine": 313,
+    "rejected": 3
+   },
+   "by_provenance": {
+    "attested": 569,
+    "unverified": 200
+   },
+   "first": "2026-12-17T00:37:39.098828Z",
+   "last": "2026-12-23T16:03:46.830956Z",
+   "hashes": "043f75cf0c02aaa5eb9c47b9d582986f47095ae0b5791a8a526af2d18633aba9"
+  },
+  "SERVER_UPTIME_MONITOR_GENERAL": {
+   "rows": 512,
+   "by_status": {
+    "eligible": 490,
+    "quarantine": 20,
+    "rejected": 2
+   },
+   "by_provenance": {
+    "attested": 170,
+    "unverified": 342
+   },
+   "first": "2026-12-17T00:37:44.205946Z",
+   "last": "2026-12-23T03:11:37.916047Z",
+   "hashes": "c2895bf13670dfdf34124cfaf988c41b4bbe5e6a52fb1d150874a7385e25dfd0"
+  },
+  "SHIPMENT_DELAY_RISK_GENERAL": {
+   "rows": 324,
+   "by_status": {
+    "eligible": 212,
+    "quarantine": 112
+   },
+   "by_provenance": {
+    "attested": 324
+   },
+   "first": "2026-12-17T00:37:49.641927Z",
+   "last": "2026-12-22T23:45:32.642617Z",
+   "hashes": "a245584ac6b698f254c672e1421d0535303d40339c37b31a2d46b858f8beee3e"
+  },
+  "SKU_IN_STOCK_GENERAL": {
+   "rows": 166,
+   "by_status": {
+    "eligible": 161,
+    "quarantine": 5
+   },
+   "by_provenance": {
+    "attested": 166
+   },
+   "first": "2026-12-17T00:37:54.773195Z",
+   "last": "2026-12-23T00:26:58.212586Z",
+   "hashes": "36c43acb4a3c6ee0464fa1ec49b7aeb79ddb03dc878e3de06e3fba7e904c24a3"
+  },
+  "SLA_COMPLIANCE_GENERAL": {
+   "rows": 544,
+   "by_status": {
+    "eligible": 153,
+    "quarantine": 391
+   },
+   "by_provenance": {
+    "attested": 544
+   },
+   "first": "2026-12-22T21:53:05.706498Z",
+   "last": "2026-12-25T00:37:23.704636Z",
+   "hashes": "c468a8ce1071bbcf2b7822d3b067a7733bd8fc56e97ad79cac291797a5e68066"
+  },
+  "SMART_CONTRACT_AUDIT_GENERAL": {
+   "rows": 955,
+   "by_status": {
+    "eligible": 629,
+    "quarantine": 323,
+    "rejected": 3
+   },
+   "by_provenance": {
+    "unverified": 955
+   },
+   "first": "2026-12-22T21:53:30.602581Z",
+   "last": "2026-12-23T19:43:49.92787Z",
+   "hashes": "e4433fcfcc841288a9e35957d8cdfcf17afb4e2abf7797dc21317a9f38eb7cf2"
+  },
+  "SPORTS_SCORE_GENERAL": {
+   "rows": 998,
+   "by_status": {
+    "eligible": 326,
+    "quarantine": 656,
+    "rejected": 16
+   },
+   "by_provenance": {
+    "attested": 998
+   },
+   "first": "2026-12-17T00:38:00.011327Z",
+   "last": "2026-12-25T00:00:20.832634Z",
+   "hashes": "7f1e1b67d1057298b6dff7ce2bc8af0738e3163f531693e80e505fbf60e5fb75"
+  },
+  "SSL_VERIFICATION_CERT": {
+   "rows": 161,
+   "by_status": {
+    "eligible": 69,
+    "quarantine": 91,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "unverified": 161
+   },
+   "first": "2026-12-20T17:47:05.629956Z",
+   "last": "2026-12-22T22:42:19.012801Z",
+   "hashes": "003a3162b160c624235a865cef06285f4f9d93cd79beeb3e291b0e23eebad4da"
+  },
+  "STOCK_PRICE_ASX_EQUITY": {
+   "rows": 162,
+   "by_status": {
+    "eligible": 2,
+    "quarantine": 124,
+    "rejected": 36
+   },
+   "by_provenance": {
+    "attested": 160,
+    "unverified": 2
+   },
+   "first": "2026-12-22T21:42:57.636176Z",
+   "last": "2026-12-22T22:29:53.806Z",
+   "hashes": "88db0e5f3dc1694cc2e7d6bce80e05a6238666175eedcb0ade59e15c1e3faf75"
+  },
+  "STOCK_PRICE_US_EQUITY": {
+   "rows": 158,
+   "by_status": {
+    "quarantine": 95,
+    "rejected": 63
+   },
+   "by_provenance": {
+    "attested": 158
+   },
+   "first": "2026-12-22T22:25:56.940672Z",
+   "last": "2026-12-22T22:25:57.143618Z",
+   "hashes": "50866bb04b2cc8bcec6a648cf89347d8d1c7f244cce04b5ae424dd1f6d8da186"
+  },
+  "STORM_ALERT_GENERAL": {
+   "rows": 761,
+   "by_status": {
+    "eligible": 638,
+    "quarantine": 73,
+    "rejected": 50
+   },
+   "by_provenance": {
+    "attested": 761
+   },
+   "first": "2026-12-17T00:38:05.238693Z",
+   "last": "2026-12-23T10:55:25.249791Z",
+   "hashes": "7bef2c9485d9602e87eebdbccfa06f4954bf24aa981e429fafc5d06691c5dc31"
+  },
+  "TASK_COMPLETION_GENERAL": {
+   "rows": 176,
+   "by_status": {
+    "eligible": 170,
+    "quarantine": 5,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "unverified": 176
+   },
+   "first": "2026-12-20T17:31:10.995617Z",
+   "last": "2026-12-20T17:31:11.206948Z",
+   "hashes": "2556a2ac118c35524dfbb504915f1fb4d6841d6f99f0fc984407a814b80708f3"
+  },
+  "TASK_EXECUTION_QUALITY_GENERAL": {
+   "rows": 673,
+   "by_status": {
+    "eligible": 490,
+    "quarantine": 181,
+    "rejected": 2
+   },
+   "by_provenance": {
+    "unverified": 673
+   },
+   "first": "2026-12-17T00:38:10.535934Z",
+   "last": "2026-12-23T10:50:39.10501Z",
+   "hashes": "1a09baf54ba291b8443179891dc375fb5130ed5540fd8944cce1cb85a2beb974"
+  },
+  "TELEGRAPH_KNOWLEDGE_GENERAL": {
+   "rows": 47,
+   "by_status": {
+    "eligible": 12,
+    "quarantine": 34,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "attested": 47
+   },
+   "first": "2026-12-22T21:53:54.180474Z",
+   "last": "2026-12-22T21:53:54.241402Z",
+   "hashes": "9f10fe9c489e22606edcfe3da0159a8b86fb8b13711be62107248918d40b71ee"
+  },
+  "TEXT_AUTHENTICITY_CHECK_GENERAL": {
+   "rows": 841,
+   "by_status": {
+    "eligible": 329,
+    "quarantine": 286,
+    "rejected": 226
+   },
+   "by_provenance": {
+    "attested": 841
+   },
+   "first": "2026-12-20T17:31:14.514619Z",
+   "last": "2026-12-23T03:59:38.019857Z",
+   "hashes": "a895e79fdc08404709589684651eed322b026b332512eb5515804db756271bd0"
+  },
+  "TEXT_CLASSIFICATION_GENERAL": {
+   "rows": 838,
+   "by_status": {
+    "eligible": 622,
+    "quarantine": 190,
+    "rejected": 26
+   },
+   "by_provenance": {
+    "attested": 838
+   },
+   "first": "2026-12-22T21:54:17.872624Z",
+   "last": "2026-12-23T03:12:31.666379Z",
+   "hashes": "b36f78ab97207a81062d0d840ecc0bbe1cf211ed8f894e4549036eb21f63539e"
+  },
+  "TEXT_GENERATION_GENERAL": {
+   "rows": 418,
+   "by_status": {
+    "eligible": 229,
+    "quarantine": 181,
+    "rejected": 8
+   },
+   "by_provenance": {
+    "unverified": 418
+   },
+   "first": "2026-12-20T17:31:17.6211Z",
+   "last": "2026-12-25T03:48:32.668784Z",
+   "hashes": "27cbd20cfaf5945678c837bd4664b317f0a6de337a861452bf0b84e98df28e68"
+  },
+  "TEXT_SUMMARIZATION_GENERAL": {
+   "rows": 984,
+   "by_status": {
+    "eligible": 658,
+    "quarantine": 326
+   },
+   "by_provenance": {
+    "attested": 984
+   },
+   "first": "2026-12-20T17:31:21.647213Z",
+   "last": "2026-12-23T10:51:25.724384Z",
+   "hashes": "d8f356f3f61a24af9f22189c8e93de268ee059b2259a791a15115b583aec6f7c"
+  },
+  "THREAT_INTELLIGENCE_INDICATOR": {
+   "rows": 1440,
+   "by_status": {
+    "eligible": 255,
+    "quarantine": 1176,
+    "rejected": 9
+   },
+   "by_provenance": {
+    "attested": 1440
+   },
+   "first": "2026-12-20T17:41:17.745975Z",
+   "last": "2026-12-23T16:14:02.911189Z",
+   "hashes": "bbef90d303b6edcc3774e234ced86089c92662f12052f11facd3ab3c7fced30e"
+  },
+  "THREAT_IP_REPUTATION_GENERAL": {
+   "rows": 844,
+   "by_status": {
+    "eligible": 262,
+    "quarantine": 578,
+    "rejected": 4
+   },
+   "by_provenance": {
+    "attested": 844
+   },
+   "first": "2026-12-22T21:54:42.076364Z",
+   "last": "2026-12-23T16:24:05.78001Z",
+   "hashes": "a88de5bda61add82aceb314ebf6c567067ecaf12151ec51ea14ff90b2d8b9d6d"
+  },
+  "TOKEN_HOLDER_COUNT_GENERAL": {
+   "rows": 277,
+   "by_status": {
+    "eligible": 241,
+    "quarantine": 36
+   },
+   "by_provenance": {
+    "attested": 277
+   },
+   "first": "2026-12-17T00:38:15.810532Z",
+   "last": "2026-12-23T00:40:05.813436Z",
+   "hashes": "1b3c90cc435fb8ae0c00238996a3be1789db93dd611ffc94823d89ec0c4670a9"
+  },
+  "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL": {
+   "rows": 419,
+   "by_status": {
+    "eligible": 333,
+    "quarantine": 86
+   },
+   "by_provenance": {
+    "attested": 419
+   },
+   "first": "2026-12-17T00:38:21.348087Z",
+   "last": "2026-12-23T00:40:32.255224Z",
+   "hashes": "5c7a8ddaac23e160c8db1d322bfab9e5558c53779e2055b047c4947d4a481022"
+  },
+  "TRANSACTION_RISK_GENERAL": {
+   "rows": 367,
+   "by_status": {
+    "eligible": 271,
+    "quarantine": 66,
+    "rejected": 30
+   },
+   "by_provenance": {
+    "attested": 170,
+    "unverified": 197
+   },
+   "first": "2026-12-20T17:31:25.225947Z",
+   "last": "2026-12-23T00:40:58.004416Z",
+   "hashes": "a526cff4c98bcfa3c22b705da4b3f7785be789168b0bf68932499f2f5c9ef68b"
+  },
+  "TRAVEL_DISRUPTION_GENERAL": {
+   "rows": 284,
+   "by_status": {
+    "eligible": 209,
+    "quarantine": 56,
+    "rejected": 19
+   },
+   "by_provenance": {
+    "attested": 116,
+    "unverified": 168
+   },
+   "first": "2026-12-20T17:31:28.420652Z",
+   "last": "2026-12-23T03:24:39.713372Z",
+   "hashes": "6d660774cf333be0fb105d6a13994cfd115f958cfba9971130498aa6af9c9832"
+  },
+  "TRAVEL_TRANSIT_LOCK_GENERAL": {
+   "rows": 175,
+   "by_status": {
+    "eligible": 136,
+    "quarantine": 39
+   },
+   "by_provenance": {
+    "unverified": 175
+   },
+   "first": "2026-12-20T17:31:31.69343Z",
+   "last": "2026-12-20T17:31:31.918874Z",
+   "hashes": "d317fa9e27325a5c185a5f0bc596edcc6f42aa5359d00fdaed322db843517cf3"
+  },
+  "TVL_LOOKUP_GENERAL": {
+   "rows": 1578,
+   "by_status": {
+    "eligible": 774,
+    "quarantine": 804
+   },
+   "by_provenance": {
+    "attested": 1578
+   },
+   "first": "2026-12-17T00:38:26.683212Z",
+   "last": "2026-12-23T19:29:33.678959Z",
+   "hashes": "4f4091e560d70c514636d85ae1701685d4905b849f56f470ebd89139e3c1bb0e"
+  },
+  "TWITTER_SEARCH_GENERAL": {
+   "rows": 53,
+   "by_status": {
+    "eligible": 35,
+    "quarantine": 18
+   },
+   "by_provenance": {
+    "unverified": 53
+   },
+   "first": "2026-12-22T21:55:05.883683Z",
+   "last": "2026-12-22T21:55:05.964401Z",
+   "hashes": "bd65d015199ffd4f5c220e88f30ffdda7b4f54fd21e819b3d9dd5357b8d4ba07"
+  },
+  "URL_SAFE_GENERAL": {
+   "rows": 359,
+   "by_status": {
+    "eligible": 291,
+    "quarantine": 68
+   },
+   "by_provenance": {
+    "attested": 359
+   },
+   "first": "2026-12-17T00:38:32.360684Z",
+   "last": "2026-12-22T23:44:59.227023Z",
+   "hashes": "6b4268771abec971952c03c3a4b2ecc7bac8d2514faa0305ff2ce7a1929d7c74"
+  },
+  "URL_SCAN_VERDICT": {
+   "rows": 180,
+   "by_status": {
+    "eligible": 131,
+    "quarantine": 49
+   },
+   "by_provenance": {
+    "attested": 180
+   },
+   "first": "2026-12-20T17:41:21.061709Z",
+   "last": "2026-12-20T17:41:21.269671Z",
+   "hashes": "2b1c8624d9d5eb74e3e4ce26fb784f69edc545367842a3de5be687b2abf7c189"
+  },
+  "VALIDATOR_PERFORMANCE_VERIFY_GENERAL": {
+   "rows": 1163,
+   "by_status": {
+    "eligible": 226,
+    "quarantine": 936,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "attested": 1163
+   },
+   "first": "2026-12-17T00:38:37.708231Z",
+   "last": "2026-12-23T02:04:39.949983Z",
+   "hashes": "9c8b81abab458122a44eaeb7a48d1f8cf418b58856aa2db5eef5df292d07d04f"
+  },
+  "VENDOR_VERIFY_GENERAL": {
+   "rows": 96,
+   "by_status": {
+    "eligible": 59,
+    "quarantine": 37
+   },
+   "by_provenance": {
+    "unverified": 96
+   },
+   "first": "2026-12-22T21:55:29.535586Z",
+   "last": "2026-12-22T21:55:29.666598Z",
+   "hashes": "5a39ce5d7aa2f175df43222e7f90f64c2f49f2b902ac037ebf2fa2fe511f8c4e"
+  },
+  "VESSEL_TELEMETRY_VERIFY_GENERAL": {
+   "rows": 194,
+   "by_status": {
+    "eligible": 170,
+    "quarantine": 23,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "attested": 194
+   },
+   "first": "2026-12-20T17:31:35.045292Z",
+   "last": "2026-12-20T17:31:35.28182Z",
+   "hashes": "8dc9c67f8babf585fbfc6ac02791e10d02fce2c9e4854277cb656e5f4790f050"
+  },
+  "VIDEO_VERIFICATION_GENERAL": {
+   "rows": 168,
+   "by_status": {
+    "eligible": 157,
+    "quarantine": 2,
+    "rejected": 9
+   },
+   "by_provenance": {
+    "attested": 168
+   },
+   "first": "2026-12-20T17:31:38.929746Z",
+   "last": "2026-12-20T17:31:39.155246Z",
+   "hashes": "fdcaa1bdf352f103de4a591d8a6b0652f2fb84a9aeca7cfda42da82db15c53d3"
+  },
+  "VULNERABILITY_TRIAGE_GENERAL": {
+   "rows": 5865,
+   "by_status": {
+    "eligible": 1724,
+    "quarantine": 4141
+   },
+   "by_provenance": {
+    "attested": 5865
+   },
+   "first": "2026-12-17T00:38:43.723827Z",
+   "last": "2026-12-25T06:19:48.252768Z",
+   "hashes": "f7c16f3571efa963a3dbf573ad25e23a6b24bccc1c8e30fec03326f9ce7fd760"
+  },
+  "WALLET_BALANCE_CHECK_GENERAL": {
+   "rows": 513,
+   "by_status": {
+    "eligible": 396,
+    "quarantine": 116,
+    "rejected": 1
+   },
+   "by_provenance": {
+    "attested": 513
+   },
+   "first": "2026-12-17T00:38:48.840353Z",
+   "last": "2026-12-22T23:47:50.092747Z",
+   "hashes": "b4056f1ec9e4e6b476e81e37b1d72335cdbf4c383824d5084217ea47dca69a30"
+  },
+  "WAREHOUSE_INVENTORY_GENERAL": {
+   "rows": 244,
+   "by_status": {
+    "eligible": 46,
+    "quarantine": 195,
+    "rejected": 3
+   },
+   "by_provenance": {
+    "attested": 208,
+    "unverified": 36
+   },
+   "first": "2026-12-22T21:55:53.109726Z",
+   "last": "2026-12-25T00:46:12.925568Z",
+   "hashes": "33710c5c4434d851d3da39cf57fa9105ff34dc1638bf0efd9a6ebc251140ffa0"
+  },
+  "WASH_TRADING_DETECTION_GENERAL": {
+   "rows": 420,
+   "by_status": {
+    "eligible": 380,
+    "quarantine": 40
+   },
+   "by_provenance": {
+    "unverified": 420
+   },
+   "first": "2026-12-17T00:38:55.290878Z",
+   "last": "2026-12-23T01:23:34.840892Z",
+   "hashes": "05f4dfaafb67573a6a8b367b6908a91024c397d24e73995255571205c516d78d"
+  },
+  "WEATHER_CHECK_TEMPERATURE": {
+   "rows": 162,
+   "by_status": {
+    "eligible": 1,
+    "quarantine": 67,
+    "rejected": 94
+   },
+   "by_provenance": {
+    "attested": 160,
+    "unverified": 2
+   },
+   "first": "2026-12-20T17:47:06.999548Z",
+   "last": "2026-12-22T22:41:54.503673Z",
+   "hashes": "d58360e54ac7bf0ba5feecd9b0b39d04b2d20e63dcfd57ecdbce3c55d07085af"
+  },
+  "WEATHER_FORECAST_GENERAL": {
+   "rows": 605,
+   "by_status": {
+    "eligible": 386,
+    "quarantine": 217,
+    "rejected": 2
+   },
+   "by_provenance": {
+    "attested": 605
+   },
+   "first": "2026-12-17T00:39:01.277506Z",
+   "last": "2026-12-23T01:24:53.975728Z",
+   "hashes": "0d17235d15bb6a376878860171a5baa2b5e4362dcb9a6329a3522a120d76adb6"
+  },
+  "WEATHER_FORECAST_VERIFY_GENERAL": {
+   "rows": 7158,
+   "by_status": {
+    "eligible": 1457,
+    "quarantine": 5701
+   },
+   "by_provenance": {
+    "attested": 7158
+   },
+   "first": "2026-12-17T00:39:07.291901Z",
+   "last": "2026-12-28T15:35:53.67Z",
+   "hashes": "039e30dd35f989d8dc07c8c4d59af567e12d16efce4e85ade0e015a13a681506"
+  },
+  "WEB_SEARCH_GENERAL": {
+   "rows": 876,
+   "by_status": {
+    "eligible": 325,
+    "quarantine": 528,
+    "rejected": 23
+   },
+   "by_provenance": {
+    "attested": 876
+   },
+   "first": "2026-12-17T00:39:12.748306Z",
+   "last": "2026-12-23T03:13:49.758216Z",
+   "hashes": "1ea3d24bec4bd711bbdb53e90df5dec91a93a5234891e95ef87d28580e049255"
+  }
+ }
+}

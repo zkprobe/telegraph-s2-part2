@@ -1,0 +1,30 @@
+{
+ "intent": "AGENT_TASK_GENERAL",
+ "rows": 180,
+ "grounding": "constructed",
+ "describe": "Judgment questions about autonomous AI agent behavior on constructed snapshots: tool-routing decisions, tool-call schema validation, plan dependency order, loop guards, retry backoff, call budgets, rate limits, permission policies, idempotency, deadlines, context-window budgets, payload checksums, workflow state machines, makespan scheduling, step caps, confidence escalation, cache freshness, action preconditions, strategy comparison and human approval gates. Each prompt quotes the snapshot and the policy.",
+ "truth_derivation": "Every truth is computed by gen.py from the cached constructed snapshot by running real code: Decimal arithmetic for budgets, backoff, deadlines and token counts; schema validators for tool calls; DAG wave and longest-path simulation for plans; trace replay for loop guards, rate limits, idempotency, termination and escalation; finite-state-machine simulation for workflows; list-scheduling simulation for makespan; predicate evaluation for permissions and preconditions; and SHA-256 / CRC-32 for payload integrity. The full snapshot and policy are quoted in each prompt.",
+ "sources": [
+  {
+   "name": "Exponential backoff (structural reference)",
+   "url": "https://en.wikipedia.org/wiki/Exponential_backoff"
+  },
+  {
+   "name": "Token bucket (structural reference)",
+   "url": "https://en.wikipedia.org/wiki/Token_bucket"
+  },
+  {
+   "name": "Topological sorting (structural reference)",
+   "url": "https://en.wikipedia.org/wiki/Topological_sorting"
+  }
+ ],
+ "license": "Constructed scenarios; all tools, traces, amounts, counts and timestamps are fictional. Structural conventions follow the cited public references; no text is copied.",
+ "seed": 20261216,
+ "error_kinds": {
+  "missed_rule": 36,
+  "off_by_one": 36,
+  "wrong_decision": 36,
+  "wrong_entity": 36,
+  "wrong_value": 36
+ }
+}

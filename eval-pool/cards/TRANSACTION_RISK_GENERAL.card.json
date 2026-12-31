@@ -1,0 +1,24 @@
+{
+ "intent": "TRANSACTION_RISK_GENERAL",
+ "rows": 180,
+ "grounding": "constructed",
+ "describe": "Payment-authorisation risk questions on constructed transaction snapshots: score a card purchase under a stated additive policy, estimate its chargeback probability under a stated multiplicative model, break out a factor's contribution, re-score a counterfactual, compare two transactions and measure the distance to the decline threshold. Each prompt quotes the snapshot and the policy.",
+ "truth_derivation": "Every truth is computed by gen.py from the cached constructed snapshot with Decimal arithmetic: the additive risk score (category base plus amount, velocity, chargeback-history and flag points, capped at 100), the multiplicative chargeback probability rounded to two decimals, each factor's point contribution, counterfactual re-scores, pairwise margins and distances to the decline threshold. The full dated transaction snapshot and the scoring policy are quoted in each prompt.",
+ "sources": [
+  {
+   "name": "Merchant category code (structural reference for MCC grouping)",
+   "url": "https://en.wikipedia.org/wiki/Merchant_category_code"
+  }
+ ],
+ "license": "Constructed scenarios; merchant category grouping follows the public MCC convention. All merchants, amounts, counts, rates and dates are fictional.",
+ "seed": 20261216,
+ "error_kinds": {
+  "arithmetic": 57,
+  "missed_factor": 28,
+  "scale": 10,
+  "unsupported": 10,
+  "wrong_band": 43,
+  "wrong_entity": 25,
+  "wrong_window": 7
+ }
+}

@@ -1,0 +1,2490 @@
+[
+ {
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "slug": "pubmed-paper-search",
+  "route": "pubmed",
+  "sha256": "299dbaf31f9c413959c6bd0d15b8da6eee38cf827d93a600dcc3a0604cea73ea",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ACADEMIC_SEARCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "slug": "arxiv-preprint-search",
+  "route": "arxiv",
+  "sha256": "1c6dec53939e5331420a7c092d62e30fa5f8192b9885b7f6625e3142cc2d6b28",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ACADEMIC_SEARCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "RESEARCH_QUERY_GENERAL",
+  "slug": "clinical-trials-research",
+  "route": "trials",
+  "sha256": "14214d9de545c513663ec5fcef68fc73b3b7dcb38ce00cb5612984d7d5078652",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "RESEARCH_QUERY_GENERAL"
+  ]
+ },
+ {
+  "intent": "RESEARCH_QUERY_GENERAL",
+  "slug": "fda-drug-research",
+  "route": "fda",
+  "sha256": "73ff11fbb183d4bea210508c7fc0618321db2786493dade1e8df7d060ec31a68",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "RESEARCH_QUERY_GENERAL"
+  ]
+ },
+ {
+  "intent": "FACT_CHECK_GENERAL",
+  "slug": "wikipedia-fact-check",
+  "route": "factcheck-wiki",
+  "sha256": "bdbab692a921d9222c81e673561050ca73ec7b33798fc0518e9018346966b102",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FACT_CHECK_GENERAL"
+  ]
+ },
+ {
+  "intent": "FACT_CHECK_GENERAL",
+  "slug": "pubmed-fact-check",
+  "route": "factcheck-pubmed",
+  "sha256": "a8e9ae909a7218ea4b8ad7a729c6857fd16a709fe496c0aec8589b0d49501eda",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FACT_CHECK_GENERAL"
+  ]
+ },
+ {
+  "intent": "QUESTION_ANSWERING_GENERAL",
+  "slug": "wikipedia-question-answering",
+  "route": "qa-wiki",
+  "sha256": "85067057f1b2cada9985252d657ecb0b8ad648a9b3ac65c4801afa131014bb7a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "QUESTION_ANSWERING_GENERAL"
+  ]
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+  "slug": "european-company-registers",
+  "route": "registry",
+  "sha256": "256ec2190e74293cf020e7999a0fca8f87f6bb2b62ed6e0266f5cb8abc1960fe",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CORPORATE_REGISTRY_LOOKUP_GENERAL"
+  ]
+ },
+ {
+  "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+  "slug": "wikidata-company-profile",
+  "route": "company",
+  "sha256": "e37384140eb332d9e831a88612bac255c14ef783656223513a92bf240f903348",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "B2B_IDENTITY_ENRICHMENT_GENERAL"
+  ]
+ },
+ {
+  "intent": "NEWS_SEARCH_GENERAL",
+  "slug": "google-news-headlines",
+  "route": "news",
+  "sha256": "34ee26af7421640fb596923d946a3b60220509afd63c748b08bcb856bb9498a4",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "NEWS_SEARCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "RESEARCH_QUERY_GENERAL",
+  "slug": "who-health-statistics-research",
+  "route": "who",
+  "sha256": "06461101e3fa32babd29c305b98ea134e50890f09077f759630cbd93efd463e7",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "RESEARCH_QUERY_GENERAL"
+  ]
+ },
+ {
+  "intent": "CODE_REVIEW_GENERAL",
+  "slug": "code-review-static-scan",
+  "route": "review",
+  "sha256": "71294224e9c28a48f547ca891b3104e4550313bd7167801dea101d42471a76be",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CODE_REVIEW_GENERAL"
+  ]
+ },
+ {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "slug": "official-sanctions-screen",
+  "route": "screen",
+  "sha256": "cc9d9e215742e5bd620aec632c8db2ed06e53cfa59cb46e186b18ec1fd327897",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SANCTIONS_SCREENING_MATCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "slug": "official-sanctions-check",
+  "route": "compact",
+  "sha256": "34b299ab2f41df22b7f3b509c810fc741b9151a1f05596d421f71705cb162bea",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SANCTIONS_SCREENING_MATCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+  "slug": "edgar-filing-monitor",
+  "route": "filing",
+  "sha256": "0423f5f728b031fefd98ea1e38e7508d370e2cb634859bd26e8c52c69b937260",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "REGULATORY_FILING_MONITOR_GENERAL"
+  ]
+ },
+ {
+  "intent": "WEB_SEARCH_GENERAL",
+  "slug": "live-web-grounding",
+  "route": "web",
+  "sha256": "1b2b7983c58a4e8bb8fc66ab8036d25a5e94c35cc49ec6dc0c1c83a7eedd0733",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "WEB_SEARCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "RESEARCH_SYNTHESIS_GENERAL",
+  "slug": "multisource-research-synthesis",
+  "route": "synthesis",
+  "sha256": "788419b5ba2cbd776b3e3d36a1613115368817c76547eeba9c7b43f5fbfa234f",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "RESEARCH_SYNTHESIS_GENERAL"
+  ]
+ },
+ {
+  "intent": "VENDOR_VERIFY_GENERAL",
+  "slug": "vendor-onboarding-verifier",
+  "route": "vendor",
+  "sha256": "484343979481f3c02f105e82153da58364f086842daee657eb632ca43e1a8441",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "VENDOR_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "DOCUMENT_AUTHENTICITY_GENERAL",
+  "slug": "document-integrity-verifier",
+  "route": "docauth",
+  "sha256": "ba0e6ce87ca153d9e481459341ab64189abb7592a952191409d8bec3ae9de544",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "DOCUMENT_AUTHENTICITY_GENERAL"
+  ]
+ },
+ {
+  "intent": "LIVE_PORT_CONGESTION_GENERAL",
+  "slug": "portwatch-congestion-live",
+  "route": "port",
+  "sha256": "c7686052109ad774a679c4d36d6202a610bd4bfb2182042ba4a3e9ef06bfd684",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "LIVE_PORT_CONGESTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "GRID_POWER_PRICE_GENERAL",
+  "slug": "grid-lmp-power-price",
+  "route": "grid",
+  "sha256": "df30503e71237d64007ccd10981338ab57cd22b0567aafdf549dc3b036c5b4a7",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "GRID_POWER_PRICE_GENERAL"
+  ]
+ },
+ {
+  "intent": "LIVE_SHELF_PRICE_GENERAL",
+  "slug": "retail-shelf-price-check",
+  "route": "shelf",
+  "sha256": "26346f424afdf891630bf9a87c6507a06d37de42563354ed4a1a687bbcd364bd",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "LIVE_SHELF_PRICE_GENERAL"
+  ]
+ },
+ {
+  "intent": "SKU_IN_STOCK_GENERAL",
+  "slug": "sku-availability-check",
+  "route": "sku",
+  "sha256": "5f75b88f9237c406ebdaad50ba9ab1dfa0752b7547c8c1a1a61ff5b3fe4b9964",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SKU_IN_STOCK_GENERAL"
+  ]
+ },
+ {
+  "intent": "PACKAGE_STATUS_GENERAL",
+  "slug": "parcel-tracking-verifier",
+  "route": "parcel",
+  "sha256": "bfb47dd786455e47b69878e0d70a36287fcce64a124efc304421a096320f4c08",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "PACKAGE_STATUS_GENERAL"
+  ]
+ },
+ {
+  "intent": "SHIP_RATE_ETA_GENERAL",
+  "slug": "freight-rate-eta-quote",
+  "route": "freight",
+  "sha256": "0e5580d9d7cd4295cf159b4b9de42339ced0000c6387a72ebdd5108a18114099",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SHIP_RATE_ETA_GENERAL"
+  ]
+ },
+ {
+  "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+  "slug": "delivery-window-verifier",
+  "route": "delivery",
+  "sha256": "761e1a95652fb6bdeacaf87c7e22432d933920d60fd629bd10c734305ab7dc9a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "DELIVERY_WINDOW_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "SLA_COMPLIANCE_GENERAL",
+  "slug": "sla-uptime-auditor",
+  "route": "sla",
+  "sha256": "b5db76e32e615e093c05fb8c52c0dd8255f1b1aafa2d4dd09b1bf3c24bca7f31",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SLA_COMPLIANCE_GENERAL"
+  ]
+ },
+ {
+  "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+  "slug": "contract-obligation-auditor",
+  "route": "contract",
+  "sha256": "5fecbc846eacaad6f3ca4a8706511644d8d66786b4b3dd5cca965ef1bc4c50e6",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CONTRACT_OBLIGATION_AUDIT_GENERAL"
+  ]
+ },
+ {
+  "intent": "PURCHASE_ORDER_VERIFY_GENERAL",
+  "slug": "po-budget-verifier",
+  "route": "po",
+  "sha256": "294e88ccfc69996bfe657ce5dec0c5c39dbe85546fbfaf12d529282b5ae31a91",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "PURCHASE_ORDER_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "INVOICE_LEDGER_RECONCILE_GENERAL",
+  "slug": "three-way-invoice-reconciler",
+  "route": "reconcile",
+  "sha256": "a5685df0654dea396120c1fe882de9d1ece60fb83db5c466b8279b709be864f5",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "INVOICE_LEDGER_RECONCILE_GENERAL"
+  ]
+ },
+ {
+  "intent": "WAREHOUSE_INVENTORY_GENERAL",
+  "slug": "warehouse-bin-auditor",
+  "route": "warehouse",
+  "sha256": "b76703cf505eb66227419326ce254f8d35e90495a646c5421edc1e97fe164e45",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "WAREHOUSE_INVENTORY_GENERAL"
+  ]
+ },
+ {
+  "intent": "CODE_PATCH_VERIFY_GENERAL",
+  "slug": "patch-diff-verifier",
+  "route": "patch",
+  "sha256": "282ce38234733891a078e3d73de430741e814ea8b1fe314b6fe8258069fec164",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CODE_PATCH_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+  "slug": "telemetry-anomaly-verifier",
+  "route": "telemetry",
+  "sha256": "2b7b2ea1c1714a8e20a3ee7b9e209ac1e4c0de8d3dbe626dc7708f12e2c91ca6",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SENSOR_TELEMETRY_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "ENTITY_EXTRACTION_GENERAL",
+  "slug": "structured-entity-extractor",
+  "route": "entities",
+  "sha256": "23bc26f84c90145a596df203f5a56e8d450a5130d36a2fc03de065c36897e567",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ENTITY_EXTRACTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "TEXT_SUMMARIZATION_GENERAL",
+  "slug": "concise-doc-summarizer",
+  "route": "summarize",
+  "sha256": "ff1c3cf704deb6afdaccd04eb112a4db21e51d3298df932e8355ca33d0cd2702",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TEXT_SUMMARIZATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "CODE_GENERATION_GENERAL",
+  "slug": "verified-code-generator",
+  "route": "codegen",
+  "sha256": "3783d19b83f9186bbff383dd2f041ef870b08fdde5be3df92b73633f366a806d",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CODE_GENERATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "slug": "0-official-sanctions-check",
+  "route": "maritime-wallet-audit",
+  "sha256": "98aefb74086fbfa8ba934c63ae11b8e6f942516a6819c43cb3468a357f17f759",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SANCTIONS_SCREENING_MATCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "DEEPFAKE_DETECTION_GENERAL",
+  "slug": "deepfake-media-forensics",
+  "route": "deepfake",
+  "sha256": "bbed1bf31f789e84eaddcac4009871241f1039bc0f37bab1046fa3553ec455b8",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "DEEPFAKE_DETECTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "HOTEL_AVAILABILITY_GENERAL",
+  "slug": "hotel-live-availability",
+  "route": "hotel",
+  "sha256": "7ccd97527c8f0c9bbda900605bec9dc0de3661ee676143f95e9aed022e33b09f",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "HOTEL_AVAILABILITY_GENERAL"
+  ]
+ },
+ {
+  "intent": "IMAGE_VERIFICATION_GENERAL",
+  "slug": "image-provenance-verifier",
+  "route": "imgverify",
+  "sha256": "ac58e7e2914dbd4e0c619bf0fc56055b064794c7f5efde573c88fad34abda512",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "IMAGE_VERIFICATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "LANGUAGE_TRANSLATION_GENERAL",
+  "slug": "neural-fidelity-translator",
+  "route": "translate",
+  "sha256": "74281fd14724c7100112cdff65c1c55d2482324f5edd0d3454223e00d80b5471",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "LANGUAGE_TRANSLATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "SMART_CONTRACT_AUDIT_GENERAL",
+  "slug": "solidity-contract-auditor",
+  "route": "scaudit",
+  "sha256": "ca3eb8c3d5097ff1946e5705a13dbb227fec953b2c1ac2b2141b01c2907b3c07",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SMART_CONTRACT_AUDIT_GENERAL"
+  ]
+ },
+ {
+  "intent": "CARRIER_SERVICEABILITY_GENERAL",
+  "slug": "carrier-lane-serviceability",
+  "route": "carrier",
+  "sha256": "4fdcd43c5f21590bfa7bb4ff3bb055a688cb60589e31b3d16ce6ccf5eb2eb8dc",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CARRIER_SERVICEABILITY_GENERAL"
+  ]
+ },
+ {
+  "intent": "SHIPMENT_DELAY_RISK_GENERAL",
+  "slug": "shipment-delay-risk-monitor",
+  "route": "delayrisk",
+  "sha256": "b7e6d7987e653af9e02d0c7cd469bd213d1137efc9c91f572910f2308ed86f15",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SHIPMENT_DELAY_RISK_GENERAL"
+  ]
+ },
+ {
+  "intent": "CONTENT_EXTRACTION_GENERAL",
+  "slug": "structured-content-extractor",
+  "route": "extract",
+  "sha256": "9d99a96b145c1fc116e1d74327e0964bad966afd5453bf24175c2bfd3aee1367",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CONTENT_EXTRACTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+  "slug": "0-macro-economic-indicator",
+  "route": "macro",
+  "sha256": "446daeed93a6e2bf4d500fcd274726393d379613da5e5b6dbd2da30ba02fd946",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "MACRO_ECONOMIC_INDICATOR_GENERAL"
+  ]
+ },
+ {
+  "intent": "INVOICE_LEDGER_RECONCILE_GENERAL",
+  "slug": "0-three-way-invoice-reconciler",
+  "route": "subledger-reconcile",
+  "sha256": "16059fb461e046d2bdbd30b4c02fc293d01be87acb3793f928ade3878fa7c1f0",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "INVOICE_LEDGER_RECONCILE_GENERAL"
+  ]
+ },
+ {
+  "intent": "CLOUD_RESOURCE_USAGE_GENERAL",
+  "slug": "cloud-telemetry-cost-auditor",
+  "route": "cloud",
+  "sha256": "512d17d6b0f1c8a888ccc53f9c873ee7e9833836fc8bf210cb407ae6271d0671",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CLOUD_RESOURCE_USAGE_GENERAL"
+  ]
+ },
+ {
+  "intent": "CREDIT_SCORE_VERIFY_GENERAL",
+  "slug": "credit-profile-risk-verifier",
+  "route": "credit",
+  "sha256": "07b4036cea1e15d00587bda2d379b91e9b76dc573314d74dd1f7e6301c3a5a60",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CREDIT_SCORE_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "API_HEALTH_CHECK_GENERAL",
+  "slug": "live-api-health-verifier",
+  "route": "apihealth",
+  "sha256": "8c8f16b417b45632acfa7c14fff8b679d2db73e52efa748fea802e9cb8813167",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "API_HEALTH_CHECK_GENERAL"
+  ]
+ },
+ {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "slug": "0-multichain-wallet-balance",
+  "route": "walletbal",
+  "sha256": "b684d70fb66e0efb23fbd08016400f2bdc289f61ede281105c2c898586f91c30",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "WALLET_BALANCE_CHECK_GENERAL"
+  ]
+ },
+ {
+  "intent": "CVE_LOOKUP_CVSS",
+  "slug": "0-nvd-cna-cvss-lookup",
+  "route": "cvecvss",
+  "sha256": "e3473f32003d4bb029315cde729e784304df28f87fa4bd1fb37b23bf00b7f058",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CVE_LOOKUP_CVSS"
+  ]
+ },
+ {
+  "intent": "DNS_RECORD_LOOKUP_GENERAL",
+  "slug": "0-dns-doh-resolver",
+  "route": "dnsdoh",
+  "sha256": "e8b5c7ea9ac1a0620d2015718fe87f00832032b8458961a70a4e72feb2cd8d37",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "DNS_RECORD_LOOKUP_GENERAL"
+  ]
+ },
+ {
+  "intent": "SECURITY_REVIEW_GENERAL",
+  "slug": "0-appsec-osv-reviewer",
+  "route": "secreview",
+  "sha256": "8a27d09cc920731d6f3cf484a3038322d1d0a29b22eab61b0343ccc6e00baaf7",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SECURITY_REVIEW_GENERAL"
+  ]
+ },
+ {
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "slug": "0-multichain-tx-inspector",
+  "route": "txlookup",
+  "sha256": "25d24ba04275733952cee55877a7c1cff5ca3603b693ebb9b78f15c84a0f7d71",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ONCHAIN_TX_LOOKUP_GENERAL"
+  ]
+ },
+ {
+  "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+  "slug": "0-token-holders-counter",
+  "route": "holders",
+  "sha256": "4a6bb0a3284c9013f77dc2eae77812aa1d4a387e058308d02576352f27903214",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TOKEN_HOLDER_COUNT_GENERAL"
+  ]
+ },
+ {
+  "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+  "slug": "0-erc20-supply-verifier",
+  "route": "tokensupply",
+  "sha256": "e5599cbcf59b8c50f1afb76e44e20c6726e1a1c737ce4995ad0caff6d89da62e",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "URL_SCAN_VERDICT",
+  "slug": "0-phish-threat-urlscan",
+  "route": "urlscan",
+  "sha256": "171a307f05047f2a632f5e4c6823fbd38fdd6869e92b37ec1cef49ec3a433e21",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "URL_SCAN_VERDICT"
+  ]
+ },
+ {
+  "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+  "slug": "0-archive-onchain-metric",
+  "route": "onchainmetric",
+  "sha256": "bd9f21f98da52d4b587d1e2aa259c617cf4dddd4058f5497b6d11377b557119a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ONCHAIN_METRIC_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "FINANCIAL_DATA_GENERAL",
+  "slug": "0-marketcap-financial-data",
+  "route": "findata",
+  "sha256": "e01fbb47e1111a3cf8810d41454d237261ded37269496d17b350b573d72f77e8",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FINANCIAL_DATA_GENERAL"
+  ]
+ },
+ {
+  "intent": "TEXT_CLASSIFICATION_GENERAL",
+  "slug": "0-zero-shot-text-classifier",
+  "route": "classify",
+  "sha256": "18fbbbe13fec751e9b4b3fabd1f2bba010c619b1cffaf8dfe082cdb4dd93a18a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TEXT_CLASSIFICATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "RETURN_POLICY_VERIFY_GENERAL",
+  "slug": "0-retail-return-policy",
+  "route": "returnpol",
+  "sha256": "c8107b5eff59860b61744a7a13e61c345fd7ab1dcbd3137b2270f8e4e0a1ca5a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "RETURN_POLICY_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "WASH_TRADING_DETECTION_GENERAL",
+  "slug": "0-wash-trade-forensics",
+  "route": "washtrade",
+  "sha256": "7f5c95d3812571515afe8919edeead23b6c563387a2fc17a1409db9246a44aaa",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "WASH_TRADING_DETECTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+  "slug": "0-por-reserve-attestor",
+  "route": "reserves",
+  "sha256": "9d0cf7cee7650b041e1b408e8076fa1fc855e4b2e006bd886bf1b5e14d958971",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ASSET_RESERVE_ATTESTATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "TVL_LOOKUP_GENERAL",
+  "slug": "0-defillama-tvl-oracle",
+  "route": "tvl",
+  "sha256": "80685207e14893077d09d783f59f71667879fff6f8dde04c7b3aa07fda084d8d",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TVL_LOOKUP_GENERAL"
+  ]
+ },
+ {
+  "intent": "AI_TEXT_DETECTION_GENERAL",
+  "slug": "0-stylometric-ai-detector",
+  "route": "aidetect",
+  "sha256": "b34adb27cd7a0eb9f6130f96b997ea4203db6f8af57a06a2233e46e129835ddf",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "AI_TEXT_DETECTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "CRYPTO_PRICE_USD",
+  "slug": "0-crypto-spot-usd",
+  "route": "cryptoprice",
+  "sha256": "df242099c314e51f78cbf6b9458beaf6d8960128c40b544ab7378988754f7e85",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CRYPTO_PRICE_USD"
+  ]
+ },
+ {
+  "intent": "STOCK_PRICE_US_EQUITY",
+  "slug": "0-us-equity-quote",
+  "route": "stockprice",
+  "sha256": "18ba002dbb0db911dccc60ee4d00c52154ced291f29ce0fccb0bdca97e4b22e7",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "STOCK_PRICE_US_EQUITY"
+  ]
+ },
+ {
+  "intent": "FX_NOW_CAD",
+  "slug": "0-fx-cad-spot",
+  "route": "fxcad",
+  "sha256": "9bbd6747e44a2aa0b569da6720e158368942132cfda829e2b37ac7fd1eda19bc",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FX_NOW_CAD"
+  ]
+ },
+ {
+  "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+  "slug": "0-dex-liquidity-depth",
+  "route": "liqdepth",
+  "sha256": "c4469fe7296d3434175c7ee6daa193242997b5d3c5d37079c28d4d438c8eb495",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "LIQUIDITY_DEPTH_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "VESSEL_TELEMETRY_VERIFY_GENERAL",
+  "slug": "0-ais-vessel-telemetry",
+  "route": "vessel",
+  "sha256": "274f86f5b40dbe42b1c6b6eb673d1540cd88e0cd81c64abcd7d3bf38eac41d88",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "VESSEL_TELEMETRY_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "MINING_HASHPRICE_VERIFY_GENERAL",
+  "slug": "0-btc-hashprice-oracle",
+  "route": "hashprice",
+  "sha256": "eb8424b58f0e62db9a708a699a3d339cc8987146af5de3af2afb23c81fb134af",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "MINING_HASHPRICE_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "EVENT_OUTCOME_RESOLUTION_GENERAL",
+  "slug": "0-event-outcome-resolver",
+  "route": "eventoutcome",
+  "sha256": "ce92ca3e5f087a5dc6e7e252fb3210f6cf5dbf742576ef2d9c9efc27b9532714",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "EVENT_OUTCOME_RESOLUTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "WEATHER_FORECAST_GENERAL",
+  "slug": "0-openmeteo-forecast",
+  "route": "forecast",
+  "sha256": "d46fc2820dafb8c0e63d13878333b6b6c0debeb766eda5d2ebc8dd1341d8694f",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "WEATHER_FORECAST_GENERAL"
+  ]
+ },
+ {
+  "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+  "slug": "0-era5-weather-verify",
+  "route": "wxverify",
+  "sha256": "6db5278759d6329bd15c3ff043abc6b7ecf2c9a80dcd0d312137ea3f50b7a383",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "WEATHER_FORECAST_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "IP_GEOLOCATION_GENERAL",
+  "slug": "0-ip-geo-asn-locator",
+  "route": "ipgeo",
+  "sha256": "7be98473f7e1db3aa926c0b2b6e7324310c23ea9f011d5321c2ad1d734498baf",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "IP_GEOLOCATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "slug": "0-cve-epss-kev-triage",
+  "route": "vulntriage",
+  "sha256": "6a0115bf50aa3f77bb4660cceabd4721d33be31737408673c0adc15fc44d686a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "VULNERABILITY_TRIAGE_GENERAL"
+  ]
+ },
+ {
+  "intent": "URL_SAFE_GENERAL",
+  "slug": "0-threatfeed-url-safe",
+  "route": "urlsafe",
+  "sha256": "0b837725076e0532066d8363e59c1732e76bb82dea0b86d83e8b596b6c70b9fa",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "URL_SAFE_GENERAL"
+  ]
+ },
+ {
+  "intent": "THREAT_INTELLIGENCE_INDICATOR",
+  "slug": "0-ioc-threat-intel",
+  "route": "threatioc",
+  "sha256": "ac7131ddc89459c82e9e7841bbd265dae8c91348a758dcadceae1f9f4698b5f3",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "THREAT_INTELLIGENCE_INDICATOR"
+  ]
+ },
+ {
+  "intent": "MALWARE_DETECTION_HASH",
+  "slug": "0-malware-hash-scanner",
+  "route": "malwarehash",
+  "sha256": "78134ef200259315e513f518dc298b0aa54de09f8b362511a9b9d69187f43762",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "MALWARE_DETECTION_HASH"
+  ]
+ },
+ {
+  "intent": "SENTIMENT_ANALYSIS_GENERAL",
+  "slug": "0-calibrated-sentiment",
+  "route": "sentiment",
+  "sha256": "bc7e760449ca8377044603de60d0c842674c1cd1f7b2928eb6bbfcbacad61478",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SENTIMENT_ANALYSIS_GENERAL"
+  ]
+ },
+ {
+  "intent": "CRYPTO_YIELD_RATE_GENERAL",
+  "slug": "0-defillama-yield-bps",
+  "route": "yieldrate",
+  "sha256": "365cbd057383986113b3c6f6ac09cdc5fc7ea7e6b7bfc164c8efdaa1b703f4da",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CRYPTO_YIELD_RATE_GENERAL"
+  ]
+ },
+ {
+  "intent": "EMAIL_SECURITY_GENERAL",
+  "slug": "0-email-spf-dmarc-doh",
+  "route": "emailsec",
+  "sha256": "20a4fac84b0ecb87fdee842c2e3909678c1c4d48c3663e8f9693b16f5ba7d1ce",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "EMAIL_SECURITY_GENERAL"
+  ]
+ },
+ {
+  "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+  "slug": "0-dex-swap-quoter",
+  "route": "swaproute",
+  "sha256": "908128cc0cd5bd8b6023ab41346d12c98bfde7c142974cf16deddf34b21cdc98",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "OPTIMAL_EXECUTION_ROUTE_GENERAL"
+  ],
+  "bytes": 2984
+ },
+ {
+  "intent": "ROUTE_ETA_GENERAL",
+  "slug": "asuraproof-route-eta",
+  "route": "route-eta",
+  "sha256": "452e05a844fa002108ae09c1b0f8d9c7accedaec9e5cd9ab3226aa9711f583a6",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ROUTE_ETA_GENERAL"
+  ]
+ },
+ {
+  "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+  "slug": "asuraproof-beacon-validator",
+  "route": "beacon-validator",
+  "sha256": "ee09c56fcd45a18f9c1da79ef9d668cea3ab046a44ee27120e56cc1b982201a7",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "VALIDATOR_PERFORMANCE_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "DATACENTER_TELEMETRY_VERIFY_GENERAL",
+  "slug": "asuraproof-datacenter-power",
+  "route": "datacenter-power",
+  "sha256": "c5952223d5626d57b0149d50084e55b4b82178a44c4a264735df83d0c30dac3f",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "DATACENTER_TELEMETRY_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "SERVER_UPTIME_MONITOR_GENERAL",
+  "slug": "asuraproof-uptime-probe",
+  "route": "uptime-probe",
+  "sha256": "0f651fcd1a08d7ad3431d53516001a1072fb5df9cf7d1c332714a979471c022d",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SERVER_UPTIME_MONITOR_GENERAL"
+  ]
+ },
+ {
+  "intent": "AIR_QUALITY_INDEX_GENERAL",
+  "slug": "asuraproof-air-quality",
+  "route": "air-quality",
+  "sha256": "8e19539730287a537037c10ed4bd424883c64ed132f0f8578d3893e1c9e6f279",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "AIR_QUALITY_INDEX_GENERAL"
+  ]
+ },
+ {
+  "intent": "CROSS_CHAIN_STATE_VERIFY_GENERAL",
+  "slug": "asuraproof-crosschain-state",
+  "route": "crosschain-state",
+  "sha256": "83b58ca93b0173196ec10192f719fa419d46fc6dc9ae56d34f0e93caa95edb7d",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CROSS_CHAIN_STATE_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+  "slug": "asuraproof-crypto-transfer",
+  "route": "crypto-transfer",
+  "sha256": "d2430c8e6e1fccbe6346eb1c4470ced2410157b1f0b03063f995d1b0373e2b4d",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CRYPTO_TRANSFER_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "TRANSACTION_RISK_GENERAL",
+  "slug": "asuraproof-tx-risk",
+  "route": "tx-risk",
+  "sha256": "1cdbda3a61bd1fc9d8d0cbd46a0ba7c66801b9117f0291a6a448ec3aae46459e",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TRANSACTION_RISK_GENERAL"
+  ]
+ },
+ {
+  "intent": "FRAUD_DETECTION_GENERAL",
+  "slug": "asuraproof-fraud-detector",
+  "route": "fraud-detector",
+  "sha256": "2613e946c65b3f2cc2109e4c44c25af9b0770f97e8854610c2f71a467d13449d",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FRAUD_DETECTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "REGRESSION_VERIFY_GENERAL",
+  "slug": "asuraproof-regression-check",
+  "route": "regression-check",
+  "sha256": "5738d287b82e9bef273947ef373d11813e367e0d37338153f15a3a69543933f3",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "REGRESSION_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "GAME_RESULT_GENERAL",
+  "slug": "asuraproof-game-result",
+  "route": "game-result",
+  "sha256": "42de82bbf7a29f98f3a7c1d869014c993c55636d94c99595d30640ebf941b14a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "GAME_RESULT_GENERAL"
+  ]
+ },
+ {
+  "intent": "SPORTS_SCORE_GENERAL",
+  "slug": "asuraproof-sports-score",
+  "route": "sports-score",
+  "sha256": "4e1563d21c6e5a7ff87d748ab08a55951fd20c32127ac7c18983dc84f6f6f783",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SPORTS_SCORE_GENERAL"
+  ]
+ },
+ {
+  "intent": "NEWS_HEADLINES_GENERAL",
+  "slug": "asuraproof-news-headlines",
+  "route": "news-headlines",
+  "sha256": "85c36eb87c7624e494c72240504fee2adff267154db400a688fbb29476269c0c",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "NEWS_HEADLINES_GENERAL"
+  ]
+ },
+ {
+  "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+  "slug": "asuraproof-product-auth",
+  "route": "product-auth",
+  "sha256": "454802f3774b3cbef8d70eeb7ade7cab806059b36df8761593662be6b348702e",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "PRODUCT_AUTHENTICITY_GENERAL"
+  ]
+ },
+ {
+  "intent": "FARE_RULE_VERIFY_GENERAL",
+  "slug": "asuraproof-fare-rules",
+  "route": "fare-rules",
+  "sha256": "473f9d90d92a8ca0d6cec50ee0884f14703724180e01a9d5f6ceb93e603256fc",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FARE_RULE_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "COMMERCE_PURCHASE_VERIFY_GENERAL",
+  "slug": "asuraproof-commerce-order",
+  "route": "commerce-order",
+  "sha256": "0eb52a72a8d79f3c517c6d1e2e0af408882c7cf714b5dbe2f143c45170e663c6",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "COMMERCE_PURCHASE_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "TRAVEL_TRANSIT_LOCK_GENERAL",
+  "slug": "asuraproof-transit-lock",
+  "route": "transit-lock",
+  "sha256": "2688b155bf18f94d7edca0e880883c034d955f1aeb32b3287cb7d18880ecc09c",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TRAVEL_TRANSIT_LOCK_GENERAL"
+  ]
+ },
+ {
+  "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+  "slug": "asuraproof-bot-detector",
+  "route": "bot-detector",
+  "sha256": "8fd908c45382f4a0d7873833a4f7ddee977f54369d8410feab3c4c1ae1b829b1",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SOCIAL_BOT_DETECTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "TEXT_AUTHENTICITY_CHECK_GENERAL",
+  "slug": "asuraproof-text-auth",
+  "route": "text-auth",
+  "sha256": "c775c89a735d849a07cb3deee56bdf9f0ca2da54bb55f5833995445d8e2df6f7",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TEXT_AUTHENTICITY_CHECK_GENERAL"
+  ]
+ },
+ {
+  "intent": "MEDIA_AUTHENTICITY_CHECK_GENERAL",
+  "slug": "asuraproof-media-auth",
+  "route": "media-auth",
+  "sha256": "6197d2f74ae234d8e4c6449af0966c5861a150dccafd8881354f34d4c4ba7649",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "MEDIA_AUTHENTICITY_CHECK_GENERAL"
+  ]
+ },
+ {
+  "intent": "CONTENT_VERIFICATION_GENERAL",
+  "slug": "asuraproof-content-verify",
+  "route": "content-verify",
+  "sha256": "bd251a8e62cd354aaa47947eaee60ce894fd383a920cb798b6a07a00ff1d8253",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CONTENT_VERIFICATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "CONTENT_MODERATION_GENERAL",
+  "slug": "asuraproof-content-mod",
+  "route": "content-mod",
+  "sha256": "4b8cafde9753611e93ec77488af7c7897f0f504da912a6523aafaa9bb82602d3",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CONTENT_MODERATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+  "slug": "asuraproof-llm-evaluator",
+  "route": "llm-evaluator",
+  "sha256": "0d59e38aebc610054c661864bea85ba8e40c562475c883c02049267a78298aed",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "LLM_OUTPUT_EVALUATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+  "slug": "asuraproof-task-quality",
+  "route": "task-quality",
+  "sha256": "6f4f9fb88d64d3ebe3d719ee1f87b6cb4ec8d42c0db485f60868eb9019cc1af9",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TASK_EXECUTION_QUALITY_GENERAL"
+  ]
+ },
+ {
+  "intent": "AGENT_TASK_GENERAL",
+  "slug": "asuraproof-agent-task",
+  "route": "agent-task",
+  "sha256": "f1c70a414762fdb8c739ba813a4740c5c6d9fc25d9e5856d8b1fc919213207b0",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "AGENT_TASK_GENERAL"
+  ]
+ },
+ {
+  "intent": "TASK_COMPLETION_GENERAL",
+  "slug": "asuraproof-task-runner",
+  "route": "task-runner",
+  "sha256": "30997542d3752340002f5debbdb42d3ac02e83db2ab02670db7ab04886c3c81e",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TASK_COMPLETION_GENERAL"
+  ]
+ },
+ {
+  "intent": "CUSTOMER_TICKET_RESOLUTION_GENERAL",
+  "slug": "asuraproof-ticket-resolver",
+  "route": "ticket-resolver",
+  "sha256": "bb8945492db291f66facfcf1e480fdd14acc85f5d66023e901cc4a6d3f17d9ed",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CUSTOMER_TICKET_RESOLUTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "TELEGRAPH_KNOWLEDGE_GENERAL",
+  "slug": "asuraproof-telegraph-docs",
+  "route": "telegraph-docs",
+  "sha256": "862513344c3cafa31a184d18bfad51b84a32cb5ab18d1f6e0ffde56b8dc7fd7e",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TELEGRAPH_KNOWLEDGE_GENERAL"
+  ]
+ },
+ {
+  "intent": "LANGUAGE_GENERATION_GENERAL",
+  "slug": "asuraproof-lang-transform",
+  "route": "lang-transform",
+  "sha256": "5cbf6ec998d2deed454a5f21eb329f52a8711cbe4e12627dc182821cdc660f69",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "LANGUAGE_GENERATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "CHAT_COMPLETION_GENERAL",
+  "slug": "asuraproof-chat-engine",
+  "route": "chat-engine",
+  "sha256": "454ca4e342723f054b2f0e34f0d1f027426b1d2a8c187f4d4474cb379cf71819",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CHAT_COMPLETION_GENERAL"
+  ]
+ },
+ {
+  "intent": "CRYPTO_PRICE_USD",
+  "slug": "asuraproof-crypto-spot",
+  "route": "crypto-spot",
+  "sha256": "02738fdf9afc6109d829e90ed858ff60f775d52ff9497d4959be57a92de37f3b",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CRYPTO_PRICE_USD"
+  ]
+ },
+ {
+  "intent": "STOCK_PRICE_US_EQUITY",
+  "slug": "asuraproof-us-equity",
+  "route": "us-equity",
+  "sha256": "6ce1ce2ef5873d72e230a84e24afa6927ca9ad6866a8a452415506a1a6a5a81b",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "STOCK_PRICE_US_EQUITY"
+  ]
+ },
+ {
+  "intent": "FX_NOW_EUR",
+  "slug": "asuraproof-fx-eur",
+  "route": "fx-eur",
+  "sha256": "ffd5b36dd93fa6aa01c4349fafd99cd077c757007c27b04e070230ebcf4b472f",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FX_NOW_EUR"
+  ]
+ },
+ {
+  "intent": "FX_NOW_CAD",
+  "slug": "asuraproof-fx-cad",
+  "route": "fx-cad",
+  "sha256": "6cb31ce1a96d6f108582e8b34433b67477e34e2ea543184d937854c6e01bbc5e",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FX_NOW_CAD"
+  ]
+ },
+ {
+  "intent": "FX_NOW_SEK",
+  "slug": "asuraproof-fx-sek",
+  "route": "fx-sek",
+  "sha256": "83ddb8a4d11f3d654ff4732628d7560553340b7820cadf7b001c9c66791fe8a6",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FX_NOW_SEK"
+  ]
+ },
+ {
+  "intent": "CURRENCY_EXCHANGE_CONVERT",
+  "slug": "asuraproof-fx-convert",
+  "route": "fx-convert",
+  "sha256": "ee74a36ef5dbc5e07a317d01f5b31aed003f95292e6c5bd4f4e8d654eb776981",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CURRENCY_EXCHANGE_CONVERT"
+  ]
+ },
+ {
+  "intent": "FINANCIAL_DATA_GENERAL",
+  "slug": "asuraproof-market-metrics",
+  "route": "market-metrics",
+  "sha256": "ec11bd8926c14bc32935a2a5e9c155b807952f5f42ef6e519c3ac264de579c22",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FINANCIAL_DATA_GENERAL"
+  ]
+ },
+ {
+  "intent": "LOAN_INTEREST_RATE_QUOTE_GENERAL",
+  "slug": "asuraproof-rate-benchmark",
+  "route": "rate-benchmark",
+  "sha256": "277e8324d6ab5d876a80d1fa6a0d7f646b3b2920d0b7d2ce98a511fd5638b909",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "LOAN_INTEREST_RATE_QUOTE_GENERAL"
+  ]
+ },
+ {
+  "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+  "slug": "asuraproof-macro-stat",
+  "route": "macro-stat",
+  "sha256": "c474742f128c3798962416213461eb990289542867af546a983516140d2fcb47",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "MACRO_ECONOMIC_INDICATOR_GENERAL"
+  ]
+ },
+ {
+  "intent": "CRYPTO_YIELD_RATE_GENERAL",
+  "slug": "asuraproof-defi-yield",
+  "route": "defi-yield",
+  "sha256": "ea916545b27c9d3bf729b7e618e55ba0ccbe4841fa2d8265d941eb16d1477b7a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CRYPTO_YIELD_RATE_GENERAL"
+  ]
+ },
+ {
+  "intent": "CREDIT_SCORE_VERIFY_GENERAL",
+  "slug": "asuraproof-credit-bureau",
+  "route": "credit-bureau",
+  "sha256": "b9d1a6a1cff11bfec088fb40c0e3d6aa371e8135a5903cf58f371000f8bf1ef6",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CREDIT_SCORE_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "PAYMENT_METHOD_VERIFY_GENERAL",
+  "slug": "asuraproof-bin-iin-check",
+  "route": "bin-iin-check",
+  "sha256": "80730e7943044e4f240990a54875983624f8c0346c883dc21e4080480acb1ccc",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "PAYMENT_METHOD_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "EVENT_OUTCOME_RESOLUTION_GENERAL",
+  "slug": "asuraproof-market-resolver",
+  "route": "market-resolver",
+  "sha256": "7b96fa6d893c6987bdd6a3487356ff5410f26ec901ecf53a4729ebd3af1752cb",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "EVENT_OUTCOME_RESOLUTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "GAS_PRICE_GENERAL",
+  "slug": "asuraproof-chain-gas",
+  "route": "chain-gas",
+  "sha256": "88a7f06626087f4d304045c3d051a6ccd6f03b57e6af0b8ea465cc99a9de9334",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "GAS_PRICE_GENERAL"
+  ]
+ },
+ {
+  "intent": "WALLET_BALANCE_CHECK_GENERAL",
+  "slug": "asuraproof-wallet-holdings",
+  "route": "wallet-holdings",
+  "sha256": "fb73afc4c4d6f23260d20ab3fb03f810d223c485e121e915e707d2bbb21be3a3",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "WALLET_BALANCE_CHECK_GENERAL"
+  ]
+ },
+ {
+  "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+  "slug": "asuraproof-tx-receipt",
+  "route": "tx-receipt",
+  "sha256": "8b8295b7791f0d05540fd57b4d6248656c95ac6b2c6c729a4713dbfdb373e931",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ONCHAIN_TX_LOOKUP_GENERAL"
+  ]
+ },
+ {
+  "intent": "ONCHAIN_METRIC_VERIFY_GENERAL",
+  "slug": "asuraproof-archive-metric",
+  "route": "archive-metric",
+  "sha256": "7f043208cf5442290475941bf7539a5692c149c47d02f0ad083a37515d4f9697",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ONCHAIN_METRIC_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+  "slug": "asuraproof-holder-census",
+  "route": "holder-census",
+  "sha256": "89552c2edc404db4bd33a064a4c4d716b849239acbc676eab1fc8b74aed490b2",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TOKEN_HOLDER_COUNT_GENERAL"
+  ]
+ },
+ {
+  "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+  "slug": "asuraproof-token-supply",
+  "route": "token-supply",
+  "sha256": "9aab123ff51190dbd93104955fc8fd52a9491adc2e3dfd57983143a87d58def5",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "TVL_LOOKUP_GENERAL",
+  "slug": "asuraproof-protocol-tvl",
+  "route": "protocol-tvl",
+  "sha256": "211c3a10dae988ae7808358177de855ed40fec08241702d8234334fa4a9c57e7",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TVL_LOOKUP_GENERAL"
+  ]
+ },
+ {
+  "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+  "slug": "asuraproof-pool-depth",
+  "route": "pool-depth",
+  "sha256": "a2f47212ea147edcd88481301397eb07a620f9af64c3bc7d9fe790ca87ff605d",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "LIQUIDITY_DEPTH_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+  "slug": "asuraproof-execution-router",
+  "route": "execution-router",
+  "sha256": "0f06aa2ca86f30f68bd46b1233188b2cc700499f82b671a65089aed8623cea70",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "OPTIMAL_EXECUTION_ROUTE_GENERAL"
+  ],
+  "bytes": 2808
+ },
+ {
+  "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+  "slug": "asuraproof-por-attestation",
+  "route": "por-attestation",
+  "sha256": "12fc1bfd5044736d8177f30d8582471145507ef45003bceddb8b315ca359506f",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ASSET_RESERVE_ATTESTATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "MINING_HASHPRICE_VERIFY_GENERAL",
+  "slug": "asuraproof-btc-hashprice",
+  "route": "btc-hashprice",
+  "sha256": "08d0f4fa2a44f2d4eae8607cf7837f3d89cff647871ede32d20f5386fa3418a6",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "MINING_HASHPRICE_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "WASH_TRADING_DETECTION_GENERAL",
+  "slug": "asuraproof-wash-forensics",
+  "route": "wash-forensics",
+  "sha256": "c82815692c81df07553bc4d63cf0fd823157db642b785cd8cd62ae88285c274b",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "WASH_TRADING_DETECTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "SSL_VERIFICATION_CERT",
+  "slug": "asuraproof-tls-cert",
+  "route": "tls-cert",
+  "sha256": "ad22cf0fa6f8989b23e82c02664a0f44424c9ec5a761454a80d39a16e0c8c843",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SSL_VERIFICATION_CERT"
+  ]
+ },
+ {
+  "intent": "CVE_LOOKUP_CVSS",
+  "slug": "asuraproof-cve-cvss",
+  "route": "cve-cvss",
+  "sha256": "4df328f168af87e68133e2073d737c0f8e4a9ec028639b0aa05881b1cdf757d2",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CVE_LOOKUP_CVSS"
+  ]
+ },
+ {
+  "intent": "VULNERABILITY_TRIAGE_GENERAL",
+  "slug": "asuraproof-vuln-triage",
+  "route": "vuln-triage",
+  "sha256": "217166d1f81050e4d2733a6ef4887128431ca93a17d6dee474db145131c6dea1",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "VULNERABILITY_TRIAGE_GENERAL"
+  ]
+ },
+ {
+  "intent": "URL_SCAN_VERDICT",
+  "slug": "asuraproof-url-verdict",
+  "route": "url-verdict",
+  "sha256": "7c819bb7c448dd24b320cb0b4e9f8e55d391eace168b29ba73b2c9d9855852ad",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "URL_SCAN_VERDICT"
+  ]
+ },
+ {
+  "intent": "URL_SAFE_GENERAL",
+  "slug": "asuraproof-url-reputation",
+  "route": "url-reputation",
+  "sha256": "abcbad456e3319e006c2e51a35c68d0ffe96e6cdfede15506259cdeb363ac732",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "URL_SAFE_GENERAL"
+  ]
+ },
+ {
+  "intent": "MALWARE_DETECTION_HASH",
+  "slug": "asuraproof-malware-hash",
+  "route": "malware-hash",
+  "sha256": "b63789024972eaf100aba5c7f96b56ea1b55c612bcad4fb99c8a98f3694353ea",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "MALWARE_DETECTION_HASH"
+  ]
+ },
+ {
+  "intent": "THREAT_INTELLIGENCE_INDICATOR",
+  "slug": "asuraproof-threat-ioc",
+  "route": "threat-ioc",
+  "sha256": "c3912136456d4ee31bfdd2ac3e9468b0a986ded9f407269958071773f454db09",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "THREAT_INTELLIGENCE_INDICATOR"
+  ]
+ },
+ {
+  "intent": "THREAT_IP_REPUTATION_GENERAL",
+  "slug": "asuraproof-ip-reputation",
+  "route": "ip-reputation",
+  "sha256": "7f6bb0c543e15d987032295860475a888342390ba40eefab6b2b6a79e808d962",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "THREAT_IP_REPUTATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "IP_GEOLOCATION_GENERAL",
+  "slug": "asuraproof-ip-geo",
+  "route": "ip-geo",
+  "sha256": "f17636a700494b34b53c08736dff6c220e94e746799cff9df16a61d35f09956b",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "IP_GEOLOCATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "DNS_RECORD_LOOKUP_GENERAL",
+  "slug": "asuraproof-dns-records",
+  "route": "dns-records",
+  "sha256": "be05e35f6acc6a83ef34520549cde69146a08196fa07e21466ca0f052e6538ca",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "DNS_RECORD_LOOKUP_GENERAL"
+  ]
+ },
+ {
+  "intent": "EMAIL_SECURITY_GENERAL",
+  "slug": "asuraproof-email-auth",
+  "route": "email-auth",
+  "sha256": "7fae1d5d1a2485ba6fe954d3d912b91f28fcb444e50c13b38e86b338d0604e0d",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "EMAIL_SECURITY_GENERAL"
+  ]
+ },
+ {
+  "intent": "PORT_SCAN_AUDIT_GENERAL",
+  "slug": "asuraproof-port-auditor",
+  "route": "port-auditor",
+  "sha256": "5dc8e82652e08673a2fd29cd48cf91bf69203fd6426ab6a0cd008653a50e292d",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "PORT_SCAN_AUDIT_GENERAL"
+  ]
+ },
+ {
+  "intent": "API_HEALTH_CHECK_GENERAL",
+  "slug": "asuraproof-api-health",
+  "route": "api-health",
+  "sha256": "abee2b850f0b45f070cc50061b2368b3c18142e4cafff3d265f3d8560a54099c",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "API_HEALTH_CHECK_GENERAL"
+  ]
+ },
+ {
+  "intent": "CLOUD_RESOURCE_USAGE_GENERAL",
+  "slug": "asuraproof-cloud-usage",
+  "route": "cloud-usage",
+  "sha256": "7fa320684e0688cf63d6966b9d3860a9060b135b059aaf295559f8ae0f675c55",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CLOUD_RESOURCE_USAGE_GENERAL"
+  ]
+ },
+ {
+  "intent": "FRAUD_RISK_GENERAL",
+  "slug": "asuraproof-fraud-risk",
+  "route": "fraud-risk",
+  "sha256": "4e3ecd219be7a9214e96fb8d04ec257b8cc7c126319546845ee5c91e47685806",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FRAUD_RISK_GENERAL"
+  ]
+ },
+ {
+  "intent": "WEATHER_CHECK_TEMPERATURE",
+  "slug": "asuraproof-temp-now",
+  "route": "temp-now",
+  "sha256": "e31878890cd5d5a4775104dbb74b67720c1570863bc85ec97de18062cc4965df",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "WEATHER_CHECK_TEMPERATURE"
+  ]
+ },
+ {
+  "intent": "WEATHER_FORECAST_GENERAL",
+  "slug": "asuraproof-weather-forecast",
+  "route": "weather-forecast",
+  "sha256": "efcd7b07e0b0246b2fb7c4f3b7c4cc2a1e5e3276e4b1b5f871b0751550228dc4",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "WEATHER_FORECAST_GENERAL"
+  ]
+ },
+ {
+  "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+  "slug": "asuraproof-weather-verify",
+  "route": "weather-verify",
+  "sha256": "1fb2926b867ae0fbe68f1c88039c799a83fa3b69b6f3c833d5d63b4454bf6fc4",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "WEATHER_FORECAST_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "STORM_ALERT_GENERAL",
+  "slug": "asuraproof-storm-watch",
+  "route": "storm-watch",
+  "sha256": "885539a35cac272dda3cc7b8c6c53327f796f371332c7ce15637a28d778e07c3",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "STORM_ALERT_GENERAL"
+  ]
+ },
+ {
+  "intent": "SATELLITE_IMAGERY_ANALYSIS_GENERAL",
+  "slug": "asuraproof-earth-eo",
+  "route": "earth-eo",
+  "sha256": "340073dbd4641c245db021b888a4d6f9b43d1517ab2a8e87376bb2c08e78a196",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SATELLITE_IMAGERY_ANALYSIS_GENERAL"
+  ]
+ },
+ {
+  "intent": "GRID_POWER_PRICE_GENERAL",
+  "slug": "asuraproof-grid-lmp",
+  "route": "grid-lmp",
+  "sha256": "9728912087b9476c0062f3999aa4305053014b1cb632b68585f3c2f3c761c6f2",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "GRID_POWER_PRICE_GENERAL"
+  ]
+ },
+ {
+  "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+  "slug": "asuraproof-iot-sensor",
+  "route": "iot-sensor",
+  "sha256": "e30a09a77f08daadca475a583596d95847e1c3abee4c00dd8daa04c207c97728",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SENSOR_TELEMETRY_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "VESSEL_TELEMETRY_VERIFY_GENERAL",
+  "slug": "asuraproof-ais-vessel",
+  "route": "ais-vessel",
+  "sha256": "a7af5cbd8bdcdcc703e47619a7cca6c506e02fba70a928dc1119572fe9a8ddba",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "VESSEL_TELEMETRY_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "LIVE_PORT_CONGESTION_GENERAL",
+  "slug": "asuraproof-port-wait",
+  "route": "port-wait",
+  "sha256": "2c316ebf265ddf89ceb85b77e4197ce909a9f811eb3e5471c582de3a23fc587c",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "LIVE_PORT_CONGESTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "CARRIER_SERVICEABILITY_GENERAL",
+  "slug": "asuraproof-carrier-zone",
+  "route": "carrier-zone",
+  "sha256": "fe3fd4330d6e6ff0a1427404da0da43508bee136ab8f7c9d8e1b66133540eff1",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CARRIER_SERVICEABILITY_GENERAL"
+  ]
+ },
+ {
+  "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+  "slug": "asuraproof-transit-window",
+  "route": "transit-window",
+  "sha256": "79ceab88b537d1bc3b8a6b70f3b153e43e3e364a4e590c4199c0df23ba03afc9",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "DELIVERY_WINDOW_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "PACKAGE_STATUS_GENERAL",
+  "slug": "asuraproof-parcel-status",
+  "route": "parcel-status",
+  "sha256": "3d70339bc5c204e07a20b8d4723b858db562d367159fc137ae6e68a6d66e6d85",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "PACKAGE_STATUS_GENERAL"
+  ]
+ },
+ {
+  "intent": "SHIP_RATE_ETA_GENERAL",
+  "slug": "asuraproof-freight-quote",
+  "route": "freight-quote",
+  "sha256": "eb302eb170a2b6412b5a559951a948d54d58bac9f41f6fe6c2e11a4e7fda4f6f",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SHIP_RATE_ETA_GENERAL"
+  ]
+ },
+ {
+  "intent": "SHIPMENT_DELAY_RISK_GENERAL",
+  "slug": "asuraproof-delay-risk",
+  "route": "delay-risk",
+  "sha256": "28bb8198b6c8223cb431d8fa66d32d2788c1a9671c776c510023e7741acfd059",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SHIPMENT_DELAY_RISK_GENERAL"
+  ]
+ },
+ {
+  "intent": "TRAVEL_DISRUPTION_GENERAL",
+  "slug": "asuraproof-travel-status",
+  "route": "travel-status",
+  "sha256": "868bd679e9bb65e65ad0bbccfbaacea4c619811c646fb98fa6b1695ba0c2e1e5",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TRAVEL_DISRUPTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "slug": "asuraproof-sanctions-screen",
+  "route": "sanctions-screen",
+  "sha256": "ff1a30897452d82cd4279d406420a2f0fe05a1f72348ce36e899e07c250e1e61",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SANCTIONS_SCREENING_MATCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+  "slug": "asuraproof-corp-registry",
+  "route": "corp-registry",
+  "sha256": "e0605897d14f7e4ea05ae9ac77c7ed610b403a722c7a898ef964d9c97560a8f9",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CORPORATE_REGISTRY_LOOKUP_GENERAL"
+  ]
+ },
+ {
+  "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+  "slug": "asuraproof-filing-radar",
+  "route": "filing-radar",
+  "sha256": "279ff1a27923df512d3c565d0a6a30044e86575271148e833dad0e86723cb60c",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "REGULATORY_FILING_MONITOR_GENERAL"
+  ]
+ },
+ {
+  "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+  "slug": "asuraproof-b2b-profile",
+  "route": "b2b-profile",
+  "sha256": "64a7c8e46f94ae5ba1d0674b064360b4cbf5be49fd60adc2c877838903bfcc7e",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "B2B_IDENTITY_ENRICHMENT_GENERAL"
+  ]
+ },
+ {
+  "intent": "VENDOR_VERIFY_GENERAL",
+  "slug": "asuraproof-supplier-kyb",
+  "route": "supplier-kyb",
+  "sha256": "db5fb97d1e51e3885dec014e3b8b1927744bb994098e5797c1c69806b6e7f792",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "VENDOR_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "KYC_BIOMETRIC_LIVENESS_GENERAL",
+  "slug": "asuraproof-kyc-liveness",
+  "route": "kyc-liveness",
+  "sha256": "a21552c7cdfe5479ed4fa3414e4904bef999beaaf3110d4554e195b98d6f0fb0",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "KYC_BIOMETRIC_LIVENESS_GENERAL"
+  ]
+ },
+ {
+  "intent": "DOCUMENT_AUTHENTICITY_GENERAL",
+  "slug": "asuraproof-doc-forensics",
+  "route": "doc-forensics",
+  "sha256": "6ffe0da41950093609fd044f5a9f4dbc67fec860c24984854bed0e77d57f997c",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "DOCUMENT_AUTHENTICITY_GENERAL"
+  ]
+ },
+ {
+  "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+  "slug": "asuraproof-clause-auditor",
+  "route": "clause-auditor",
+  "sha256": "0cce7d623546ab020d40ba2ad522331048aee091fe9a60e107abd3eba168609f",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CONTRACT_OBLIGATION_AUDIT_GENERAL"
+  ]
+ },
+ {
+  "intent": "INVOICE_LEDGER_RECONCILE_GENERAL",
+  "slug": "asuraproof-ledger-match",
+  "route": "ledger-match",
+  "sha256": "5f0c63d5cf067564455623948d9665734999d4fc6ec2eb8bf4c5c189942109a4",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "INVOICE_LEDGER_RECONCILE_GENERAL"
+  ]
+ },
+ {
+  "intent": "PURCHASE_ORDER_VERIFY_GENERAL",
+  "slug": "asuraproof-po-verifier",
+  "route": "po-verifier",
+  "sha256": "6371325ede437cb58e9d02010981f417ffaa64df8b592555193f1f0b5b2ba35f",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "PURCHASE_ORDER_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "SLA_COMPLIANCE_GENERAL",
+  "slug": "asuraproof-sla-calculator",
+  "route": "sla-calculator",
+  "sha256": "c5ec080f8f688eb6211eed1c3c61d7bf67ea44099b7bd60999197947c8e18f4a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SLA_COMPLIANCE_GENERAL"
+  ]
+ },
+ {
+  "intent": "WAREHOUSE_INVENTORY_GENERAL",
+  "slug": "asuraproof-stock-ledger",
+  "route": "stock-ledger",
+  "sha256": "535b6106be8907eb38852344471abd7e9f9cb23679c3e88b19f599026a4b9588",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "WAREHOUSE_INVENTORY_GENERAL"
+  ]
+ },
+ {
+  "intent": "LIVE_SHELF_PRICE_GENERAL",
+  "slug": "asuraproof-shelf-oracle",
+  "route": "shelf-oracle",
+  "sha256": "651d36c497f1535f35b0cd0d1ada16734fdf0162804605fa82f9025db8ac108b",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "LIVE_SHELF_PRICE_GENERAL"
+  ]
+ },
+ {
+  "intent": "SKU_IN_STOCK_GENERAL",
+  "slug": "asuraproof-sku-stock",
+  "route": "sku-stock",
+  "sha256": "a8de83a6c4bcb2c3611f04d708b09074e7515ef4d22f330566459e45ce3c5609",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SKU_IN_STOCK_GENERAL"
+  ]
+ },
+ {
+  "intent": "FLIGHT_AVAILABILITY_GENERAL",
+  "slug": "asuraproof-flight-seat",
+  "route": "flight-seat",
+  "sha256": "1979a0f270a7891078e5c9c6f045a3dd169fb4797778d2dad12aece7cf44e27c",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FLIGHT_AVAILABILITY_GENERAL"
+  ]
+ },
+ {
+  "intent": "HOTEL_AVAILABILITY_GENERAL",
+  "slug": "asuraproof-hotel-stay",
+  "route": "hotel-stay",
+  "sha256": "f042bdb07ad715829dc5699cf42dc8fb45240e21f76298aeade4b45881d9a046",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "HOTEL_AVAILABILITY_GENERAL"
+  ]
+ },
+ {
+  "intent": "RETURN_POLICY_VERIFY_GENERAL",
+  "slug": "asuraproof-return-window",
+  "route": "return-window",
+  "sha256": "bc7d129d1c0923822e757b4b380e80931b69464a5449e5a919414d280a657c38",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "RETURN_POLICY_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "slug": "asuraproof-scholar-search",
+  "route": "scholar-search",
+  "sha256": "7ca0a9353745114e847f9bde125bde83bbbf6b793678b59bbaaaea0be867197f",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ACADEMIC_SEARCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "RESEARCH_QUERY_GENERAL",
+  "slug": "asuraproof-cited-research",
+  "route": "cited-research",
+  "sha256": "305d8b58af30c2475e2faca3ddcba0d68dbd686730787a7bfa6548e1f6ef8ac2",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "RESEARCH_QUERY_GENERAL"
+  ]
+ },
+ {
+  "intent": "RESEARCH_SYNTHESIS_GENERAL",
+  "slug": "asuraproof-evidence-synth",
+  "route": "evidence-synth",
+  "sha256": "a40e6476860e5cf0efab905def287e8b92a17e7699fcd56b691caf0453acc92a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "RESEARCH_SYNTHESIS_GENERAL"
+  ]
+ },
+ {
+  "intent": "FACT_CHECK_GENERAL",
+  "slug": "asuraproof-claim-check",
+  "route": "claim-check",
+  "sha256": "09845579b7f3c37a7aaa0958bdb953ee0560ecb012516f9023419a86e451729c",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FACT_CHECK_GENERAL"
+  ]
+ },
+ {
+  "intent": "WEB_SEARCH_GENERAL",
+  "slug": "asuraproof-web-ground",
+  "route": "web-ground",
+  "sha256": "51108cb64a3b092b053488bb563ccf4effbf838d3799a6c374182ca93f7269fa",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "WEB_SEARCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "NEWS_SEARCH_GENERAL",
+  "slug": "asuraproof-news-archive",
+  "route": "news-archive",
+  "sha256": "17d6771adf3a27a405cb7d354181ec12f405b7ad23bc01d34740d4068b3e241c",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "NEWS_SEARCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "TWITTER_SEARCH_GENERAL",
+  "slug": "asuraproof-social-pulse",
+  "route": "social-pulse",
+  "sha256": "250c4efa10ca02ad88b46677eddf913986ab8821febdb5e8f1d5bf1c637c0175",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TWITTER_SEARCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "QUESTION_ANSWERING_GENERAL",
+  "slug": "asuraproof-qa-solver",
+  "route": "qa-solver",
+  "sha256": "630b517af5bda8048f928bf9c048b20b0d47c843862b4de3ff6e7973f41db347",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "QUESTION_ANSWERING_GENERAL"
+  ]
+ },
+ {
+  "intent": "CODE_GENERATION_GENERAL",
+  "slug": "asuraproof-code-synth",
+  "route": "code-synth",
+  "sha256": "9d24c79a93a8b6574dcc80bd18e9fa5f3f4dd5d588b934117619907f49772ec7",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CODE_GENERATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "CODE_REVIEW_GENERAL",
+  "slug": "asuraproof-code-review",
+  "route": "code-review",
+  "sha256": "c46f68b6150e11180300ba12fbcf56a2863578c9c5523b5db910e319ccbd8dbe",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CODE_REVIEW_GENERAL"
+  ]
+ },
+ {
+  "intent": "CODE_PATCH_VERIFY_GENERAL",
+  "slug": "asuraproof-patch-check",
+  "route": "patch-check",
+  "sha256": "45f7174d891498bcfe084aa60bbfe16d7aff9531b09ce24b2fb12fd5ac529db5",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CODE_PATCH_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "SECURITY_REVIEW_GENERAL",
+  "slug": "asuraproof-sec-review",
+  "route": "sec-review",
+  "sha256": "3ffd994db9d800010ceb43c570f36180c98bc03ffdb47645c672d9df998603b8",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SECURITY_REVIEW_GENERAL"
+  ]
+ },
+ {
+  "intent": "SMART_CONTRACT_AUDIT_GENERAL",
+  "slug": "asuraproof-solidity-audit",
+  "route": "solidity-audit",
+  "sha256": "c647135271123f3681242fd61e84518a52b0b1ea7f4e3d8f266405c446fb6e2a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SMART_CONTRACT_AUDIT_GENERAL"
+  ]
+ },
+ {
+  "intent": "DEEPFAKE_DETECTION_GENERAL",
+  "slug": "asuraproof-deepfake-scan",
+  "route": "deepfake-scan",
+  "sha256": "48ca3cfc933ae2f761e4962bfebb04df1a22ce0d4959494f306b6a7c735a8f66",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "DEEPFAKE_DETECTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "IMAGE_VERIFICATION_GENERAL",
+  "slug": "asuraproof-image-splice",
+  "route": "image-splice",
+  "sha256": "183b01914d485ee61e246be4f4d43846d3d91c520ca6326a6ff729faafc0302a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "IMAGE_VERIFICATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "VIDEO_VERIFICATION_GENERAL",
+  "slug": "asuraproof-video-verify",
+  "route": "video-verify",
+  "sha256": "62c9f7ff4a19d51c1ed1f13f0c983bc4cbe05243c9f01f90455ddededf9584b8",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "VIDEO_VERIFICATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "MEDIA_FORENSIC_VERIFY_GENERAL",
+  "slug": "asuraproof-media-forensics",
+  "route": "media-forensics",
+  "sha256": "d0bab372862bff55314e60390d7d24fb80f434b3b15d9cc1c4eef5011a60bafa",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "MEDIA_FORENSIC_VERIFY_GENERAL"
+  ]
+ },
+ {
+  "intent": "IMAGE_CAPTIONING_GENERAL",
+  "slug": "asuraproof-vision-caption",
+  "route": "vision-caption",
+  "sha256": "79a177a2b0d0eb220a74054458ba6e874c7108c9f9e69941cc10a231f9fad9be",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "IMAGE_CAPTIONING_GENERAL"
+  ]
+ },
+ {
+  "intent": "SPEECH_TO_TEXT_GENERAL",
+  "slug": "asuraproof-speech-transcribe",
+  "route": "speech-transcribe",
+  "sha256": "debb02c881577202f3383a9754ebb39d7500176a12e0bcf76d321847ab8e52d0",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SPEECH_TO_TEXT_GENERAL"
+  ]
+ },
+ {
+  "intent": "AI_TEXT_DETECTION_GENERAL",
+  "slug": "asuraproof-ai-detector",
+  "route": "ai-detector",
+  "sha256": "91275c239d062fc08d052ce9627f4e26a0495143a5d144bd13ae8e2992c70adb",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "AI_TEXT_DETECTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "PLAGIARISM_DETECTION_GENERAL",
+  "slug": "asuraproof-plagiarism-scan",
+  "route": "plagiarism-scan",
+  "sha256": "381f64ec80353d74c81a12ed7c7de04ad8bd6255613c04f489872ae6664c494e",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "PLAGIARISM_DETECTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "SENTIMENT_ANALYSIS_GENERAL",
+  "slug": "asuraproof-sentiment-gauge",
+  "route": "sentiment-gauge",
+  "sha256": "b86336a40a1be179fd0d26e917c693c6ab4542abd1db19368bc09f091dd44704",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SENTIMENT_ANALYSIS_GENERAL"
+  ]
+ },
+ {
+  "intent": "TEXT_CLASSIFICATION_GENERAL",
+  "slug": "asuraproof-text-classifier",
+  "route": "text-classifier",
+  "sha256": "3126a43dd88727486e3c2546f6d176480e4e325bad9f3e453e269147056cdbda",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TEXT_CLASSIFICATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "CONTENT_EXTRACTION_GENERAL",
+  "slug": "asuraproof-struct-extract",
+  "route": "struct-extract",
+  "sha256": "eef8086cda2995b4d53c470efdfeb9e64c176918bd9220f8d414016763a8a84d",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CONTENT_EXTRACTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "ENTITY_EXTRACTION_GENERAL",
+  "slug": "asuraproof-ner-tagger",
+  "route": "ner-tagger",
+  "sha256": "0f15d468fb90f8f3d802124a5b0a0f5da1aa9802bc1739e173bf5419d5f4f7ff",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ENTITY_EXTRACTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "KEYWORD_EXTRACTION_GENERAL",
+  "slug": "asuraproof-keyphrase-rank",
+  "route": "keyphrase-rank",
+  "sha256": "df7db4af20d18e1475c869aa6107cfdc5209efd1aab4e0d74f1b0cb64ee52844",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "KEYWORD_EXTRACTION_GENERAL"
+  ]
+ },
+ {
+  "intent": "GRAMMAR_SPELL_CHECK_GENERAL",
+  "slug": "asuraproof-grammar-proof",
+  "route": "grammar-proof",
+  "sha256": "99a122e3bf9ac8262fa01e766870bcacbd63715d6a07edd51bbbebd915c62b89",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "GRAMMAR_SPELL_CHECK_GENERAL"
+  ]
+ },
+ {
+  "intent": "LANGUAGE_TRANSLATION_GENERAL",
+  "slug": "asuraproof-neural-translate",
+  "route": "neural-translate",
+  "sha256": "a9645791eb11634966d8b3b5a03217a54a7389a7cb2b18336ee211b375255509",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "LANGUAGE_TRANSLATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "TEXT_GENERATION_GENERAL",
+  "slug": "asuraproof-prose-composer",
+  "route": "prose-composer",
+  "sha256": "52aceb932d148872cb6cd73c92957bde4e164642c453343801ddad7911202a4a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TEXT_GENERATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "TEXT_SUMMARIZATION_GENERAL",
+  "slug": "asuraproof-exec-summary",
+  "route": "exec-summary",
+  "sha256": "826ce6320fb1477da54b8d7589ce72ea532ca5071171139b1d7cde00d7295e9a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TEXT_SUMMARIZATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "CHATBOT_CONVERSATION_GENERAL",
+  "slug": "asuraproof-dialogue-turn",
+  "route": "dialogue-turn",
+  "sha256": "91846c7d5ba2a0a1325b46b0b132cbc8edf27c88e2ab6f18ffb06cfe91dc4964",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CHATBOT_CONVERSATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "EMBEDDING_GENERATION_GENERAL",
+  "slug": "asuraproof-vector-embed",
+  "route": "vector-embed",
+  "sha256": "e8a302f6025030b293741fd42af6c3409c18e53dd923bf47e784538d690871b5",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "EMBEDDING_GENERATION_GENERAL"
+  ]
+ },
+ {
+  "intent": "SEMANTIC_SIMILARITY_GENERAL",
+  "slug": "asuraproof-semantic-sim",
+  "route": "semantic-sim",
+  "sha256": "9118e055177b1070f6325d9a109146a167c8b5e95a91fabc8f33379042328715",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SEMANTIC_SIMILARITY_GENERAL"
+  ]
+ },
+ {
+  "intent": "TEXT_TO_SPEECH_GENERAL",
+  "slug": "asuraproof-speech-synth",
+  "route": "speech-synth",
+  "sha256": "c2d169be0e292e39e1ccd844f6d520c848469b847972a3162576403df402cee0",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "TEXT_TO_SPEECH_GENERAL"
+  ]
+ },
+ {
+  "intent": "STOCK_PRICE_ASX_EQUITY",
+  "slug": "asuraproof-asx-equity",
+  "route": "asx-equity",
+  "sha256": "bbb55a242a1e019a5281de9c75fd67de9166cfd41bd6e306bc5217bca99e7c4e",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "STOCK_PRICE_ASX_EQUITY"
+  ]
+ },
+ {
+  "intent": "GRID_POWER_PRICE_GENERAL",
+  "slug": "asuraproof-au-nem-grid",
+  "route": "au-nem-grid",
+  "sha256": "735bd3323889bffd3253c16d71b915c2b12ff711686e3375eeeaf6ad62cb1dac",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "GRID_POWER_PRICE_GENERAL"
+  ]
+ },
+ {
+  "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+  "slug": "asuraproof-acsc-soci-radar",
+  "route": "acsc-soci-radar",
+  "sha256": "76731a6e417a0ac7e2a45a0800c5f87b0885cd26a9ccbb8e2f62433452d51bac",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "REGULATORY_FILING_MONITOR_GENERAL"
+  ]
+ },
+ {
+  "intent": "THREAT_INTELLIGENCE_INDICATOR",
+  "slug": "asuraproof-au-cyber-ioc",
+  "route": "au-cyber-ioc",
+  "sha256": "acf9ab07d7c3407982b09b9fdd9713736727a45be300b912854d6d791acb2c55",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "THREAT_INTELLIGENCE_INDICATOR"
+  ]
+ },
+ {
+  "intent": "SHIP_RATE_ETA_GENERAL",
+  "slug": "asuraproof-express-rate-eta",
+  "route": "express-rate-eta",
+  "sha256": "a6a3ef3dd4760870e4f334eae6f95071f6dffad3da97300fcbd0ae4d880a66a5",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SHIP_RATE_ETA_GENERAL"
+  ]
+ },
+ {
+  "intent": "PACKAGE_STATUS_GENERAL",
+  "slug": "asuraproof-global-parcel-track",
+  "route": "global-parcel-track",
+  "sha256": "6d6d74bbad77b163e94201b7b52a51b4fb228a210b96371e956226dca48f08b4",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "PACKAGE_STATUS_GENERAL"
+  ]
+ }
+]

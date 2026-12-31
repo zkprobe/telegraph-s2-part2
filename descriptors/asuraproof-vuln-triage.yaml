@@ -1,0 +1,104 @@
+version: '1'
+kind: miner
+slug: asuraproof-vuln-triage
+protocol: generic
+name: AsuraProof CVSS, EPSS and CISA KEV Triage Engine
+description: Triages CVEs by combining NVD CVSS v3 base scores with FIRST EPSS 30-day exploitation probabilities and CISA
+  Known Exploited Vulnerabilities status.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /vuln-triage
+  external_path: /vuln-triage
+  method: GET
+  description: Returns cvss_base_score and exploitability triage for cve_id. Returns cvss_base_score, cve_id, severity, epss_score
+    and in_cisa_kev.
+  intents:
+  - VULNERABILITY_TRIAGE_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: cve_id
+        type: string
+        intents:
+        - '*'
+        description: CVE identifier.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    cve_id:
+      type: string
+      description: CVE identifier.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    cvss_base_score:
+      type: number
+    cve_id:
+      type: string
+    severity:
+      type: string
+    epss_score:
+      type: number
+    in_cisa_kev:
+      type: boolean
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - VULNERABILITY_TRIAGE_GENERAL
+intent_mapping:
+  VULNERABILITY_TRIAGE_GENERAL:
+    endpoint: /vuln-triage
+    input:
+      cve_id:
+        from: cve_id
+    output:
+      cvss_base_score:
+        path: cvss_base_score

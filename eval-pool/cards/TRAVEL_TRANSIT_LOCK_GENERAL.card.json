@@ -1,0 +1,32 @@
+{
+ "intent": "TRAVEL_TRANSIT_LOCK_GENERAL",
+ "rows": 175,
+ "grounding": "constructed",
+ "describe": "Judgment rows for fare holds, seat locks and booking guarantees: is the hold on a named PNR still valid at the snapshot time, when does it expire, how much time is left or lapsed and how many seats it covers. 75 constructed booking records across air and rail, at most three rows per record.",
+ "truth_derivation": "Every verdict is computed by gen.py from the dated booking record carried in the prompt: datetime arithmetic gives expiry = hold created + hold window, validity = snapshot before expiry, and the time left or lapsed; Decimal arithmetic gives the fare total. Nothing is guessed and nothing depends on the clock.",
+ "sources": [
+  {
+   "name": "Hugging Face dataset search API (probed, no hold records)",
+   "url": "https://huggingface.co/api/datasets?search=pnr&limit=30"
+  },
+  {
+   "name": "Hugging Face datasets server (probed, toy PNR status rows without timestamps)",
+   "url": "https://datasets-server.huggingface.co/rows?dataset=vrindagopinath/pnr_datasets&config=default&split=train&offset=0&length=3"
+  },
+  {
+   "name": "Hugging Face datasets server (probed, chatbot templates without hold records)",
+   "url": "https://datasets-server.huggingface.co/rows?dataset=mithlesh/Flight_Ticket_Booking_Json&config=default&split=train&offset=0&length=3"
+  }
+ ],
+ "license": "Constructed scenarios; no third party data is reused in any row. Probed and rejected: vrindagopinath/pnr_dataset and vrindagopinath/pnr_datasets (no license declared, toy status rows with phone numbers and no timestamps) and mithlesh/Flight_Ticket_Booking_Json (no license declared, chatbot dialogue templates). A fare hold search returned no datasets.",
+ "seed": 20261216,
+ "error_kinds": {
+  "stale_status": 44,
+  "wrong_remaining": 43,
+  "wrong_seats": 44,
+  "wrong_window": 44
+ },
+ "scenarios": 75,
+ "max_rows_per_scenario": 3,
+ "scenario_key": "PNR printed in the prompt"
+}

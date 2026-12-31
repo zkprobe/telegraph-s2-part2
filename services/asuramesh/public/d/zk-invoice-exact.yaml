@@ -1,0 +1,114 @@
+version: '1'
+kind: miner
+slug: zk-invoice-exact
+protocol: generic
+name: AsuraMesh Asuramesh Invoice Exact (ZK Exact Invoice Reconciliation)
+description: 'Dedicated AsuraMesh endpoint /m/zk-invoice-exact for Asuramesh Invoice Exact (INVOICE_LEDGER_RECONCILE_GENERAL):
+  Reconciles supplier invoices against purchase orders, goods receipts and ledger postings, computing exact monetary discrepancy.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/zk-invoice-exact
+  external_path: /m/zk-invoice-exact
+  method: GET
+  description: Dedicated zk-invoice-exact endpoint for INVOICE_LEDGER_RECONCILE_GENERAL. Reconciles invoice against ledger/PO
+    records. Returns reconciled, discrepancy and explanation.
+  intents:
+  - INVOICE_LEDGER_RECONCILE_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: invoice
+        type: string
+        intents:
+        - '*'
+        description: Invoice line items and total.
+      - name: ledger
+        type: string
+        intents:
+        - '*'
+        description: Ledger, PO or receipt records.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    invoice:
+      type: string
+      description: Invoice line items and total.
+    ledger:
+      type: string
+      description: Ledger, PO or receipt records.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    reconciled:
+      type: boolean
+    discrepancy:
+      type: number
+    explanation:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - INVOICE_LEDGER_RECONCILE_GENERAL
+intent_mapping:
+  INVOICE_LEDGER_RECONCILE_GENERAL:
+    endpoint: /m/zk-invoice-exact
+    input:
+      invoice:
+        from: invoice
+      ledger:
+        from: ledger
+    output:
+      reconciled:
+        path: reconciled
+      discrepancy:
+        path: discrepancy
+      explanation:
+        path: explanation

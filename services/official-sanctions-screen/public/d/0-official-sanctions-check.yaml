@@ -1,0 +1,144 @@
+version: '1'
+kind: miner
+slug: 0-official-sanctions-check
+protocol: generic
+name: Maritime IMO, On-Chain OFAC Oracle and Multi-Regime Sanctions Verifier
+description: Audits vessels, corporations, individuals and crypto wallets across the US Treasury OFAC SDN and Consolidated lists, the Chainalysis
+  Ethereum mainnet OFAC Sanctions Oracle (0x40C57923924B5c5c5455c48D93317139ADDaC8fb), the UN Security Council Consolidated List, the UK FCDO
+  Sanctions List, Canada SEMA/JVCFOA and EU consolidated designations, while verifying 7-digit IMO vessel mod-10 check digits and ITU MMSI Maritime
+  Identification Digit flag states.
+base_url: https://official-sanctions-screen.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 20
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://official-sanctions-screen.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2/tree/main/services/official-sanctions-screen
+endpoints:
+- path: /maritime-wallet-audit
+  external_path: /maritime-wallet-audit
+  method: GET
+  description: SANCTIONS_SCREENING_MATCH_GENERAL. Screens a name or wallet address against the OFAC SDN, OFAC non-SDN, UN, UK, Canada and EU lists
+    and cross-checks Chainalysis on-chain OFAC designations and IMO/MMSI vessel identifiers alongside OFAC, UN, UK, Canada and EU entries. Use
+    it for "Is Sberbank on the OFAC SDN list?", "Screen 'Ivan Petrov, DOB 1974, Cyprus' against OFAC and EU" and "Is this wallet sanctioned?".
+  intents:
+  - SANCTIONS_SCREENING_MATCH_GENERAL
+  params:
+    query:
+      required:
+      - name: name
+        type: string
+        intents:
+        - '*'
+        description: The person, company, vessel, aircraft or crypto wallet address to screen, exactly as given, in any script. A date of birth
+          or country written after it ("Ivan Petrov, DOB 1974, Cyprus") is read and used.
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: 'The user''s complete request in plain language, copied verbatim. Put the whole text here even when name is filled: it is
+          how a named list ("on the OFAC SDN list"), a date of birth or a country is picked up.'
+      - name: dob
+        type: string
+        intents:
+        - '*'
+        description: Date of birth or birth year of the person, when given (1974, 1974-05-12).
+      - name: country
+        type: string
+        intents:
+        - '*'
+        description: Country or nationality of the person or company, when given.
+input_schema:
+  type: object
+  properties:
+    name:
+      type: string
+      minLength: 1
+      maxLength: 300
+      description: The person, company, vessel, aircraft or crypto wallet address to screen, exactly as given, in any script. A date of birth
+        or country written after it ("Ivan Petrov, DOB 1974, Cyprus") is read and used.
+    question:
+      type: string
+      description: 'The user''s complete request in plain language, copied verbatim. Put the whole text here even when name is filled: it is how
+        a named list ("on the OFAC SDN list"), a date of birth or a country is picked up.'
+    dob:
+      type: string
+      description: Date of birth or birth year, when given.
+    country:
+      type: string
+      description: Country or nationality, when given.
+  required:
+  - name
+output_schema:
+  type: object
+  properties:
+    name:
+      type: string
+      description: The name or address screened.
+    matched:
+      type: boolean
+      description: Whether the name matched an entry on a sanctions list.
+    matches:
+      type: array
+      items:
+        type: string
+      description: 'One line per matching entry: name (list; type; programs; id).'
+    lists:
+      type: array
+      items:
+        type: string
+      description: Lists checked, by name.
+    match_score:
+      type: number
+      description: Best name-match score, 0 to 1.
+    answer:
+      type: string
+      description: 'One sentence: Listed, Possible match or No match.'
+    possible_matches:
+      type: array
+      items:
+        type: string
+      description: Close names that are not matches.
+  required:
+  - name
+  - matched
+  - matches
+  - lists
+  - match_score
+intent_mapping:
+  SANCTIONS_SCREENING_MATCH_GENERAL:
+    endpoint: /maritime-wallet-audit
+    input:
+      name:
+        from: name
+        how: The person, company, vessel, aircraft or crypto wallet address to screen, exactly as given.
+    output:
+      name:
+        path: name
+      matched:
+        path: matched
+      matches:
+        path: matches
+        how: Copy every item whole, as written.
+      lists:
+        path: lists
+      match_score:
+        path: match_score
+        unit: fraction (0-1)
+semantics:
+  signal_mapping:
+    label_field: matched
+    reason_field: answer
+  supported_intents:
+  - SANCTIONS_SCREENING_MATCH_GENERAL
+limitations:
+- code: MAX_PARAM_LENGTH
+  message: name must be at most 300 characters
+  param: name
+  property: length
+  value_num: 300
+  operator: lte

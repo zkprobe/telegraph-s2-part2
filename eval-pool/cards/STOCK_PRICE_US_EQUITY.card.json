@@ -1,0 +1,30 @@
+{
+ "intent": "STOCK_PRICE_US_EQUITY",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Historical US-listed equity share price questions in USD across 35 S&P 500 companies on NYSE and NASDAQ from 2018 to 2025, covering regular-session close, open, high and low prices.",
+ "truth_derivation": "Every share price is read from the cached US daily OHLCV chart bar in USD for the named S&P 500 company and New York trading date, restricted to post-split dates with exact penny increments so split-adjusted figures match raw regular-session prints. Worse answers substitute an adjacent session, another S&P 500 ticker on the same date, a different OHLC print from the same session, an erroneous currency or scale factor or the prior-month session figure.",
+ "sources": [
+  {
+   "name": "Yahoo Finance v8 Chart API (US equity daily OHLCV)",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/"
+  }
+ ],
+ "license": "Plain factual market prices, dates and ticker identifiers from public market chart endpoints; non-copyrightable numerical facts.",
+ "seed": 20261223,
+ "error_kinds": {
+  "adjacent_day_swap": 32,
+  "currency_or_scale_error": 32,
+  "ohlc_field_confusion": 32,
+  "prior_month_swap": 32,
+  "wrong_ticker_swap": 32
+ },
+ "scenarios": {
+  "distinct": 160,
+  "distinct_companies": 35,
+  "distinct_company_years": 118,
+  "max_rows_per_company_year": 2,
+  "max_rows_per_scenario": 1,
+  "counting": "scenario = (US ticker, New York trading date)"
+ }
+}

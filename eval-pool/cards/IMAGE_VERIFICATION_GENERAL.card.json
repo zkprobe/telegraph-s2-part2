@@ -1,0 +1,25 @@
+{
+ "intent": "IMAGE_VERIFICATION_GENERAL",
+ "rows": 162,
+ "grounding": "public",
+ "describe": "Questions asking whether a referenced image has been edited or spliced, answered from the documented provenance of 81 Wikimedia Commons files: stitched panoramas, composites, focus stacks, photomontages, retouched historical photographs and single-exposure originals.",
+ "truth_derivation": "Each truth is the verdict documented on the image's Wikimedia Commons file page: the quoted evidence phrase is checked to be present in the cached ImageDescription, and the date and license are read from the cached record. No pixel-level verdict is invented.",
+ "sources": [
+  {
+   "name": "Wikimedia Commons file pages (imageinfo extmetadata)",
+   "url": "https://commons.wikimedia.org/"
+  }
+ ],
+ "license": "Wikimedia Commons text is CC BY-SA; the underlying files carry the license shown on each file page (CC BY, CC BY-SA, CC0 or public domain). Only short factual metadata and brief evidence phrases are used.",
+ "seed": 20261216,
+ "error_kinds": {
+  "wrong_count": 25,
+  "wrong_date": 34,
+  "wrong_license": 34,
+  "wrong_person": 34,
+  "wrong_verdict": 35
+ },
+ "scenarios": 81,
+ "max_rows_per_scenario": 2,
+ "scenario_count_method": "one scenario per Wikimedia Commons file (source_url); rows are grouped by source_url"
+}

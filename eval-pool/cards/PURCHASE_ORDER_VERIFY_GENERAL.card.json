@@ -1,0 +1,21 @@
+{
+ "intent": "PURCHASE_ORDER_VERIFY_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Questions that name a purchase order and ask whether it exists with the stated vendor, amount, approval and department, answered from the cached City-Parish purchase order register with the record fields and a verdict.",
+ "truth_derivation": "Every field is read from the cached extract of purchase order headers (record_type H, source_doc_type P) in dataset 2ung-w7t4. The verdict compares the claimed vendor, amount and approval against the cached record; phantom numbers are proven absent by a cached batched existence query against the full register.",
+ "sources": [
+  {
+   "name": "Baton Rouge / East Baton Rouge Parish Purchase Orders and Contracts (Socrata 2ung-w7t4)",
+   "url": "https://data.brla.gov/resource/2ung-w7t4.json"
+  }
+ ],
+ "license": "Public Domain (Socrata dataset metadata for data.brla.gov 2ung-w7t4)",
+ "seed": 20261216,
+ "error_kinds": {
+  "amount_digit": 40,
+  "approval_missing": 40,
+  "phantom_valid": 40,
+  "vendor_swap": 40
+ }
+}

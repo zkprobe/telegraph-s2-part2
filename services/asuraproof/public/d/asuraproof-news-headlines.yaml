@@ -1,0 +1,92 @@
+version: '1'
+kind: miner
+slug: asuraproof-news-headlines
+protocol: generic
+name: AsuraProof Live Global Wire Headlines Aggregator
+description: Aggregates current news headlines and direct article URLs by topic or region from Google News RSS feeds and Hacker
+  News.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /news-headlines
+  external_path: /news-headlines
+  method: GET
+  description: Fetches recent headlines for a topic or region. Returns topic, headlines, urls, window and top_headline.
+  intents:
+  - NEWS_HEADLINES_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: topic
+        type: string
+        intents:
+        - '*'
+        description: News topic or region.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    topic:
+      type: string
+      description: News topic or region.
+output_schema:
+  type: object
+  properties:
+    topic:
+      type: string
+    headlines:
+      type: array
+    urls:
+      type: array
+    window:
+      type: string
+    top_headline:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - NEWS_HEADLINES_GENERAL

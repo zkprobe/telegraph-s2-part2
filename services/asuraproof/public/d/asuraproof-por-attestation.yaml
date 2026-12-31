@@ -1,0 +1,116 @@
+version: '1'
+kind: miner
+slug: asuraproof-por-attestation
+protocol: generic
+name: AsuraProof Chainlink Proof-of-Reserve Attestation Auditor
+description: Reads on-chain Chainlink Proof-of-Reserve EACAggregatorProxy latestRoundData() at pinned or finalized Ethereum
+  blocks in exact micro-units (1e6).
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /por-attestation
+  external_path: /por-attestation
+  method: GET
+  description: Reads attested_reserve in micro-units (1e6) for asset at block. Returns attested_reserve, asset, block and
+    source.
+  intents:
+  - ASSET_RESERVE_ATTESTATION_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: asset
+        type: string
+        intents:
+        - '*'
+        description: Tokenized asset such as WBTC, PAXG or TUSD.
+      - name: block
+        type: string
+        intents:
+        - '*'
+        description: Optional pinned Ethereum block.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    asset:
+      type: string
+      description: Tokenized asset such as WBTC, PAXG or TUSD.
+    block:
+      type: string
+      description: Optional pinned Ethereum block.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    attested_reserve:
+      type: number
+    asset:
+      type: string
+    block:
+      type: string
+    source:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - ASSET_RESERVE_ATTESTATION_GENERAL
+intent_mapping:
+  ASSET_RESERVE_ATTESTATION_GENERAL:
+    endpoint: /por-attestation
+    input:
+      asset:
+        from: asset
+    output:
+      attested_reserve:
+        path: attested_reserve
+      asset:
+        path: asset
+      block:
+        path: block
+      source:
+        path: source

@@ -1,0 +1,52 @@
+{
+ "intent": "PACKAGE_STATUS_GENERAL",
+ "rows": 180,
+ "grounding": "constructed",
+ "describe": "Questions about the current location, latest scan event, delivery state, time since the last scan, scan counts per city, transit gaps and the event after a named scan, each answered from a dated tracking snapshot embedded in the prompt. The shipments are constructed scenarios with format-valid tracking references; no live carrier service is called.",
+ "truth_derivation": "Every truth is computed by gen.py from the snapshot quoted in the prompt. The rendered feed is parsed back into events and the parsed events are asserted equal to the scenario plan. The answer is the newest event by timestamp, the city or facility it names, a count of events with a named city, the time from a scan to the feed capture or the difference between a departure and an arrival. Tracking references carry check digits computed with the cached published carrier rules. gen.py replays every cached valid and invalid test number through its own checksum code at each run.",
+ "sources": [
+  {
+   "name": "Wikipedia: Tracking number (format reference)",
+   "url": "https://en.wikipedia.org/wiki/Tracking_number"
+  },
+  {
+   "name": "Wikipedia: S10 (UPU standard), check digit rule and worked example",
+   "url": "https://en.wikipedia.org/wiki/S10_(UPU_standard)"
+  },
+  {
+   "name": "Wikipedia: Package tracking (scan event model reference)",
+   "url": "https://en.wikipedia.org/wiki/Package_tracking"
+  },
+  {
+   "name": "jkeen/tracking_number_data: courier checksum parameters and test numbers (MIT)",
+   "url": "https://github.com/jkeen/tracking_number_data"
+  },
+  {
+   "name": "jkeen/tracking_number_data: CHECKSUM_ALGORITHMS.md (MIT)",
+   "url": "https://raw.githubusercontent.com/jkeen/tracking_number_data/main/CHECKSUM_ALGORITHMS.md"
+  }
+ ],
+ "license": "Reference format rules: jkeen/tracking_number_data (MIT) and Wikipedia (CC BY-SA 4.0). All shipment histories are fictional constructed scenarios; no third-party shipment data is reused.",
+ "seed": 20261216,
+ "error_kinds": {
+  "stale_scan": 32,
+  "wrong_clock": 31,
+  "wrong_count": 22,
+  "wrong_elapsed": 32,
+  "wrong_place": 32,
+  "wrong_status": 31
+ },
+ "scenarios": 60,
+ "max_rows_per_scenario": 3,
+ "families": {
+  "count": 22,
+  "delivered": 24,
+  "dwell": 22,
+  "gap": 21,
+  "latest": 18,
+  "location": 31,
+  "next": 19,
+  "status": 23
+ },
+ "checksum_test_numbers_replayed": 38
+}

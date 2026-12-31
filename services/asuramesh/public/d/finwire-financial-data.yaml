@@ -1,0 +1,113 @@
+version: '1'
+kind: miner
+slug: finwire-financial-data
+protocol: generic
+name: AsuraMesh Finwire Financial Data Verifier
+description: 'Dedicated AsuraMesh endpoint /m/finwire-financial-data for Finwire Financial Data (FINANCIAL_DATA_GENERAL):
+  Reports live market capitalization, 24h trading volume, FDV and equity valuation multiples across CoinGecko, DexScreener
+  and CNBC.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/finwire-financial-data
+  external_path: /m/finwire-financial-data
+  method: GET
+  description: Dedicated finwire-financial-data endpoint for FINANCIAL_DATA_GENERAL. Looks up market_cap_usd, volume_24h_usd
+    and valuation metrics for asset. Returns asset, market_cap_usd, volume_24h_usd, metrics and as_of.
+  intents:
+  - FINANCIAL_DATA_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: asset
+        type: string
+        intents:
+        - '*'
+        description: Token, contract address or equity ticker.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    asset:
+      type: string
+      description: Token, contract address or equity ticker.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    asset:
+      type: string
+    market_cap_usd:
+      type: number
+    volume_24h_usd:
+      type: number
+    metrics:
+      type: string
+    as_of:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - FINANCIAL_DATA_GENERAL
+intent_mapping:
+  FINANCIAL_DATA_GENERAL:
+    endpoint: /m/finwire-financial-data
+    input:
+      asset:
+        from: asset
+    output:
+      asset:
+        path: asset
+      market_cap_usd:
+        path: market_cap_usd
+      volume_24h_usd:
+        path: volume_24h_usd
+      metrics:
+        path: metrics
+      as_of:
+        path: as_of

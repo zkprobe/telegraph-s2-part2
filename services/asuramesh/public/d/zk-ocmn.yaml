@@ -1,0 +1,143 @@
+version: '1'
+kind: miner
+slug: zk-ocmn
+protocol: generic
+name: AsuraMesh Asuramesh Nonce & Balance Metric (ZK Authenticated Ethereum Account Metrics)
+description: 'Dedicated AsuraMesh endpoint /m/zk-ocmn for Asuramesh Nonce & Balance Metric (ONCHAIN_METRIC_VERIFY_GENERAL):
+  Reads historical consensus-state native balances in exact truncated integer Gwei and account nonces at pinned blocks across
+  Ethereum, Polygon and Arbitrum archive nodes.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/zk-ocmn
+  external_path: /m/zk-ocmn
+  method: GET
+  description: Dedicated zk-ocmn endpoint for ONCHAIN_METRIC_VERIFY_GENERAL. Verifies balance_gwei and tx_count at a historical
+    block. Returns balance_gwei, address, block, chain and tx_count.
+  intents:
+  - ONCHAIN_METRIC_VERIFY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: address
+        type: string
+        intents:
+        - '*'
+        description: 0x wallet or contract address.
+      - name: block
+        type: integer
+        intents:
+        - '*'
+        description: Block height.
+      - name: chain
+        type: string
+        intents:
+        - '*'
+        description: ethereum, polygon or arbitrum.
+      - name: metric
+        type: string
+        intents:
+        - '*'
+        description: balance or tx_count.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    address:
+      type: string
+      description: 0x wallet or contract address.
+    block:
+      type: integer
+      description: Block height.
+    chain:
+      type: string
+      description: ethereum, polygon or arbitrum.
+    metric:
+      type: string
+      description: balance or tx_count.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    balance_gwei:
+      type: number
+    address:
+      type: string
+    block:
+      type: string
+    chain:
+      type: string
+    tx_count:
+      type: integer
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - ONCHAIN_METRIC_VERIFY_GENERAL
+intent_mapping:
+  ONCHAIN_METRIC_VERIFY_GENERAL:
+    endpoint: /m/zk-ocmn
+    input:
+      address:
+        from: address
+      block:
+        from: block
+      chain:
+        from: chain
+      metric:
+        from: metric
+    output:
+      balance_gwei:
+        path: balance_gwei
+      address:
+        path: address
+      block:
+        path: block
+      chain:
+        path: chain
+      tx_count:
+        path: tx_count

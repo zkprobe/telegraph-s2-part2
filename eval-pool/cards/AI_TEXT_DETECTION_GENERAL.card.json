@@ -1,0 +1,26 @@
+{
+ "intent": "AI_TEXT_DETECTION_GENERAL",
+ "rows": 176,
+ "grounding": "public",
+ "describe": "Questions asking whether a supplied block of text was written by an AI or a human, with the documented authorship of the passage as the reference answer.",
+ "truth_derivation": "Every passage is a verbatim cached excerpt with documented authorship: human passages from pre-1929 public-domain Project Gutenberg ebooks, AI passages from the chatgpt_answers field of the HC3 corpus (ChatGPT output collected January 2023). The truth states the verdict, the source and the date; the worse answer flips the verdict, the source or the date.",
+ "sources": [
+  {
+   "name": "Project Gutenberg",
+   "url": "https://www.gutenberg.org/"
+  },
+  {
+   "name": "HC3 corpus (Hello-SimpleAI/HC3)",
+   "url": "https://huggingface.co/datasets/Hello-SimpleAI/HC3"
+  }
+ ],
+ "license": "Project Gutenberg public domain; HC3 CC BY-SA 4.0",
+ "seed": 20261216,
+ "error_kinds": {
+  "verdict_flip": 59,
+  "wrong_era": 58,
+  "wrong_source": 59
+ },
+ "scenarios": 176,
+ "max_rows_per_scenario": 1
+}

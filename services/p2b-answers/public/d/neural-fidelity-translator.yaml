@@ -1,0 +1,109 @@
+version: '1'
+kind: miner
+slug: neural-fidelity-translator
+protocol: generic
+name: High-fidelity multilingual and technical translator
+description: Translates text across 40+ languages while preserving exact figures, placeholders, markup tags, register and
+  idiomatic meaning, returning the pure translated text without wrapper commentary.
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /translate
+  external_path: /translate
+  method: GET
+  description: Translates text into a target language. Send the whole request as question, or pass text and target_language.
+    Returns translation, target_language, source_language and brief.
+  intents:
+  - LANGUAGE_TRANSLATION_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: text
+        type: string
+        intents:
+        - '*'
+        description: Text to translate.
+      - name: target_language
+        type: string
+        intents:
+        - '*'
+        description: Target language to translate into.
+      - name: source_language
+        type: string
+        intents:
+        - '*'
+        description: Source language when known.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    text:
+      type: string
+      description: Text to translate.
+    target_language:
+      type: string
+      description: Target language to translate into.
+    source_language:
+      type: string
+      description: Source language when known.
+output_schema:
+  type: object
+  properties:
+    translation:
+      type: string
+    target_language:
+      type: string
+    source_language:
+      type: string
+    brief:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - LANGUAGE_TRANSLATION_GENERAL

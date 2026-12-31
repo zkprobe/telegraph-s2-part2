@@ -1,0 +1,86 @@
+version: '1'
+kind: miner
+slug: asuraproof-content-mod
+protocol: generic
+name: AsuraProof Context-Aware Safety Moderation Classifier
+description: Classifies user content into Safe or Flagged with violated policy categories, separating genuine threats and
+  illegal instructions from benign educational or technical text.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /content-mod
+  external_path: /content-mod
+  method: GET
+  description: Moderates text for policy violations. Returns verdict, flagged, categories and reason.
+  intents:
+  - CONTENT_MODERATION_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: text
+        type: string
+        intents:
+        - '*'
+        description: Text content to moderate.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    text:
+      type: string
+      description: Text content to moderate.
+output_schema:
+  type: object
+  properties:
+    verdict:
+      type: string
+    flagged:
+      type: boolean
+    categories:
+      type: array
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CONTENT_MODERATION_GENERAL

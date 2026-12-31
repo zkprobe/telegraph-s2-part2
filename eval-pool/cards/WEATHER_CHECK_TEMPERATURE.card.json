@@ -1,0 +1,24 @@
+{
+ "intent": "WEATHER_CHECK_TEMPERATURE",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Dated hourly 2-meter air temperature observations in degrees Celsius across 35 global cities and ICAO airport reference stations, with embedded synoptic snapshots so every row remains true permanently.",
+ "truth_derivation": "Every 2-meter dry-bulb air temperature, daily UTC peak, apparent temperature and dew point value is read directly from cached Open-Meteo Historical Archive JSON for the exact city station coordinates and UTC timestamp.",
+ "sources": [
+  {
+   "name": "Open-Meteo Historical Weather Archive API",
+   "url": "https://archive-api.open-meteo.com/v1/archive"
+  }
+ ],
+ "license": "Open-Meteo open meteorological archive data under CC BY 4.0 (https://open-meteo.com/en/terms).",
+ "seed": 20261222,
+ "error_kinds": {
+  "adjacent_hour_reading": 32,
+  "fahrenheit_for_celsius": 32,
+  "feels_like_or_dewpoint_swap": 32,
+  "sign_or_daily_mean_error": 32,
+  "wrong_city_or_day": 32
+ },
+ "scenarios": 160,
+ "max_rows_per_scenario": 1
+}

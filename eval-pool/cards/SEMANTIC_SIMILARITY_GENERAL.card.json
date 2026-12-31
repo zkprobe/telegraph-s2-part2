@@ -1,0 +1,22 @@
+{
+ "intent": "SEMANTIC_SIMILARITY_GENERAL",
+ "rows": 160,
+ "grounding": "constructed",
+ "describe": "Questions asking the mathematical cosine similarity or cosine distance of a constructed sentence pair under an explicitly stated bag-of-words vectorization, with the exactly computed value as the reference answer.",
+ "truth_derivation": "Every value is computed by gen.py with 60-digit Decimal arithmetic: lowercase word-count vectors (tokens are maximal runs of letters and digits), cosine = dot product / (norm A * norm B), distance = 1 - cosine, both rounded to four decimal places. The cache manifest scenarios.json lists each pair with its dot product, squared norms and rounded values.",
+ "sources": [
+  {
+   "name": "Cosine similarity definition (method reference)",
+   "url": "https://en.wikipedia.org/wiki/Cosine_similarity"
+  }
+ ],
+ "license": "Constructed scenarios; method definition per Wikipedia Cosine similarity (CC BY-SA 4.0). No third-party data is copied.",
+ "seed": 20261216,
+ "error_kinds": {
+  "binary_vectors": 38,
+  "complement": 41,
+  "raw_dot": 40,
+  "scale": 41
+ },
+ "scenarios": 80
+}

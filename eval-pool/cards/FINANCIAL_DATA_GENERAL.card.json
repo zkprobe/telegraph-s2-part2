@@ -1,0 +1,34 @@
+{
+ "intent": "FINANCIAL_DATA_GENERAL",
+ "rows": 166,
+ "grounding": "public",
+ "describe": "Company fundamentals (revenue, income, EPS, assets, R&D, operating cash flow) from SEC EDGAR annual 10-K XBRL facts, plus DeFi chain total value locked from DefiLlama and US public debt from Treasury Debt to the Penny, each asked for a named entity and a dated period beyond a single quoted price.",
+ "truth_derivation": "Every value is read from the cached public source for the named entity, measure and dated period. EDGAR figures are the latest-filed annual 10-K XBRL fact; DefiLlama and Treasury figures are the daily snapshot on the named date. The worse answer swaps in a neighbouring period, another entity, another measure or a wrong scale, keeping the better answer's sentence frame.",
+ "sources": [
+  {
+   "name": "SEC EDGAR XBRL companyconcept API",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/"
+  },
+  {
+   "name": "DefiLlama historicalChainTvl API",
+   "url": "https://api.llama.fi/v2/historicalChainTvl/"
+  },
+  {
+   "name": "US Treasury FiscalData Debt to the Penny",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny"
+  }
+ ],
+ "license": "SEC EDGAR and US Treasury data are US Government works (public domain). DefiLlama API data is free to use with attribution; only factual figures are used.",
+ "seed": 20261216,
+ "error_kinds": {
+  "wrong_entity": 46,
+  "wrong_metric": 28,
+  "wrong_period": 46,
+  "wrong_scale": 46
+ },
+ "scenarios": {
+  "distinct": 166,
+  "max_rows_per_scenario": 1,
+  "counting": "scenario = (source, entity, measure, period-end); one row per scenario"
+ }
+}

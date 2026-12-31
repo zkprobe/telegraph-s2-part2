@@ -1,0 +1,31 @@
+{
+ "intent": "TEXT_CLASSIFICATION_GENERAL",
+ "rows": 162,
+ "grounding": "public",
+ "describe": "Requests to assign a short text to one predefined category: banking77 customer-service intents and DBpedia ontology classes. The worse answer swaps the correct label for a confusable sibling, a coarse superclass, an invented label or an unrelated label.",
+ "truth_derivation": "The label is the ground-truth class shipped with each cached dataset row: the banking77 intent name for a message, or the DBpedia ontology class for a Wikipedia lead. The truth quotes the cached text and names the train row it came from.",
+ "sources": [
+  {
+   "name": "PolyAI/banking77 intent dataset",
+   "url": "https://huggingface.co/datasets/PolyAI/banking77"
+  },
+  {
+   "name": "fancyzhx/dbpedia_14 topic dataset",
+   "url": "https://huggingface.co/datasets/fancyzhx/dbpedia_14"
+  },
+  {
+   "name": "Hugging Face datasets server rows API",
+   "url": "https://datasets-server.huggingface.co/rows"
+  }
+ ],
+ "license": "banking77 CC BY 4.0; dbpedia_14 CC BY-SA 3.0 (Wikipedia text).",
+ "seed": 20261216,
+ "error_kinds": {
+  "coarse": 39,
+  "distant": 41,
+  "invented": 41,
+  "sibling": 41
+ },
+ "scenarios": 91,
+ "max_rows_per_scenario": 3
+}

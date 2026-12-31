@@ -1,0 +1,70 @@
+{
+ "intent": "KEYWORD_EXTRACTION_GENERAL",
+ "rows": 180,
+ "grounding": "constructed",
+ "describe": "Keyword, keyphrase and n-gram extraction from quoted encyclopedia passages: the most frequent keywords with counts, the top keyword and its runner-up, repeating two-word keyphrases, the count and share of one word, the most frequent n-word sequence with stopwords kept and keyword tag lists.",
+ "truth_derivation": "Every truth is computed by gen.py from the passage quoted in the prompt, with the rules the prompt names: case-insensitive words, punctuation ignored, words of three or more letters, a fixed stopword list, exact forms, ties alphabetical and no sequence crossing a sentence end. gen.py counts keywords, two-word keyphrases and n-grams of two to four words in the cached passage and derives the worse answer from the same counts with one mistake.",
+ "sources": [
+  {
+   "name": "English Wikipedia article text (action API: lead and full extracts with revision ids)",
+   "url": "https://en.wikipedia.org/w/api.php"
+  }
+ ],
+ "license": "Passages: lead sections and later text of English Wikipedia articles, text licensed CC BY-SA 4.0 (https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License); attribution by article title and revision id in every truth.",
+ "seed": 20261216,
+ "error_kinds": {
+  "case_sensitive": 15,
+  "count_off_by_one": 16,
+  "form_merged": 15,
+  "length_error": 14,
+  "order_error": 15,
+  "phrase_not_in_text": 6,
+  "runner_up": 14,
+  "scale_error": 17,
+  "stopword_kept": 11,
+  "term_not_in_text": 11,
+  "tie_missed": 8,
+  "truncated_list": 15,
+  "wrong_denominator": 16,
+  "wrong_rank": 7
+ },
+ "scenario_definition": "one scenario is one Wikipedia article at its cached revision; every row of a scenario quotes a different excerpt",
+ "scenarios": 103,
+ "max_rows_per_scenario": 3,
+ "rows_per_task": {
+  "A": 45,
+  "B": 21,
+  "C": 18,
+  "D": 50,
+  "F": 35,
+  "G": 11,
+  "body_A": 5,
+  "body_B": 2,
+  "body_C": 11,
+  "body_D": 8,
+  "body_F": 20,
+  "body_G": 4,
+  "lead_A": 40,
+  "lead_B": 19,
+  "lead_C": 7,
+  "lead_D": 42,
+  "lead_F": 15,
+  "lead_G": 7
+ },
+ "mistake_kinds": {
+  "case_sensitive": "case-sensitive counting",
+  "count_off_by_one": "a count that is off by one",
+  "form_merged": "plural forms merged into the singular",
+  "length_error": "a sequence of the wrong length",
+  "order_error": "words sorted alphabetically instead of by count",
+  "phrase_not_in_text": "a keyphrase the passage never uses",
+  "runner_up": "the second most frequent sequence reported as the top one",
+  "scale_error": "the share off by a factor of one hundred",
+  "stopword_kept": "a stopword kept as a keyword",
+  "term_not_in_text": "a term the passage never uses",
+  "tie_missed": "a tie at the top count reported as a single winner",
+  "truncated_list": "one item short of the requested list",
+  "wrong_denominator": "the share computed on content words instead of all words",
+  "wrong_rank": "the runner-up reported as the top keyword"
+ }
+}

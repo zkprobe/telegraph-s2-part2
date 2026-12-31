@@ -1,0 +1,119 @@
+version: '1'
+kind: miner
+slug: zk-wh-ledger
+protocol: generic
+name: AsuraMesh Asuramesh Warehouse Ledger (ZK Municipal Warehouse Ledger)
+description: 'Dedicated AsuraMesh endpoint /m/zk-wh-ledger for Asuramesh Warehouse Ledger (WAREHOUSE_INVENTORY_GENERAL): Computes
+  net available-to-promise warehouse inventory quantities across storage bins, inbound receipts, allocations and quarantine
+  holds.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/zk-wh-ledger
+  external_path: /m/zk-wh-ledger
+  method: GET
+  description: Dedicated zk-wh-ledger endpoint for WAREHOUSE_INVENTORY_GENERAL. Audits warehouse stock quantity for sku and
+    warehouse. Returns sku, warehouse, quantity and as_of.
+  intents:
+  - WAREHOUSE_INVENTORY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: sku
+        type: string
+        intents:
+        - '*'
+        description: Item SKU.
+      - name: warehouse
+        type: string
+        intents:
+        - '*'
+        description: Warehouse or bin identifier.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    sku:
+      type: string
+      description: Item SKU.
+    warehouse:
+      type: string
+      description: Warehouse or bin identifier.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    sku:
+      type: string
+    warehouse:
+      type: string
+    quantity:
+      type: integer
+    as_of:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - WAREHOUSE_INVENTORY_GENERAL
+intent_mapping:
+  WAREHOUSE_INVENTORY_GENERAL:
+    endpoint: /m/zk-wh-ledger
+    input:
+      sku:
+        from: sku
+      warehouse:
+        from: warehouse
+    output:
+      sku:
+        path: sku
+      warehouse:
+        path: warehouse
+      quantity:
+        path: quantity
+      as_of:
+        path: as_of

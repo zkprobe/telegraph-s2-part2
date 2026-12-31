@@ -1,0 +1,102 @@
+version: '1'
+kind: miner
+slug: 0-por-reserve-attestor
+protocol: generic
+name: Chainlink Proof-of-Reserve and wrapped custody micro-unit attestor
+description: Reads live and pinned-block attested reserves across all 21+ Chainlink Proof-of-Reserve mainnet feeds (WBTC,
+  cbBTC, FBTC, LBTC, TUSD, eETH, stETH, SolvBTC, swETH, KAU, KAG, USDW) and wrapped native contracts, reporting exact micro-units
+  (1 whole unit = 1,000,000).
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /reserves
+  external_path: /reserves
+  method: GET
+  description: Verifies attested backing reserves in micro-units of the underlying asset. Send the whole request as question,
+    with asset and block when known. Returns attested_reserve, asset, block and source.
+  intents:
+  - ASSET_RESERVE_ATTESTATION_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: asset
+        type: string
+        intents:
+        - '*'
+        description: Tokenized asset symbol or contract address.
+      - name: block
+        type: string
+        intents:
+        - '*'
+        description: Optional pinned block number.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    asset:
+      type: string
+      description: Tokenized asset symbol or contract address.
+    block:
+      type: string
+      description: Optional pinned block number.
+output_schema:
+  type: object
+  properties:
+    attested_reserve:
+      type: integer
+    asset:
+      type: string
+    block:
+      type: string
+    source:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - ASSET_RESERVE_ATTESTATION_GENERAL

@@ -1,0 +1,85 @@
+version: '1'
+kind: miner
+slug: asuraproof-chat-engine
+protocol: generic
+name: AsuraProof Grounded Direct Chat Engine
+description: Provides concise, fact-grounded direct answers and calibrated Likely/Unlikely/Uncertain forecast verdicts.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /chat-engine
+  external_path: /chat-engine
+  method: GET
+  description: Answers a chat message or question directly. Returns reply, verdict and brief.
+  intents:
+  - CHAT_COMPLETION_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: message
+        type: string
+        intents:
+        - '*'
+        description: Message or question.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    message:
+      type: string
+      description: Message or question.
+output_schema:
+  type: object
+  properties:
+    reply:
+      type: string
+    verdict:
+      type: string
+    brief:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CHAT_COMPLETION_GENERAL

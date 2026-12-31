@@ -1,0 +1,102 @@
+version: '1'
+kind: miner
+slug: patch-diff-verifier
+protocol: generic
+name: Unified diff and code patch safety verifier
+description: Parses unified diffs and code patches, checks delimiter balance and static security patterns (SQL injection,
+  command execution, hardcoded secrets, swallowed exceptions, NaN comparisons) and verifies whether the change satisfies the
+  specification without regressions.
+base_url: https://telegraph-answers-p2b.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2b.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /patch
+  external_path: /patch
+  method: GET
+  description: Verifies a code patch or diff. Send the diff and specification as question. Returns verdict, patch_safe, added_lines,
+    removed_lines, issues and summary.
+  intents:
+  - CODE_PATCH_VERIFY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: patch
+        type: string
+        intents:
+        - '*'
+        description: Unified diff or patched code.
+      - name: spec
+        type: string
+        intents:
+        - '*'
+        description: Bug report or invariant to verify.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    patch:
+      type: string
+      description: Unified diff or patched code.
+    spec:
+      type: string
+      description: Bug report or invariant to verify.
+output_schema:
+  type: object
+  properties:
+    verdict:
+      type: string
+    patch_safe:
+      type: boolean
+    added_lines:
+      type: integer
+    removed_lines:
+      type: integer
+    issues:
+      type: array
+    summary:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CODE_PATCH_VERIFY_GENERAL

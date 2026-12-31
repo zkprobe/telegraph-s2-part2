@@ -1,0 +1,23 @@
+{
+ "intent": "MEDIA_AUTHENTICITY_CHECK_GENERAL",
+ "rows": 156,
+ "grounding": "public",
+ "describe": "Questions asking whether a linked image is a real photograph or AI-generated, answered from the documented provenance on its Wikimedia Commons file page, with a dated snapshot carried in the prompt.",
+ "truth_derivation": "Every verdict and fact is read from the cached Wikimedia Commons file page: the generator category and description for AI-generated images, the photographer, creation date, source and license for genuine photographs. The truth reports documented provenance, never a pixel analysis. The worse answer flips the verdict, names the wrong generator or photographer, states the wrong license, or confuses the upload date with the creation date.",
+ "sources": [
+  {
+   "name": "Wikimedia Commons file pages (MediaWiki API)",
+   "url": "https://commons.wikimedia.org/w/api.php"
+  }
+ ],
+ "license": "Wikimedia Commons text is CC BY-SA 4.0; the facts used are plain metadata (names, dates, licenses, URLs).",
+ "seed": 20261216,
+ "error_kinds": {
+  "date_confusion": 37,
+  "verdict_flip": 40,
+  "wrong_license": 40,
+  "wrong_tool": 39
+ },
+ "scenarios": 63,
+ "access_date": "2026-12-16"
+}

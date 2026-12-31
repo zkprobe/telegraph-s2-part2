@@ -1,0 +1,31 @@
+{
+ "intent": "TASK_COMPLETION_GENERAL",
+ "rows": 176,
+ "grounding": "constructed",
+ "describe": "User requests to complete a defined multi-step task end to end: book a trip within budget, reconcile an invoice, allocate stock by priority, pick the cheaper carrier, schedule a project, validate and total a card or IBAN or ISBN batch, convert an expense report, run payroll, split a bill, prorate a refund, choose a fuel route, quote a print job, total a catering order and check baggage fees.",
+ "truth_derivation": "Every truth is computed by gen.py from the cached constructed snapshot: Decimal arithmetic for totals, discounts, tax, fees, payroll, refunds and splits; date arithmetic for the schedule; the Luhn algorithm, IBAN mod-97 and ISBN checksums for validation batches; and a priority allocation simulation for stock. The full fixed snapshot is quoted in each prompt.",
+ "sources": [
+  {
+   "name": "Luhn algorithm (checksum method reference)",
+   "url": "https://en.wikipedia.org/wiki/Luhn_algorithm"
+  },
+  {
+   "name": "International Bank Account Number (mod-97 validation reference)",
+   "url": "https://en.wikipedia.org/wiki/International_Bank_Account_Number"
+  },
+  {
+   "name": "ISBN (check-digit reference)",
+   "url": "https://en.wikipedia.org/wiki/ISBN"
+  }
+ ],
+ "license": "Constructed scenarios; checksum conventions follow the public Luhn, IBAN and ISBN references. All merchants, role labels, amounts, rates and dates are fictional.",
+ "seed": 20261216,
+ "error_kinds": {
+  "arithmetic": 30,
+  "missed_step": 30,
+  "scale": 29,
+  "stale_rule": 29,
+  "unsupported": 29,
+  "wrong_entity": 29
+ }
+}

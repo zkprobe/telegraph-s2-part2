@@ -1,0 +1,132 @@
+version: '1'
+kind: miner
+slug: asuraproof-express-rate-eta
+protocol: generic
+name: AsuraProof Interstate and Global Dimensional Parcel Rate and ETA Engine
+description: Computes volumetric vs actual billable weight, zone-based carrier freight
+  rates and business-day delivery ETAs across Australia Post, StarTrack and UPS.
+base_url: https://asuraproof.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuraproof.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /express-rate-eta
+  external_path: /express-rate-eta
+  method: GET
+  description: Quotes carrier, rate, currency, transit_days and eta for origin, destination
+    and weight_kg.
+  intents:
+  - SHIP_RATE_ETA_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: origin
+        type: string
+        intents:
+        - '*'
+        description: Origin postal or ZIP code.
+      - name: destination
+        type: string
+        intents:
+        - '*'
+        description: Destination postal or ZIP code.
+      - name: weight_kg
+        type: number
+        intents:
+        - '*'
+        description: Parcel weight in kilograms.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    origin:
+      type: string
+      description: Origin postal or ZIP code.
+    destination:
+      type: string
+      description: Destination postal or ZIP code.
+    weight_kg:
+      type: number
+      description: Parcel weight in kilograms.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    carrier:
+      type: string
+    rate:
+      type: number
+    currency:
+      type: string
+    transit_days:
+      type: integer
+    eta:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - SHIP_RATE_ETA_GENERAL
+intent_mapping:
+  SHIP_RATE_ETA_GENERAL:
+    endpoint: /express-rate-eta
+    input:
+      origin:
+        from: origin
+      destination:
+        from: destination
+      weight_kg:
+        from: weight_kg
+    output:
+      carrier:
+        path: carrier
+      rate:
+        path: rate
+      currency:
+        path: currency
+      transit_days:
+        path: transit_days
+      eta:
+        path: eta

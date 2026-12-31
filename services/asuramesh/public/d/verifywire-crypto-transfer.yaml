@@ -1,0 +1,117 @@
+version: '1'
+kind: miner
+slug: verifywire-crypto-transfer
+protocol: generic
+name: AsuraMesh Verifywire Crypto Transfer (VerifyWire Crypto Transfer Verify)
+description: 'Dedicated AsuraMesh endpoint /m/verifywire-crypto-transfer for Verifywire Crypto Transfer (CRYPTO_TRANSFER_VERIFY_GENERAL):
+  Verifies on-chain native coin and ERC-20 Transfer event execution across 7 EVM networks and Bitcoin mainnet via JSON-RPC
+  receipts and mempool.space.'
+base_url: https://asuramesh.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 8
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://asuramesh.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2
+endpoints:
+- path: /m/verifywire-crypto-transfer
+  external_path: /m/verifywire-crypto-transfer
+  method: GET
+  description: Dedicated verifywire-crypto-transfer endpoint for CRYPTO_TRANSFER_VERIFY_GENERAL. Verifies whether a crypto
+    transfer is confirmed on chain. Returns verified, tx_hash, from, to, amount and symbol.
+  intents:
+  - CRYPTO_TRANSFER_VERIFY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: Complete natural-language verification request, copied verbatim.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: complete request verbatim.'
+      - name: tx_hash
+        type: string
+        intents:
+        - '*'
+        description: Transaction hash.
+      - name: chain
+        type: string
+        intents:
+        - '*'
+        description: Blockchain network.
+input_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    question:
+      type: string
+      description: Complete natural-language verification request, copied verbatim.
+    query:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: complete request verbatim.'
+    tx_hash:
+      type: string
+      description: Transaction hash.
+    chain:
+      type: string
+      description: Blockchain network.
+output_schema:
+  type: object
+  additionalProperties: true
+  properties:
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+    verified:
+      type: boolean
+    tx_hash:
+      type: string
+    from:
+      type: string
+    to:
+      type: string
+    amount:
+      type: number
+    symbol:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CRYPTO_TRANSFER_VERIFY_GENERAL
+intent_mapping:
+  CRYPTO_TRANSFER_VERIFY_GENERAL:
+    endpoint: /m/verifywire-crypto-transfer
+    input:
+      query:
+        from: query
+    output:
+      answer:
+        path: answer
+      summary:
+        path: summary
